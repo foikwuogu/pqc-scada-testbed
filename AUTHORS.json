@@ -1,0 +1,26 @@
+{
+  "_comment": "Author block for this project. Every document, citation file, Zenodo record, manuscript author list and commit reads from here. Order is author order. Co-author entries are placeholders until the author supplies them.",
+  "authors": [
+    {
+      "name": "Ogochukwu Friday Ikwuogu",
+      "family": "Ikwuogu",
+      "given": "Ogochukwu Friday",
+      "orcid": "0009-0009-2222-1318",
+      "email": "fo.ikwuogu@gmail.com",
+      "affiliation": "Independent Researcher, Odessa, Texas, USA",
+      "roles": ["Conceptualization", "Methodology", "Software", "Validation", "Formal analysis", "Investigation", "Writing - original draft", "Writing - review and editing"],
+      "corresponding": true
+    },
+    {
+      "name": "[VERIFY: co-author 2 full name]",
+      "family": "",
+      "given": "",
+      "orcid": "",
+      "email": "[VERIFY: email]",
+      "affiliation": "[VERIFY: department, institution, city, country]",
+      "roles": ["[VERIFY: CRediT roles]"],
+      "corresponding": false
+    }
+  ],
+  "collaborators": []
+}

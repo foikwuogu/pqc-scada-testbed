@@ -1,0 +1,37 @@
+QA REPORT - PQC SCADA Link Test Bed (Phase A)
+============================================================
+1. Counts
+   raw handshakes ............ 44800
+   configurations ............ 224
+   link-model scenarios ...... 450
+   link-model rows ........... 16200
+PASS  every configuration has 200 handshakes
+PASS  model rows = scenarios x profiles x 6 loss rates
+
+2. Protocol checks
+PASS  negotiated group matched the requested group in all handshakes (0 mismatches)
+PASS  every resumption attempt resumed (0 failures)
+PASS  every handshake had exactly 4 flights (no HelloRetryRequest); variants seen: [(4,)]
+PASS  flight sizes stable across iterations (max spread 16 bytes)
+
+3. Named spot checks against FIPS 203 / FIPS 204
+PASS  MLKEM512: ClientHello grew 762 B; FIPS 203 ek 800 B replaces X25519 32 B, minus the 6 B ec_point_formats extension (expect 762)
+PASS  MLKEM512: server flight grew 736 B; FIPS 203 ciphertext 768 B replaces 32 B (expect 736)
+PASS  MLKEM768: ClientHello grew 1146 B; FIPS 203 ek 1184 B replaces X25519 32 B, minus the 6 B ec_point_formats extension (expect 1146)
+PASS  MLKEM768: server flight grew 1056 B; FIPS 203 ciphertext 1088 B replaces 32 B (expect 1056)
+PASS  MLKEM1024: ClientHello grew 1530 B; FIPS 203 ek 1568 B replaces X25519 32 B, minus the 6 B ec_point_formats extension (expect 1530)
+PASS  MLKEM1024: server flight grew 1536 B; FIPS 203 ciphertext 1568 B replaces 32 B (expect 1536)
+PASS  X25519MLKEM768: ClientHello grew 1178 B (expect 1178: 1184 B ek added to the X25519 share, minus 6 B ec_point_formats)
+PASS  X25519MLKEM768: server flight grew 1088 B (expect 1088: ciphertext added)
+PASS  mldsa44: server flight grew 9539 B; cert DER growth 7190 + FIPS 204 signature 2420 - ECDSA ~71 = 9539
+PASS  mldsa44: leaf certificate is 4119 B DER (public key 1312 B + signature 2420 B + fields)
+PASS  mldsa65: server flight grew 13486 B; cert DER growth 10248 + FIPS 204 signature 3309 - ECDSA ~71 = 13486
+PASS  mldsa65: leaf certificate is 5648 B DER (public key 1952 B + signature 3309 B + fields)
+
+4. Link-model checks
+PASS  every loss-free model time >= serialization + propagation lower bound (0 violations; max ratio 1.64)
+PASS  30 s failure share never falls by more than 3 points as loss rises (0 exceptions)
+
+5. Threshold counts quoted in documents are in paper/stats.json (built by 05_figures.py).
+
+RESULT: ALL CHECKS PASSED

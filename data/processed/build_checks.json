@@ -1,0 +1,707 @@
+{
+ "raw_rows": 44800,
+ "configs": 224,
+ "neg_group_mismatch": 0,
+ "resume_failures": 0,
+ "flight_count_variants": {
+  "ecdsa-p256|MLKEM1024|full|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM1024|full|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM1024|full|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM1024|full|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM1024|resumed|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM1024|resumed|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM1024|resumed|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM1024|resumed|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|full|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|full|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|full|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|full|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|resumed|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|resumed|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|resumed|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM512|resumed|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|full|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|full|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|full|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|full|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|full|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|full|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|full|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|full|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|SecP256r1MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|full|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|full|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|full|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|full|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|X25519MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|full|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|full|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|full|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|full|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|resumed|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|resumed|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|resumed|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|secp256r1|resumed|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|x25519|full|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|x25519|full|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|x25519|full|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|x25519|full|stateless|1": [
+   4
+  ],
+  "ecdsa-p256|x25519|resumed|stateful|0": [
+   4
+  ],
+  "ecdsa-p256|x25519|resumed|stateful|1": [
+   4
+  ],
+  "ecdsa-p256|x25519|resumed|stateless|0": [
+   4
+  ],
+  "ecdsa-p256|x25519|resumed|stateless|1": [
+   4
+  ],
+  "mldsa44|MLKEM1024|full|stateful|0": [
+   4
+  ],
+  "mldsa44|MLKEM1024|full|stateful|1": [
+   4
+  ],
+  "mldsa44|MLKEM1024|full|stateless|0": [
+   4
+  ],
+  "mldsa44|MLKEM1024|full|stateless|1": [
+   4
+  ],
+  "mldsa44|MLKEM1024|resumed|stateful|0": [
+   4
+  ],
+  "mldsa44|MLKEM1024|resumed|stateful|1": [
+   4
+  ],
+  "mldsa44|MLKEM1024|resumed|stateless|0": [
+   4
+  ],
+  "mldsa44|MLKEM1024|resumed|stateless|1": [
+   4
+  ],
+  "mldsa44|MLKEM512|full|stateful|0": [
+   4
+  ],
+  "mldsa44|MLKEM512|full|stateful|1": [
+   4
+  ],
+  "mldsa44|MLKEM512|full|stateless|0": [
+   4
+  ],
+  "mldsa44|MLKEM512|full|stateless|1": [
+   4
+  ],
+  "mldsa44|MLKEM512|resumed|stateful|0": [
+   4
+  ],
+  "mldsa44|MLKEM512|resumed|stateful|1": [
+   4
+  ],
+  "mldsa44|MLKEM512|resumed|stateless|0": [
+   4
+  ],
+  "mldsa44|MLKEM512|resumed|stateless|1": [
+   4
+  ],
+  "mldsa44|MLKEM768|full|stateful|0": [
+   4
+  ],
+  "mldsa44|MLKEM768|full|stateful|1": [
+   4
+  ],
+  "mldsa44|MLKEM768|full|stateless|0": [
+   4
+  ],
+  "mldsa44|MLKEM768|full|stateless|1": [
+   4
+  ],
+  "mldsa44|MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "mldsa44|MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "mldsa44|MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "mldsa44|MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|full|stateful|0": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|full|stateful|1": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|full|stateless|0": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|full|stateless|1": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "mldsa44|SecP256r1MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|full|stateful|0": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|full|stateful|1": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|full|stateless|0": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|full|stateless|1": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "mldsa44|X25519MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "mldsa44|secp256r1|full|stateful|0": [
+   4
+  ],
+  "mldsa44|secp256r1|full|stateful|1": [
+   4
+  ],
+  "mldsa44|secp256r1|full|stateless|0": [
+   4
+  ],
+  "mldsa44|secp256r1|full|stateless|1": [
+   4
+  ],
+  "mldsa44|secp256r1|resumed|stateful|0": [
+   4
+  ],
+  "mldsa44|secp256r1|resumed|stateful|1": [
+   4
+  ],
+  "mldsa44|secp256r1|resumed|stateless|0": [
+   4
+  ],
+  "mldsa44|secp256r1|resumed|stateless|1": [
+   4
+  ],
+  "mldsa44|x25519|full|stateful|0": [
+   4
+  ],
+  "mldsa44|x25519|full|stateful|1": [
+   4
+  ],
+  "mldsa44|x25519|full|stateless|0": [
+   4
+  ],
+  "mldsa44|x25519|full|stateless|1": [
+   4
+  ],
+  "mldsa44|x25519|resumed|stateful|0": [
+   4
+  ],
+  "mldsa44|x25519|resumed|stateful|1": [
+   4
+  ],
+  "mldsa44|x25519|resumed|stateless|0": [
+   4
+  ],
+  "mldsa44|x25519|resumed|stateless|1": [
+   4
+  ],
+  "mldsa65|MLKEM1024|full|stateful|0": [
+   4
+  ],
+  "mldsa65|MLKEM1024|full|stateful|1": [
+   4
+  ],
+  "mldsa65|MLKEM1024|full|stateless|0": [
+   4
+  ],
+  "mldsa65|MLKEM1024|full|stateless|1": [
+   4
+  ],
+  "mldsa65|MLKEM1024|resumed|stateful|0": [
+   4
+  ],
+  "mldsa65|MLKEM1024|resumed|stateful|1": [
+   4
+  ],
+  "mldsa65|MLKEM1024|resumed|stateless|0": [
+   4
+  ],
+  "mldsa65|MLKEM1024|resumed|stateless|1": [
+   4
+  ],
+  "mldsa65|MLKEM512|full|stateful|0": [
+   4
+  ],
+  "mldsa65|MLKEM512|full|stateful|1": [
+   4
+  ],
+  "mldsa65|MLKEM512|full|stateless|0": [
+   4
+  ],
+  "mldsa65|MLKEM512|full|stateless|1": [
+   4
+  ],
+  "mldsa65|MLKEM512|resumed|stateful|0": [
+   4
+  ],
+  "mldsa65|MLKEM512|resumed|stateful|1": [
+   4
+  ],
+  "mldsa65|MLKEM512|resumed|stateless|0": [
+   4
+  ],
+  "mldsa65|MLKEM512|resumed|stateless|1": [
+   4
+  ],
+  "mldsa65|MLKEM768|full|stateful|0": [
+   4
+  ],
+  "mldsa65|MLKEM768|full|stateful|1": [
+   4
+  ],
+  "mldsa65|MLKEM768|full|stateless|0": [
+   4
+  ],
+  "mldsa65|MLKEM768|full|stateless|1": [
+   4
+  ],
+  "mldsa65|MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "mldsa65|MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "mldsa65|MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "mldsa65|MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|full|stateful|0": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|full|stateful|1": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|full|stateless|0": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|full|stateless|1": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "mldsa65|SecP256r1MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|full|stateful|0": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|full|stateful|1": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|full|stateless|0": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|full|stateless|1": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "mldsa65|X25519MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "mldsa65|secp256r1|full|stateful|0": [
+   4
+  ],
+  "mldsa65|secp256r1|full|stateful|1": [
+   4
+  ],
+  "mldsa65|secp256r1|full|stateless|0": [
+   4
+  ],
+  "mldsa65|secp256r1|full|stateless|1": [
+   4
+  ],
+  "mldsa65|secp256r1|resumed|stateful|0": [
+   4
+  ],
+  "mldsa65|secp256r1|resumed|stateful|1": [
+   4
+  ],
+  "mldsa65|secp256r1|resumed|stateless|0": [
+   4
+  ],
+  "mldsa65|secp256r1|resumed|stateless|1": [
+   4
+  ],
+  "mldsa65|x25519|full|stateful|0": [
+   4
+  ],
+  "mldsa65|x25519|full|stateful|1": [
+   4
+  ],
+  "mldsa65|x25519|full|stateless|0": [
+   4
+  ],
+  "mldsa65|x25519|full|stateless|1": [
+   4
+  ],
+  "mldsa65|x25519|resumed|stateful|0": [
+   4
+  ],
+  "mldsa65|x25519|resumed|stateful|1": [
+   4
+  ],
+  "mldsa65|x25519|resumed|stateless|0": [
+   4
+  ],
+  "mldsa65|x25519|resumed|stateless|1": [
+   4
+  ],
+  "rsa2048|MLKEM1024|full|stateful|0": [
+   4
+  ],
+  "rsa2048|MLKEM1024|full|stateful|1": [
+   4
+  ],
+  "rsa2048|MLKEM1024|full|stateless|0": [
+   4
+  ],
+  "rsa2048|MLKEM1024|full|stateless|1": [
+   4
+  ],
+  "rsa2048|MLKEM1024|resumed|stateful|0": [
+   4
+  ],
+  "rsa2048|MLKEM1024|resumed|stateful|1": [
+   4
+  ],
+  "rsa2048|MLKEM1024|resumed|stateless|0": [
+   4
+  ],
+  "rsa2048|MLKEM1024|resumed|stateless|1": [
+   4
+  ],
+  "rsa2048|MLKEM512|full|stateful|0": [
+   4
+  ],
+  "rsa2048|MLKEM512|full|stateful|1": [
+   4
+  ],
+  "rsa2048|MLKEM512|full|stateless|0": [
+   4
+  ],
+  "rsa2048|MLKEM512|full|stateless|1": [
+   4
+  ],
+  "rsa2048|MLKEM512|resumed|stateful|0": [
+   4
+  ],
+  "rsa2048|MLKEM512|resumed|stateful|1": [
+   4
+  ],
+  "rsa2048|MLKEM512|resumed|stateless|0": [
+   4
+  ],
+  "rsa2048|MLKEM512|resumed|stateless|1": [
+   4
+  ],
+  "rsa2048|MLKEM768|full|stateful|0": [
+   4
+  ],
+  "rsa2048|MLKEM768|full|stateful|1": [
+   4
+  ],
+  "rsa2048|MLKEM768|full|stateless|0": [
+   4
+  ],
+  "rsa2048|MLKEM768|full|stateless|1": [
+   4
+  ],
+  "rsa2048|MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "rsa2048|MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "rsa2048|MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "rsa2048|MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|full|stateful|0": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|full|stateful|1": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|full|stateless|0": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|full|stateless|1": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "rsa2048|SecP256r1MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|full|stateful|0": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|full|stateful|1": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|full|stateless|0": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|full|stateless|1": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|resumed|stateful|0": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|resumed|stateful|1": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|resumed|stateless|0": [
+   4
+  ],
+  "rsa2048|X25519MLKEM768|resumed|stateless|1": [
+   4
+  ],
+  "rsa2048|secp256r1|full|stateful|0": [
+   4
+  ],
+  "rsa2048|secp256r1|full|stateful|1": [
+   4
+  ],
+  "rsa2048|secp256r1|full|stateless|0": [
+   4
+  ],
+  "rsa2048|secp256r1|full|stateless|1": [
+   4
+  ],
+  "rsa2048|secp256r1|resumed|stateful|0": [
+   4
+  ],
+  "rsa2048|secp256r1|resumed|stateful|1": [
+   4
+  ],
+  "rsa2048|secp256r1|resumed|stateless|0": [
+   4
+  ],
+  "rsa2048|secp256r1|resumed|stateless|1": [
+   4
+  ],
+  "rsa2048|x25519|full|stateful|0": [
+   4
+  ],
+  "rsa2048|x25519|full|stateful|1": [
+   4
+  ],
+  "rsa2048|x25519|full|stateless|0": [
+   4
+  ],
+  "rsa2048|x25519|full|stateless|1": [
+   4
+  ],
+  "rsa2048|x25519|resumed|stateful|0": [
+   4
+  ],
+  "rsa2048|x25519|resumed|stateful|1": [
+   4
+  ],
+  "rsa2048|x25519|resumed|stateless|0": [
+   4
+  ],
+  "rsa2048|x25519|resumed|stateless|1": [
+   4
+  ]
+ },
+ "byte_spread_max": 16,
+ "cert_der_bytes": {
+  "rsa2048": {
+   "root": 819,
+   "intermediate": 858,
+   "server_leaf": 919,
+   "client_leaf": 929
+  },
+  "ecdsa-p256": {
+   "root": 424,
+   "intermediate": 463,
+   "server_leaf": 524,
+   "client_leaf": 533
+  },
+  "mldsa44": {
+   "root": 4019,
+   "intermediate": 4058,
+   "server_leaf": 4119,
+   "client_leaf": 4129
+  },
+  "mldsa65": {
+   "root": 5548,
+   "intermediate": 5587,
+   "server_leaf": 5648,
+   "client_leaf": 5658
+  }
+ }
+}

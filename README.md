@@ -1,0 +1,68 @@
+# PQC SCADA Link Test Bed
+
+**Status: DRAFT v0.1 (December 2026). Not yet verified by the author. Do not cite.**
+
+Open test bed measuring what post-quantum TLS 1.3 (ML-KEM key exchange, ML-DSA certificates)
+costs a secured SCADA poll (DNP3, Modbus/TCP) under IEC 62351-3-style mutual TLS, over the slow,
+lossy links pipelines use: 9.6 / 19.2 kbps licensed radio, LTE-M, LTE Cat-1, GEO VSAT and LEO
+satellite.
+
+- **Phase A (this release):** real handshakes with OpenSSL 3.6.1 (bytes per flight, CPU, heap),
+  fed into a discrete-event TCP link model (time to first secured poll, failure share vs loss).
+- **Phase B (kit included):** the same binary over real kernel TCP shaped by `tc netem`, on a
+  Linux machine or a laptop + Raspberry Pi, to validate the model.
+
+## Headline results (from `paper/stats.json`; DRAFT)
+
+| | ECDSA + X25519 | ECDSA + X25519MLKEM768 | ML-DSA-44 + X25519MLKEM768 |
+|---|---|---|---|
+| Full mutual-TLS handshake | 3.7 kB | 6.0 kB | 28.6 kB |
+| First secured DNP3 poll, 9.6 kbps radio, no loss | 6.9 s | 9.7 s | 32.0 s |
+| Same, LTE-M | 0.40 s | 0.46 s | 1.02 s |
+| Same, GEO VSAT | 1.90 s | 1.94 s | 2.45 s |
+| Resumed (stateful ticket), 9.6 kbps radio | 1.5 s | 5.3 s | 5.3 s |
+
+With mutual TLS, OpenSSL's default stateless session ticket carries the client certificate:
+4.4 kB per ticket with ML-DSA-44, against 79 bytes for a stateful ticket.
+
+## Run it
+
+Requirements: Linux, a C compiler, Python 3 with matplotlib, Node.js with `docx`, and
+OpenSSL >= 3.5 headers and libraries (`openssl version`). For Phase B: root, iproute2 (`tc`),
+the `sch_netem` kernel module.
+
+```bash
+make OPENSSL_PREFIX=/usr             # or the prefix of your OpenSSL >= 3.5 build
+./code/01_run_phaseA.sh              # 44,800 handshakes, about 1 minute
+python3 code/02_build.py             # summaries and link-model scenarios
+./code/03_run_linkmodel.sh           # 16,200 model cells, about 10 s
+python3 code/04_qa.py                # QA report; must end "ALL CHECKS PASSED"
+python3 code/05_figures.py           # figures + paper/stats.json (add --final after verification)
+node code/06_manuscript.js           # manuscripts from stats.json (add --final after verification)
+```
+
+Phase B: see `phaseB/README.md`.
+
+## Repository
+
+```
+code/      pqbench.c (handshake harness), linksim.c (link model), 01-06 pipeline, link_profiles.csv
+data/raw/  phaseA_handshakes.jsonl, cert_sizes.jsonl, ENVIRONMENT.txt (Phase B results land here)
+data/processed/  handshake_summary.csv, scenarios.txt, linkmodel.csv, qa_report.txt
+paper/     stats.json, figures/, tables/, manuscript_TII.docx, manuscript_IJCIP.docx, references.md
+phaseB/    run_netem.sh, shape_host.sh, compare.py, README.md
+docs/      BUILD_SPEC, DESIGN, CODEBOOK, LIMITATIONS, LINK_PROFILES, VERIFY_CHECKLIST, NEXT_STEPS, PUBLISH_GUIDE
+scripts/   publish_gate.py, publish_github.py, zenodo_deposit.py, provenance.py
+```
+
+## Limitations
+
+Read `docs/LIMITATIONS.md` first. In short: Phase A link timings are modelled; loss is
+independent per packet; CPU figures come from an x86-64 server; link profiles are assumptions
+anchored to public sources (`docs/LINK_PROFILES.md`).
+
+## License and citation
+
+Code: MIT (`LICENSE`). Data, figures and documents: CC BY 4.0 (`LICENSE-DATA`).
+Cite with `CITATION.cff`. Maintainer: Ogochukwu Friday Ikwuogu, fo.ikwuogu@gmail.com,
+ORCID 0009-0009-2222-1318.

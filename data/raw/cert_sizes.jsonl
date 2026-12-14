@@ -1,0 +1,4 @@
+{"sig":"rsa2048","der_bytes":{"root":819,"intermediate":858,"server_leaf":919,"client_leaf":929}}
+{"sig":"ecdsa-p256","der_bytes":{"root":424,"intermediate":463,"server_leaf":524,"client_leaf":533}}
+{"sig":"mldsa44","der_bytes":{"root":4019,"intermediate":4058,"server_leaf":4119,"client_leaf":4129}}
+{"sig":"mldsa65","der_bytes":{"root":5548,"intermediate":5587,"server_leaf":5648,"client_leaf":5658}}

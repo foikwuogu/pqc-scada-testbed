@@ -1,0 +1,6 @@
+date_utc: 2026-12-14T02:25:16Z
+kernel: Linux 6.18.44-fc-v1607 x86_64
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+cpus: 2
+openssl_library: /nix/store/8dj39rr9xp8qpl3myqj8i04a8pwhyl60-openssl-3.6.1/lib/libssl.so.3
+iterations_per_config: 200 (plus 5 warm-up pairs discarded)

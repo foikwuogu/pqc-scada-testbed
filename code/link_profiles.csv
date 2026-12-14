@@ -1,0 +1,7 @@
+name,fwd_bps,rev_bps,owd_ms,mss,l2_bytes,half_duplex,label
+radio-9k6,9600,9600,50,536,8,1,Licensed narrowband radio 9.6 kbps (12.5 kHz)
+radio-19k2,19200,19200,50,536,8,1,Licensed narrowband radio 19.2 kbps
+lte-m,300000,375000,50,1400,0,0,LTE-M (Cat-M1) cellular
+lte-cat1,10000000,5000000,25,1400,0,0,LTE Cat-1 cellular
+geo-vsat,1000000,256000,300,1400,0,0,GEO satellite VSAT
+leo,100000000,10000000,20,1400,0,0,LEO satellite
