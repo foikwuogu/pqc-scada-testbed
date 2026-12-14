@@ -57,3 +57,14 @@ To record Pi CPU and memory for the paper, run Phase A on the Pi itself:
 netem shapes each direction separately, so it cannot reproduce a half-duplex radio; the radio
 results are a full-duplex lower bound. `compare.py` therefore compares against the model with half
 duplex switched off.
+
+## 6. Without root (unprivileged namespaces)
+
+On machines without sudo but with unprivileged user namespaces (Ubuntu and Debian default):
+
+```bash
+phaseB/run_cell_userns.sh lte-m 1 mldsa44 X25519MLKEM768 0 stateless 10 data/raw/phaseB_me.jsonl
+phaseB/run_batch.sh data/raw/phaseB_me.jsonl 150     # works through phaseB/cells.txt in time slices
+python3 phaseB/compare.py data/raw/phaseB_me.jsonl
+```
+The December 2026 run used exactly these scripts; `data/raw/ENVIRONMENT_phaseB.txt` describes it.

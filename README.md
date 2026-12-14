@@ -23,6 +23,12 @@ satellite.
 | Same, GEO VSAT | 1.90 s | 1.94 s | 2.45 s |
 | Resumed (stateful ticket), 9.6 kbps radio | 1.5 s | 5.3 s | 5.3 s |
 
+Phase B (real Linux TCP over netem, 789 connections in 102 cells, `data/raw/phaseB_*.jsonl`):
+measured / modelled time had a median ratio of 1.03 (0.98-1.12) without loss. ML-DSA-44 + hybrid
+on 9.6 kbps radio measured 28.5 s full duplex; ML-DSA-65 measured 37.3 s and missed 30 s every
+time; resumption with a stateful ticket measured 4.0 s. At 5% loss real TCP (SACK) beat the
+model by up to 68% on large flights: the model is the pessimistic bound. Raspberry Pi run pending.
+
 With mutual TLS, OpenSSL's default stateless session ticket carries the client certificate:
 4.4 kB per ticket with ML-DSA-44, against 79 bytes for a stateful ticket.
 
@@ -39,10 +45,11 @@ python3 code/02_build.py             # summaries and link-model scenarios
 ./code/03_run_linkmodel.sh           # 16,200 model cells, about 10 s
 python3 code/04_qa.py                # QA report; must end "ALL CHECKS PASSED"
 python3 code/05_figures.py           # figures + paper/stats.json (add --final after verification)
+python3 code/07_phaseB_summary.py    # Phase B (real Linux TCP over netem) vs model, adds to stats.json
 node code/06_manuscript.js           # manuscripts from stats.json (add --final after verification)
 ```
 
-Phase B: see `phaseB/README.md`.
+Phase B: see `phaseB/README.md`. Without root, use `phaseB/run_cell_userns.sh` / `phaseB/run_batch.sh` (unprivileged namespaces).
 
 ## Repository
 

@@ -35,11 +35,12 @@ with tempfile.TemporaryDirectory() as td:
         out = subprocess.run([str(ROOT / "bin/linksim"), str(sf), str(pf), f"{loss}", "2000", "1"], capture_output=True, text=True, check=True).stdout
         m = next(r for r in csv.DictReader(out.splitlines()) if r["profile"] == prof)
         ok = [r["t_first_poll_ms"] for r in rs if r["ok"]]
+        in30 = [t for t in ok if t <= 30000]           # runs use a long client timeout; 30 s is applied here
         meas_med = st.median(ok) if ok else float("nan")
         rows.append(dict(sig=sig, group=grp, mode=mode, tickets=tk, profile=prof, loss=loss, n=len(rs),
                          measured_median_ms=round(meas_med, 1), model_median_ms=float(m["median_ms"]),
                          ratio_measured_to_model=round(meas_med / float(m["median_ms"]), 2) if ok and float(m["median_ms"]) > 0 else "",
-                         measured_fail30=round(1 - len(ok) / len(rs), 3), model_fail30=float(m["fail30"]),
+                         measured_fail30=round(1 - len(in30) / len(rs), 3), model_fail30=float(m["fail30"]),
                          measured_tls_bytes=round(st.median(r["tls_tx"] + r["tls_rx"] for r in rs if r["ok"])) if ok else ""))
 out = ROOT / "data/processed/phaseB_vs_model.csv"
 with open(out, "w", newline="") as fh:

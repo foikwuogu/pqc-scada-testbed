@@ -10,9 +10,10 @@ items; these are yours.
 - [ ] Every number in the README table and both manuscripts re-read against `paper/stats.json`
 
 ## Phase B (required before submission)
-- [ ] `phaseB/run_netem.sh` on a Linux laptop or VM for at least radio-9k6, radio-19k2, lte-m, geo-vsat at 0, 1 and 5% loss
+- [x] Phase B on a Linux VM (Claude desktop VM on desktop-97dt35g, rootless runner): 6 profiles x 0/1/5% loss x 6 configurations, 789 connections, 2026-12-14
 - [ ] Laptop + Raspberry Pi run with `phaseB/shape_host.sh` for at least radio-9k6 and lte-m
-- [ ] `phaseB/compare.py` run; measured / model ratios written into the manuscript; conclusions revised where they disagree
+- [x] `phaseB/compare.py` run; ratios and Fig. 5 written into the manuscript (Section IV-G); loss conclusions revised
+- [ ] Read Section IV-G and the revised abstract, IV-C, IV-D, limitations and conclusion; agree or edit
 - [ ] Raspberry Pi CPU and memory figures added to Section IV-B
 
 ## Judgment calls to own (edit, or record your agreement)

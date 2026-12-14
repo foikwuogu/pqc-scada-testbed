@@ -23,4 +23,5 @@ data: all
 	./code/03_run_linkmodel.sh
 	python3 code/04_qa.py
 	python3 code/05_figures.py $(FINAL)
+	python3 code/07_phaseB_summary.py $(FINAL)
 	node code/06_manuscript.js $(FINAL)

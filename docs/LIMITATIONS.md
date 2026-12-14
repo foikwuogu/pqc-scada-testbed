@@ -5,8 +5,10 @@
    from `code/linksim.c`, a simplified TCP: initial window 10, slow start, RTO per RFC 6298 with
    a Linux-style 200 ms floor, timestamps, Eifel spurious-timeout undo, go-back-N after a real
    timeout. It has no SACK, fast retransmit, delayed ACK, pacing, PEP, or ARQ in the radio.
-   Phase B on real kernels exists to measure how far the model is off; until Phase B results
-   are in, every modelled timing is provisional.
+   Phase B (December 2026, 789 connections over Linux 6.8 TCP and netem) agrees with the model
+   within a median 3% without loss and at 1% loss. At 5% loss the model is pessimistic for large
+   flights (real TCP up to 68% faster), because it lacks SACK and fast retransmit; netem in turn
+   is optimistic, because it drops packets before they use link time. The two bracket reality.
 2. **Half duplex is modelled only in Phase A.** netem shapes each direction independently, so
    Phase B radio runs are a full-duplex lower bound.
 3. **Loss is independent per packet.** Real radio and satellite loss is bursty; bursts hurt

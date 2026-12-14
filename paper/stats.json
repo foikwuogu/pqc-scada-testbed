@@ -1203,5 +1203,131 @@
   "geo_t0_pq44_s": 2.45,
   "cpu_pq44_client_ms": 1.05,
   "cpu_pq44_server_ms": 0.99
+ },
+ "phaseB": {
+  "environment": [
+   "date_utc: 2026-12-14T05:07:56Z",
+   "host: Claude desktop Linux VM on desktop-97dt35g (Windows), Linux 6.8.0-149-generic x86_64",
+   "os: Ubuntu 22.04.5 LTS",
+   "cpu: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz",
+   "cpus: 4",
+   "openssl: 3.6.1 built from the official release tarball (sha256 b1bfedcd5b289ff22aee87c9d600f515767ebf45f77168cb6d64f231f518a82e)",
+   "emulation: unprivileged user+network namespaces, veth pair, tc netem rate/delay/loss per direction, MTU = MSS + 52",
+   "tcp: cubic congestion control; sack=1; timestamps=1"
+  ],
+  "connections": 789,
+  "cells": 102,
+  "ok_connections": 789,
+  "ratio_loss0": {
+   "median": 1.03,
+   "min": 0.98,
+   "max": 1.12,
+   "n": 36
+  },
+  "ratio_loss1": {
+   "median": 1.03,
+   "min": 0.98,
+   "max": 1.15,
+   "n": 36
+  },
+  "ratio_loss5": {
+   "median": 1.02,
+   "min": 0.32,
+   "max": 1.73,
+   "n": 30
+  },
+  "measured": {
+   "radio9k6_classical": {
+    "measured_ms": 4558.6,
+    "model_fullduplex_ms": 4182.6,
+    "n": 3,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 3992
+   },
+   "radio9k6_hybrid": {
+    "measured_ms": 6666.1,
+    "model_fullduplex_ms": 6271.1,
+    "n": 3,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 6257
+   },
+   "radio9k6_pq44": {
+    "measured_ms": 28520.0,
+    "model_fullduplex_ms": 27811.2,
+    "n": 3,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 28943
+   },
+   "radio9k6_pq65": {
+    "measured_ms": 37315.0,
+    "model_fullduplex_ms": 36513.6,
+    "n": 3,
+    "measured_fail30": 1.0,
+    "measured_tls_bytes": 38357
+   },
+   "radio9k6_pq44_resumed_stateful": {
+    "measured_ms": 3985.3,
+    "model_fullduplex_ms": 3793.6,
+    "n": 3,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 3305
+   },
+   "radio9k6_pq44_resumed_stateless": {
+    "measured_ms": 12052.0,
+    "model_fullduplex_ms": 12270.3,
+    "n": 3,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 11929
+   },
+   "radio19k2_pq44": {
+    "measured_ms": 14162.9,
+    "model_fullduplex_ms": 13808.3,
+    "n": 4,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 28927
+   },
+   "ltem_classical": {
+    "measured_ms": 418.7,
+    "model_fullduplex_ms": 402.9,
+    "n": 10,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 3992
+   },
+   "ltem_pq44": {
+    "measured_ms": 1033.8,
+    "model_fullduplex_ms": 1015.3,
+    "n": 10,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 28943
+   },
+   "geo_classical": {
+    "measured_ms": 1917.2,
+    "model_fullduplex_ms": 1898.4,
+    "n": 8,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 3992
+   },
+   "geo_pq44": {
+    "measured_ms": 2469.6,
+    "model_fullduplex_ms": 2449.6,
+    "n": 8,
+    "measured_fail30": 0.0,
+    "measured_tls_bytes": 28927
+   },
+   "radio9k6_pq44_loss5": {
+    "measured_ms": 28585.3,
+    "model_fullduplex_ms": 40915.5,
+    "n": 3,
+    "measured_fail30": 0.0,
+    "model_fail30": 0.862
+   },
+   "radio19k2_pq44_loss5": {
+    "measured_ms": 14187.7,
+    "model_fullduplex_ms": 20380.6,
+    "n": 4,
+    "measured_fail30": 0.0,
+    "model_fail30": 0.1085
+   }
+  }
  }
 }
