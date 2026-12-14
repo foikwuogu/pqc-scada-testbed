@@ -5,8 +5,8 @@ items; these are yours.
 
 ## Reproduce
 - [ ] Build on your own Linux machine with OpenSSL >= 3.5 (`make`), run 01-05; `qa_report.txt` ends "ALL CHECKS PASSED"
-- [ ] Byte counts in `handshake_summary.csv` match this release exactly (they are deterministic to within 16 bytes)
-- [ ] Modelled times in `linkmodel.csv` match this release exactly (the model is seeded and deterministic)
+- [ ] Byte counts in `handshake_summary.csv` match this release to within about 25 bytes (ECDSA and RSA signature lengths vary by a few bytes)
+- [ ] Modelled times in `linkmodel.csv` match to within tens of milliseconds and failure shares to within 0.1 point (only measured CPU time varies; the model itself is seeded)
 - [ ] Every number in the README table and both manuscripts re-read against `paper/stats.json`
 
 ## Phase B (required before submission)
