@@ -1,6 +1,7 @@
 # PQC SCADA Link Test Bed
 
 **Status: DRAFT v0.1 (December 2026). Not yet verified by the author. Do not cite.**
+Zenodo DOI (reserved, published at release): [10.5281/zenodo.25175790](https://doi.org/10.5281/zenodo.25175790)
 
 Open test bed measuring what post-quantum TLS 1.3 (ML-KEM key exchange, ML-DSA certificates)
 costs a secured SCADA poll (DNP3, Modbus/TCP) under IEC 62351-3-style mutual TLS, over the slow,

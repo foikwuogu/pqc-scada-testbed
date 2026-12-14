@@ -21,15 +21,23 @@ Nothing has been pushed or submitted. Every step below is yours, and none should
 3. Note: `data/raw/phaseA_handshakes.jsonl` is about 20 MB, under GitHub's 100 MB file limit.
 4. At submission: Settings > General > Danger zone > Change visibility > Public.
 
-## 2. Zenodo (at submission, or at acceptance)
+## 2. Zenodo: reserved DOI 10.5281/zenodo.25175790
 
-1. Log in at zenodo.org with ORCID 0009-0009-2222-1318.
-2. Account > GitHub > switch on `foikwuogu/pqc-scada-testbed`; then on GitHub draft a release,
-   tag `v1.0.0`. Zenodo archives it and mints a DOI.
-3. Edit the Zenodo record: creators from `AUTHORS.json` (with ORCIDs), license CC BY 4.0 for
-   data plus MIT for code, keywords from the manuscript, related identifier = the GitHub URL.
-4. Put the DOI in `CITATION.cff`, the README status line, both manuscripts (Data and Code
-   Availability) and your evidence log the same day.
+The DOI is already written into `CITATION.cff`, the README and both manuscripts. It resolves only
+once the reserved draft record is published.
+
+1. Log in at zenodo.org with ORCID 0009-0009-2222-1318 and open the draft record that holds the
+   reserved DOI (Upload > your drafts).
+2. Do **not** switch on the GitHub-Zenodo integration for this repository before that draft is
+   published: the integration mints a new DOI for each GitHub release, which would not match the
+   one already in the paper.
+3. Upload the release zip (`git archive --format=zip --prefix=pqc-scada-testbed/ -o pqc-scada-testbed-v1.0.0.zip HEAD`
+   after the `--final` rebuild), and set: creators in `AUTHORS.json` order with ORCIDs, title
+   from `CITATION.cff`, resource type Software (or Dataset), licence CC BY 4.0 (note MIT for
+   code in the description), keywords from the manuscript, related identifier = the GitHub URL,
+   version 1.0.0.
+4. Publish when you submit the paper (or keep it as a draft until acceptance; the reserved DOI
+   stays the same). Record the publication date in your evidence log.
 
 ## 3. IEEE Transactions on Industrial Informatics
 
@@ -39,7 +47,7 @@ Nothing has been pushed or submitted. Every step below is yours, and none should
 2. Submit through the journal's ScholarOne Manuscripts site (linked from the IEEE TII page).
    Prepare: title, abstract, index terms, author list in `AUTHORS.json` order with ORCIDs, cover
    letter, figures as separate high-resolution files (`paper/figures/*.png`, regenerated with `--final`).
-3. In the cover letter, state that code and data are available (GitHub link; Zenodo DOI if minted)
+3. In the cover letter, state that code and data are available (GitHub link and https://doi.org/10.5281/zenodo.25175790)
    and that the paper is not under review elsewhere.
 4. Save the manuscript ID and the submission confirmation PDF; write the evidence-log row.
 

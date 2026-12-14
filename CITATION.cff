@@ -24,7 +24,7 @@ authors:
     affiliation: "Electrical and Electronic Engineering Department, Petroleum Training Institute, Effurun, Delta State, Nigeria"
 license: MIT
 repository-code: "https://github.com/foikwuogu/pqc-scada-testbed"
-doi: "[VERIFY: Zenodo DOI after release]"
+doi: "10.5281/zenodo.25175790"
 keywords:
   - post-quantum cryptography
   - TLS 1.3
