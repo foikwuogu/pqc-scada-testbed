@@ -1,0 +1,40 @@
+PASS  CRC-16/DNP known-answer test ('123456789' -> 0xEA82)
+PASS  DNP3 request: start bytes 0x05 0x64
+PASS  DNP3 request: header CRC
+PASS  DNP3 request: data block 0 CRC
+PASS  DNP3 request: frame length = 10 + user data + 2 per block (27 bytes)
+PASS  DNP3 request: link control = primary, DIR=1, unconfirmed user data (0xC4)
+PASS  DNP3 request: transport FIR+FIN
+PASS  DNP3 request: application FIR+FIN, function 0x01 READ
+PASS  DNP3 request: objects g60v2, g60v3, g60v4, g60v1, all qualifier 0x06 (class 0-3 integrity poll)
+PASS  DNP3 response: start bytes 0x05 0x64
+PASS  DNP3 response: header CRC
+PASS  DNP3 response: data block 0 CRC
+PASS  DNP3 response: data block 1 CRC
+PASS  DNP3 response: data block 2 CRC
+PASS  DNP3 response: data block 3 CRC
+PASS  DNP3 response: data block 4 CRC
+PASS  DNP3 response: data block 5 CRC
+PASS  DNP3 response: data block 6 CRC
+PASS  DNP3 response: data block 7 CRC
+PASS  DNP3 response: data block 8 CRC
+PASS  DNP3 response: data block 9 CRC
+PASS  DNP3 response: data block 10 CRC
+PASS  DNP3 response: data block 11 CRC
+PASS  DNP3 response: frame length = 10 + user data + 2 per block (225 bytes)
+PASS  DNP3 response: link control 0x44 (DIR=0, unconfirmed user data)
+PASS  DNP3 response: addresses mirror the request
+PASS  DNP3 response: function 0x81 RESPONSE with 2-byte IIN
+PASS  DNP3 response: g30v1 qualifier 0x00 range 0-31
+PASS  DNP3 response: g1v2 qualifier 0x00 range 0-15
+PASS  DNP3 response: no trailing bytes
+PASS  Modbus request: MBAP protocol id 0
+PASS  Modbus request: MBAP length = bytes after the length field
+PASS  Modbus request: function code 0x03
+PASS  Modbus response: MBAP protocol id 0
+PASS  Modbus response: MBAP length = bytes after the length field
+PASS  Modbus response: function code 0x03
+PASS  Modbus request: start 0, quantity 10
+PASS  Modbus response: byte count 20 = 2 x quantity
+PASS  Modbus response echoes the transaction and unit id
+RESULT: ALL CHECKS PASSED (39/39)

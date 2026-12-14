@@ -22,6 +22,8 @@ data: all
 	python3 code/02_build.py
 	./code/03_run_linkmodel.sh
 	python3 code/04_qa.py
+	python3 code/09_frame_check.py
+	./code/08_cpu_sensitivity.sh
 	python3 code/05_figures.py $(FINAL)
 	python3 code/07_phaseB_summary.py $(FINAL)
 	node code/06_manuscript.js $(FINAL)

@@ -19,3 +19,18 @@ Every packet adds 52 bytes of TCP/IPv4 header (20 + 20 + 12 for timestamps); rad
 8 bytes of link framing (assumption).
 
 Sources (accessed 2026-12-13): see the reference list in `paper/references.md`.
+
+## Source basis after peer review (2026-12-14)
+
+The reviewer asked that link parameters rest on more than product announcements. Each profile
+now has a primary basis, with manufacturer data kept only as labelled examples
+(manuscript Section III-C, references [16]-[22], [29]-[31]):
+
+| Profile | Primary basis | Supporting, labelled |
+|---|---|---|
+| radio-9k6 | 47 CFR 90.209 (12.5 kHz channels since 2013) and 90.203(j) (>= 4,800 bit/s per 6.25 kHz = 9.6 kbps per 12.5 kHz) [29] | Ritron, Raveon [16], [17] (manufacturer data) |
+| radio-19k2 | Same channel; 19.2 kbps radios in 12.5 kHz exist | FreeWave [18] (manufacturer data) |
+| lte-m | 3GPP TS 36.306 UE category M1 [30] | GSMA [19] (industry association); Nordic [20] (manufacturer data) for HD-FDD 300/375 kbps |
+| geo-vsat | Endres et al. 2022: GEO RTT of 600 ms or more typical [21]; no PEP assumed | - |
+| leo | Michel et al., IMC 2022: ~20 ms minimum latency [31] | Starlink network update [22] (operator data) |
+| lte-cat1 | 3GPP Cat-1 10/5 Mbps (as before) | - |

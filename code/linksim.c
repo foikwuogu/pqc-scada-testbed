@@ -15,9 +15,11 @@
  *
  * Output (stdout, CSV), one row per scenario x profile x loss:
  *   scenario,profile,loss,runs,median_ms,p95_ms,mean_ms,fail10,fail30,mean_wire_bytes,
- *   mean_retx,first_ms
+ *   mean_retx,first_ms,p25_ms,p75_ms,median_lo_ms,median_hi_ms,fail30_lo,fail30_hi
  *   first_ms is the time of a loss-free run; fail10 / fail30 are the shares of runs not
- *   finished within 10 s / 30 s.
+ *   finished within 10 s / 30 s. median_lo/hi: distribution-free 95% confidence interval
+ *   for the median from order statistics (ranks n/2 -/+ 1.96 sqrt(n)/2); fail30_lo/hi:
+ *   Wilson 95% score interval for the 30 s failure probability.
  *
  * TCP model (deliberately simple, documented in docs/LIMITATIONS.md):
  *   - SYN / SYN-ACK exchange; SYN retransmitted at 1, 2, 4, ... s (6 tries), SYN-ACK
@@ -196,7 +198,7 @@ int main(int argc, char **argv) {
     for (char *t = strtok(ls, ","); t && nl < 16; t = strtok(NULL, ",")) losses[nl++] = atof(t);
     int runs = atoi(argv[4]); double cpu_scale = atof(argv[5]);
     double *times = malloc(sizeof(double) * (runs > 1 ? runs : 1));
-    printf("scenario,profile,loss,runs,median_ms,p95_ms,mean_ms,fail10,fail30,mean_wire_bytes,mean_retx,first_ms\n");
+    printf("scenario,profile,loss,runs,median_ms,p95_ms,mean_ms,fail10,fail30,mean_wire_bytes,mean_retx,first_ms,p25_ms,p75_ms,median_lo_ms,median_hi_ms,fail30_lo,fail30_hi\n");
     for (int s = 0; s < ns; s++) for (int p = 0; p < np; p++) {
         P = 0; rseed(1); double first = run_once(&sc[s], &pr[p], cpu_scale);
         for (int l = 0; l < nl; l++) {
@@ -210,9 +212,17 @@ int main(int argc, char **argv) {
             }
             qsort(times, R, sizeof(double), cmpd);
             double med = times[R / 2], p95 = times[(int)floor(0.95 * (R - 1))];
-            printf("%s,%s,%.4f,%d,%.1f,%.1f,%.1f,%.4f,%.4f,%.0f,%.3f,%.1f\n", sc[s].id, pr[p].name, P, R,
-                   isfinite(med) ? med : -1, isfinite(p95) ? p95 : -1, fin ? tsum / fin : -1,
-                   (double)f10 / R, (double)f30 / R, wsum / R, rsum / R, first);
+            double q25 = times[(int)floor(0.25 * (R - 1))], q75 = times[(int)floor(0.75 * (R - 1))];
+            int jl = (int)floor(R / 2.0 - 1.96 * sqrt((double)R) / 2.0), ju = (int)ceil(R / 2.0 + 1.96 * sqrt((double)R) / 2.0);
+            if (jl < 0) jl = 0; if (ju > R - 1) ju = R - 1;
+            double mlo = times[jl], mhi = times[ju];
+            double ph = (double)f30 / R, z = 1.96, den = 1 + z * z / R, cen = (ph + z * z / (2.0 * R)) / den,
+                   hw = z * sqrt(ph * (1 - ph) / R + z * z / (4.0 * R * R)) / den;
+            double wlo = R > 1 ? fmax(0, cen - hw) : ph, whi = R > 1 ? fmin(1, cen + hw) : ph;
+            #define FIN(x) (isfinite(x) ? (x) : -1)
+            printf("%s,%s,%.4f,%d,%.1f,%.1f,%.1f,%.4f,%.4f,%.0f,%.3f,%.1f,%.1f,%.1f,%.1f,%.1f,%.4f,%.4f\n", sc[s].id, pr[p].name, P, R,
+                   FIN(med), FIN(p95), fin ? tsum / fin : -1,
+                   (double)f10 / R, (double)f30 / R, wsum / R, rsum / R, first, FIN(q25), FIN(q75), FIN(mlo), FIN(mhi), wlo, whi);
         }
     }
     return 0;

@@ -38,15 +38,20 @@ def stamp(fig):
         fig.text(0.995, 0.005, "DRAFT - not verified", ha="right", va="bottom", fontsize=7, color="#b00020")
 
 CONFIGS = [  # (key, label, sig, group)
-    ("classical", "ECDSA P-256 + X25519 (today)", "ecdsa-p256", "x25519"),
-    ("hybrid_kex", "ECDSA P-256 + X25519MLKEM768", "ecdsa-p256", "X25519MLKEM768"),
-    ("pq44", "ML-DSA-44 + X25519MLKEM768", "mldsa44", "X25519MLKEM768"),
-    ("pq65", "ML-DSA-65 + X25519MLKEM768", "mldsa65", "X25519MLKEM768"),
-    ("pq65_1024", "ML-DSA-65 + ML-KEM-1024", "mldsa65", "MLKEM1024"),
+    # Terminology: key exchange (KEX) and authentication are named separately. "Hybrid KEX"
+    # = X25519MLKEM768; "PQ auth" = ML-DSA certificates; "fully PQ" = pure ML-KEM + ML-DSA.
+    ("classical", "ECDSA + X25519 (classical)", "ecdsa-p256", "x25519"),
+    ("hybrid_kex", "ECDSA + X25519MLKEM768 (hybrid KEX)", "ecdsa-p256", "X25519MLKEM768"),
+    ("pq44", "ML-DSA-44 + X25519MLKEM768 (PQ auth, hybrid KEX)", "mldsa44", "X25519MLKEM768"),
+    ("pure_pq44", "ML-DSA-44 + ML-KEM-768 (fully PQ)", "mldsa44", "MLKEM768"),
+    ("pq65", "ML-DSA-65 + X25519MLKEM768 (PQ auth, hybrid KEX)", "mldsa65", "X25519MLKEM768"),
+    ("pq65_1024", "ML-DSA-65 + ML-KEM-1024 (fully PQ)", "mldsa65", "MLKEM1024"),
     ("rsa", "RSA-2048 + X25519 (legacy)", "rsa2048", "x25519"),
 ]
 stats = {"environment": (ROOT / "data/raw/ENVIRONMENT.txt").read_text().strip().splitlines(),
-         "counts": {"handshakes": bc["raw_rows"], "configurations": bc["configs"],
+         # bc["configs"] counts configuration x handshake mode (full, resumed) cells: 112 x 2 = 224.
+         "counts": {"handshakes": bc["raw_rows"], "configurations": bc["configs"] // 2, "config_mode_cells": bc["configs"],
+                    "handshakes_per_mode": bc["raw_rows"] // bc["configs"],
                     "scenarios": len({r["scenario"] for r in lm}), "model_rows": len(lm),
                     "runs_per_lossy_cell": int(max(int(r["runs"]) for r in lm))},
          "cert_der_bytes": bc["cert_der_bytes"], "configs": {}}
@@ -61,7 +66,7 @@ for key, label, sig, group in CONFIGS:
          "resumed_bytes_stateful": int(float(srow(sig, group, "resumed", "stateful")["bytes_total"])),
          "resumed_clienthello_stateless": int(float(srow(sig, group, "resumed", "stateless")["f1_bytes"])),
          "resumed_clienthello_stateful": int(float(srow(sig, group, "resumed", "stateful")["f1_bytes"])),
-         "cpu_client_ms": round(float(r["cpu_client_med_us"]) / 1000, 2), "cpu_server_ms": round(float(r["cpu_server_med_us"]) / 1000, 2),
+         "cpu_client_ms": round(float(r["cpu_client_med_us"]) / 1000, 2), "cpu_server_ms": round(float(r["cpu_server_med_us"]) / 1000, 2), "cpu_client_p95_ms": round(float(r["cpu_client_p95_us"]) / 1000, 2), "cpu_server_p95_ms": round(float(r["cpu_server_p95_us"]) / 1000, 2),
          "heap_client_kib": round(float(r["heap_client_med"]) / 1024, 1), "heap_server_kib": round(float(r["heap_server_med"]) / 1024, 1),
          "links": {}}
     for p in prof:
@@ -69,7 +74,11 @@ for key, label, sig, group in CONFIGS:
         c["links"][n] = {"t0_ms": float(full["first_ms"]), "t0_resumed_stateful_ms": float(res["first_ms"]),
                          "fail30": {f"{float(x['loss'])*100:g}%": float(x["fail30"]) for x in lm if x["scenario"] == sid(sig, group) and x["profile"] == n},
                          "fail30_resumed_stateful": {f"{float(x['loss'])*100:g}%": float(x["fail30"]) for x in lm if x["scenario"] == sid(sig, group, "resumed", "stateful") and x["profile"] == n},
-                         "p95_ms": {f"{float(x['loss'])*100:g}%": float(x["p95_ms"]) for x in lm if x["scenario"] == sid(sig, group) and x["profile"] == n}}
+                         "p95_ms": {f"{float(x['loss'])*100:g}%": float(x["p95_ms"]) for x in lm if x["scenario"] == sid(sig, group) and x["profile"] == n},
+                         "fail30_ci95": {f"{float(x['loss'])*100:g}%": [float(x["fail30_lo"]), float(x["fail30_hi"])] for x in lm if x["scenario"] == sid(sig, group) and x["profile"] == n},
+                         "median_ms": {f"{float(x['loss'])*100:g}%": float(x["median_ms"]) for x in lm if x["scenario"] == sid(sig, group) and x["profile"] == n},
+                         "median_ci95_ms": {f"{float(x['loss'])*100:g}%": [float(x["median_lo_ms"]), float(x["median_hi_ms"])] for x in lm if x["scenario"] == sid(sig, group) and x["profile"] == n},
+                         "iqr_ms": {f"{float(x['loss'])*100:g}%": [float(x["p25_ms"]), float(x["p75_ms"])] for x in lm if x["scenario"] == sid(sig, group) and x["profile"] == n}}
     stats["configs"][key] = c
 stats["plaintext"] = {p["name"]: float(lrow(PLAIN, p["name"])["first_ms"]) for p in prof}
 r0 = srow("ecdsa-p256", "x25519")
@@ -93,6 +102,14 @@ stats["headline"] = {
     "geo_t0_pq44_s": round(p44["links"]["geo-vsat"]["t0_ms"] / 1000, 2),
     "cpu_pq44_client_ms": p44["cpu_client_ms"], "cpu_pq44_server_ms": p44["cpu_server_ms"],
 }
+lossy = [r for r in lm if int(r["runs"]) > 1]
+stats["mc"] = {"max_wilson_halfwidth_pp": round(max(float(r["fail30_hi"]) - float(r["fail30_lo"]) for r in lossy) / 2 * 100, 1)}
+# CPU sensitivity (08_cpu_sensitivity.sh): loss-free time with every cpu_us x1, x10, x50.
+cs = list(csv.DictReader(open(P / "cpu_sensitivity.csv")))
+stats["cpu_sensitivity"] = {}
+for key, s_ in {"classical": sid("ecdsa-p256", "x25519"), "pq44": sid("mldsa44", "X25519MLKEM768"), "pq65": sid("mldsa65", "X25519MLKEM768"),
+                "pure_pq44": sid("mldsa44", "MLKEM768"), "pq44_resumed_stateful": sid("mldsa44", "X25519MLKEM768", "resumed", "stateful")}.items():
+    stats["cpu_sensitivity"][key] = {p["name"]: {f"x{r['cpu_scale']}": float(r["t0_ms"]) for r in cs if r["scenario"] == s_ and r["profile"] == p["name"]} for p in prof}
 (ROOT / "paper/stats.json").write_text(json.dumps(stats, indent=1))
 
 # ---- Figure 1: handshake bytes by direction ----
@@ -106,7 +123,7 @@ ax.barh(y, r2m, left=[a + 0.15 for a in m2r], color=S2, height=0.55, label="RTU 
 for i, (a, b) in enumerate(zip(m2r, r2m)):
     ax.text(a + b + 0.6, i, f"{a + b:.1f} kB", va="center", fontsize=8, color=INK)
 ax.set_yticks(list(y)); ax.set_yticklabels(labels, fontsize=8)
-ax.set_xlabel("Handshake bytes on the wire (kB), full mutual-TLS handshake")
+ax.set_xlabel("Bytes on the wire (kB), full mutual-TLS handshake")
 ax.xaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True)
 ax.legend(frameon=False, loc="lower right", fontsize=8)
 ax.set_xlim(0, max(a + b for a, b in zip(m2r, r2m)) * 1.18)
@@ -115,8 +132,8 @@ fig.tight_layout(); stamp(fig); fig.savefig(F / "fig1_handshake_bytes.png"); plt
 # ---- Figure 2: time to first secured poll, loss-free, per link (log scale) ----
 order = ["radio-9k6", "radio-19k2", "geo-vsat", "lte-m", "lte-cat1", "leo"]
 names = {p["name"]: p["label"] for p in prof}
-series = [("No TLS (reference)", None, "#8a8a8a", "o"), ("ECDSA + X25519", "classical", S1, "o"),
-          ("ECDSA + X25519MLKEM768", "hybrid_kex", S2, "s"), ("ML-DSA-44 + X25519MLKEM768", "pq44", S3, "D"),
+series = [("No TLS (reference)", None, "#8a8a8a", "o"), ("ECDSA + X25519 (classical)", "classical", S1, "o"),
+          ("ECDSA + X25519MLKEM768 (hybrid KEX)", "hybrid_kex", S2, "s"), ("ML-DSA-44 + X25519MLKEM768", "pq44", S3, "D"),
           ("ML-DSA-65 + X25519MLKEM768", "pq65", S4, "^")]
 fig, ax = plt.subplots(figsize=(6.6, 3.2))
 for j, (lab, key, col, mk) in enumerate(series):
@@ -133,13 +150,14 @@ fig.tight_layout(); stamp(fig); fig.savefig(F / "fig2_time_to_first_poll.png"); 
 # ---- Figure 3: failure share vs loss on narrowband radio ----
 fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.3), sharey=True)
 lines = [("ECDSA + X25519, full", sid("ecdsa-p256", "x25519"), S1, "-"),
-         ("ML-DSA-44 + hybrid, full", sid("mldsa44", "X25519MLKEM768"), S3, "-"),
-         ("ML-DSA-65 + hybrid, full", sid("mldsa65", "X25519MLKEM768"), S4, "-"),
-         ("ML-DSA-44 + hybrid, resumed (stateful ticket)", sid("mldsa44", "X25519MLKEM768", "resumed", "stateful"), S2, "--")]
+         ("ML-DSA-44 + X25519MLKEM768, full", sid("mldsa44", "X25519MLKEM768"), S3, "-"),
+         ("ML-DSA-65 + X25519MLKEM768, full", sid("mldsa65", "X25519MLKEM768"), S4, "-"),
+         ("ML-DSA-44 + X25519MLKEM768, resumed (stateful ticket)", sid("mldsa44", "X25519MLKEM768", "resumed", "stateful"), S2, "--")]
 for ax, pn in zip(axes, ["radio-9k6", "radio-19k2"]):
     for lab, s, col, ls in lines:
-        pts = sorted((float(r["loss"]) * 100, float(r["fail30"]) * 100) for r in lm if r["scenario"] == s and r["profile"] == pn)
-        ax.plot([a for a, b in pts], [b for a, b in pts], color=col, ls=ls, lw=2, marker="o", ms=4, label=lab)
+        pts = sorted((float(r["loss"]) * 100, float(r["fail30"]) * 100, float(r["fail30_lo"]) * 100, float(r["fail30_hi"]) * 100) for r in lm if r["scenario"] == s and r["profile"] == pn)
+        ax.fill_between([q[0] for q in pts], [q[2] for q in pts], [q[3] for q in pts], color=col, alpha=0.18, lw=0)
+        ax.plot([q[0] for q in pts], [q[1] for q in pts], color=col, ls=ls, lw=2, marker="o", ms=4, label=lab)
     ax.set_title(names[pn], fontsize=8.5, color=INK); ax.set_xlabel("Packet loss (%)")
     if pn == "radio-9k6":
         ax.text(5, 88, "Both ML-DSA lines sit at 100%:\nthe handshake alone exceeds 30 s", fontsize=6.5, color=INK2, ha="center", va="top")
@@ -157,15 +175,15 @@ vals = [p44["bytes_total"] / 1000, p44["resumed_bytes_stateless"] / 1000, p44["r
 ax.barh(range(3), vals, color=[S3, S2, S1], height=0.55)
 for i, v in enumerate(vals): ax.text(v + 0.4, i, f"{v:.1f} kB", va="center", fontsize=8, color=INK)
 ax.set_yticks(range(3)); ax.set_yticklabels(cats, fontsize=8); ax.invert_yaxis()
-ax.set_xlabel("Bytes on the wire (kB), ML-DSA-44 + X25519MLKEM768, mutual TLS, ticket flight included")
+ax.set_xlabel("Bytes on the wire (kB), ticket flight included")
 ax.xaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True); ax.set_xlim(0, max(vals) * 1.15)
 fig.tight_layout(); stamp(fig); fig.savefig(F / "fig4_resumption_bytes.png"); plt.close(fig)
 
 # ---- Table 1: crypto cost per configuration (CSV for the manuscript) ----
 with open(ROOT / "paper/tables/table1_crypto_cost.csv", "w", newline="") as fh:
     w = csv.writer(fh)
-    w.writerow(["Configuration", "Total bytes", "Master->RTU", "RTU->Master", "Client CPU (ms)", "Server CPU (ms)", "Client heap (KiB)", "Server heap (KiB)"])
+    w.writerow(["Configuration", "Total bytes", "Master->RTU", "RTU->Master", "Client CPU ms, median (p95)", "Server CPU ms, median (p95)", "Client heap (KiB)", "Server heap (KiB)"])
     for k, *_ in CONFIGS:
         c = stats["configs"][k]
-        w.writerow([c["label"], c["bytes_total"], c["bytes_master_to_rtu"], c["bytes_rtu_to_master"], c["cpu_client_ms"], c["cpu_server_ms"], c["heap_client_kib"], c["heap_server_kib"]])
+        w.writerow([c["label"], c["bytes_total"], c["bytes_master_to_rtu"], c["bytes_rtu_to_master"], f'{c["cpu_client_ms"]} ({c["cpu_client_p95_ms"]})', f'{c["cpu_server_ms"]} ({c["cpu_server_p95_ms"]})', c["heap_client_kib"], c["heap_server_kib"]])
 print(json.dumps(stats["headline"], indent=1))

@@ -432,6 +432,12 @@ int main(int argc, char **argv) {
     g_argc = argc; g_argv = argv;
     if (argc < 2) { fprintf(stderr, "usage: pqbench certs|mem|server|client [options]\n"); return 2; }
     if (!strcmp(argv[1], "mem")) CRYPTO_set_mem_functions(cm, cr, cf);
+    if (!strcmp(argv[1], "frames")) {          /* hex dump of the four SCADA frames, for code/09_frame_check.py */
+        uint8_t f[512]; size_t n; const char *nm[4] = {"dnp3_request", "dnp3_response", "modbus_request", "modbus_response"};
+        for (int k = 0; k < 4; k++) { n = k == 0 ? dnp3_request(f) : k == 1 ? dnp3_response(f) : k == 2 ? modbus_request(f) : modbus_response(f);
+            printf("%s ", nm[k]); for (size_t i = 0; i < n; i++) printf("%02x", f[i]); printf("\n"); }
+        return 0;
+    }
     if (!strcmp(argv[1], "certs")) return mode_certs();
     if (!strcmp(argv[1], "mem")) return mode_mem();
     if (!strcmp(argv[1], "server")) return mode_server();
