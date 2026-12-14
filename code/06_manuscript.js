@@ -134,7 +134,7 @@ const backmatter = () => [
   h1("Data and Code Availability"),
   p(`The harness, link model, scripts, raw handshake records, processed results, QA report and Phase B kit are available at [VERIFY: GitHub URL] and archived at [VERIFY: Zenodo DOI] under the MIT (code) and CC BY 4.0 (data) licences.`),
   h1("Use of AI Tools"),
-  p(`[VERIFY: wording and the journal's policy.] An AI assistant (Claude, Anthropic) was used to help write the test-bed code, run the experiments and draft this manuscript. The author designed the study, verified every measurement and reference, and takes full responsibility for the content.`),
+  p(`[VERIFY: wording and the journal's policy.] An AI assistant (Claude, Anthropic) was used to help write the test-bed code, run the experiments and draft this manuscript. The authors designed the study, verified every measurement and reference, and take full responsibility for the content.`),
   h1("References"),
   ...fs.readFileSync(path.join(ROOT, "paper/references.md"), "utf8").split("\n").filter(l => /^\[\d+\]/.test(l)).map(l => new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: l, font: FONT, size: 18 })] })),
 ];

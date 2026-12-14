@@ -1,10 +1,10 @@
 {
-  "_comment": "Author block for this project. Every document, citation file, Zenodo record, manuscript author list and commit reads from here. Order is author order. Co-author entries are placeholders until the author supplies them.",
+  "_comment": "Author block for this project, as supplied by the lead author on 2026-12-13. Every document, citation file, Zenodo record, manuscript author list and commit reads from here. Order is author order.",
   "authors": [
     {
-      "name": "Ogochukwu Friday Ikwuogu",
+      "name": "Friday Ogochukwu Ikwuogu",
       "family": "Ikwuogu",
-      "given": "Ogochukwu Friday",
+      "given": "Friday Ogochukwu",
       "orcid": "0009-0009-2222-1318",
       "email": "fo.ikwuogu@gmail.com",
       "affiliation": "Independent Researcher, Odessa, Texas, USA",
@@ -12,12 +12,32 @@
       "corresponding": true
     },
     {
-      "name": "[VERIFY: co-author 2 full name]",
-      "family": "",
-      "given": "",
+      "name": "Ayodeji Olutosin Ejiade",
+      "family": "Ejiade",
+      "given": "Ayodeji Olutosin",
       "orcid": "",
-      "email": "[VERIFY: email]",
-      "affiliation": "[VERIFY: department, institution, city, country]",
+      "email": "ejiadedeji@gmail.com",
+      "affiliation": "Software Engineer, Microsoft, Redmond, Washington, USA",
+      "roles": ["[VERIFY: CRediT roles]"],
+      "corresponding": false
+    },
+    {
+      "name": "Adedayo Adeyemi",
+      "family": "Adeyemi",
+      "given": "Adedayo",
+      "orcid": "",
+      "email": "aadeyemi@emich.edu",
+      "affiliation": "Geographical Information System Department, Eastern Michigan University, USA",
+      "roles": ["[VERIFY: CRediT roles]"],
+      "corresponding": false
+    },
+    {
+      "name": "Silas Abutu",
+      "family": "Abutu",
+      "given": "Silas",
+      "orcid": "",
+      "email": "abutu_s@pti.edu.ng",
+      "affiliation": "Electrical and Electronic Engineering Department, Petroleum Training Institute, Effurun, Delta State, Nigeria",
       "roles": ["[VERIFY: CRediT roles]"],
       "corresponding": false
     }

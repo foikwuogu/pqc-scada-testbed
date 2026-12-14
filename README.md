@@ -64,5 +64,5 @@ anchored to public sources (`docs/LINK_PROFILES.md`).
 ## License and citation
 
 Code: MIT (`LICENSE`). Data, figures and documents: CC BY 4.0 (`LICENSE-DATA`).
-Cite with `CITATION.cff`. Maintainer: Ogochukwu Friday Ikwuogu, fo.ikwuogu@gmail.com,
+Cite with `CITATION.cff`. Authors: Friday Ogochukwu Ikwuogu (lead and maintainer), Ayodeji Olutosin Ejiade, Adedayo Adeyemi, Silas Abutu. Contact: fo.ikwuogu@gmail.com,
 ORCID 0009-0009-2222-1318.
