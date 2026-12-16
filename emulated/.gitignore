@@ -1,0 +1,22 @@
+# build outputs
+handshake/src/hs_bench
+scada/dnp3/build/
+*.o
+# local environments
+.venv/
+__pycache__/
+*.pyc
+# generated keys: never commit private keys; make certs regenerates them
+certs/
+certs-oqs34/
+handshake/src/hs_bench34
+*.key
+# scratch runs and packages (the published run lives in results/, the package in dist/ is rebuilt)
+results-quick/
+results-*/
+dist/
+# editors / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp

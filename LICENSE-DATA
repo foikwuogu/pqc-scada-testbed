@@ -1,6 +1,6 @@
-Data, figures and documents in data/, paper/ and docs/ are licensed under the
+Data, figures and documents in data/, paper/, docs/ and emulated/results/ are licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
 Copyright (c) 2026 Friday Ogochukwu Ikwuogu, Ayodeji Olutosin Ejiade, Adedayo Adeyemi, Silas Abutu. Attribute as given in CITATION.cff.
-Code in code/, phaseB/ and scripts/ is under the MIT License (LICENSE).
+Code in code/, phaseB/, scada/, emulated/, dashboard/ and scripts/ is under the MIT License (LICENSE).

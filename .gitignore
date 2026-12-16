@@ -10,3 +10,5 @@ node_modules/
 scada/done_*/
 phaseB/done*/
 phaseB/parts_*/
+# figures of the emulated-link run are part of the data (the paper uses the PDFs)
+!emulated/results/figures/*.pdf

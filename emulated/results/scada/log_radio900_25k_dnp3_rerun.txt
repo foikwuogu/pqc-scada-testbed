@@ -1,0 +1,4504 @@
+outstation: group=X25519MLKEM768 sig=mldsa65 port=20001
+outstation: group=MLKEM768 sig=mldsa65 port=20001
+ms(1796997052101) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997052110) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=ecdsa-p256 port=20001
+ms(1796997052128) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997057806) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997062213) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997062364) WARN    outstation - unsolicited confirm timeout
+ms(1796997062401) WARN    outstation - unsolicited confirm timeout
+channel state change: OPEN
+ms(1796997064400) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 1)
+ms(1796997064433) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 1)
+ms(1796997064957) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997067087) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997067090) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997068024) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997070133) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997071726) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997073350) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997074744) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997082980) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997083533) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997085139) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997087857) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997089759) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997090649) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997090695) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997095150) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997097553) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997100448) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997100835) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997102007) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997105089) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997107201) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997108557) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997111155) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997112094) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997112097) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997114643) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997117484) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997118725) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997119895) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997120646) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997122820) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997125716) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997126106) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997128543) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: CLOSED
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997132223) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997134036) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997135076) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997138435) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997141492) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997141601) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997143077) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997145114) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997146583) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997148773) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997151487) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997153697) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997159643) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997162460) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997166540) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997166665) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997168135) WARN    outstation - unsolicited confirm timeout
+channel state change: OPEN
+ms(1796997170175) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997172842) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 14)
+{"c2s": [816, 90, 0], "s2c": [818, 91, 0]}
+ms(1796997174438) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=mldsa44 port=20001
+ms(1796997174617) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997177133) WARN    outstation - unsolicited confirm timeout
+ms(1796997177323) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 6)
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997178492) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997181379) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997184834) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997188601) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997189156) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+outstation: group=X25519 sig=ecdsa-p256 port=20001
+ms(1796997190357) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+outstation: group=MLKEM768 sig=mldsa65 port=20001
+ms(1796997193200) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997194564) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997196708) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997197690) WARN    outstation - solicited confirm timeout
+ms(1796997198387) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=ecdsa-p256 port=20001
+ms(1796997198573) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+outstation: group=X25519MLKEM768 sig=mldsa44 port=20001
+ms(1796997199252) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997200513) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997200713) WARN    outstation - received solicited confirm while waiting for unsolicited confirm (seq: 2)
+ms(1796997201144) WARN    outstation - unsolicited confirm timeout
+ms(1796997201413) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997202075) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997202151) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997203551) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997204754) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997204883) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997205749) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997205831) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997205884) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 15)
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997207151) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997208225) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997209740) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997210118) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997210384) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=mldsa65 port=20001
+ms(1796997210522) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997211780) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997212148) WARN    outstation - unsolicited confirm timeout
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997213282) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997213717) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997214093) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997214527) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997215702) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997216493) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997217261) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997217456) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997217839) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997218064) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997218649) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997219848) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997219888) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997221455) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997221535) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997221696) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997222767) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997222962) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997223150) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997224092) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997224161) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997225076) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997226585) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997226795) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997228504) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997228683) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997228874) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997230191) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997231982) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: CLOSED
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997232755) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997233409) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997234303) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997234369) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+outstation: group=X25519 sig=ecdsa-p256 port=20001
+ms(1796997235369) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997235657) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997236289) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997236511) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997237269) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997237794) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997238093) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997239349) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997239779) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997241293) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997241393) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997241942) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997242146) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997242185) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997242669) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997242790) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997244268) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997244605) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997244986) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997245046) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997246139) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997246908) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997247283) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997247448) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997248528) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997248607) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997248693) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997248801) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997249149) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997250636) WARN    outstation - unsolicited confirm timeout
+ms(1796997250766) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997250975) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997251103) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997251187) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+outstation: group=X25519MLKEM768 sig=mldsa44 port=20001
+ms(1796997251864) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997252989) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997253078) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997253257) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997253768) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997253866) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997254001) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997254087) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=mldsa65 port=20001
+ms(1796997255040) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997255133) WARN    outstation - unsolicited confirm with wrong seq: 14, expected: 15
+ms(1796997255313) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997255548) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997256056) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997256666) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997256671) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=MLKEM768 sig=mldsa65 port=20001
+ms(1796997257171) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997257528) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997257567) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997257723) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=ecdsa-p256 port=20001
+ms(1796997257929) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997258353) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+outstation: group=X25519 sig=ecdsa-p256 port=20001
+ms(1796997259347) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997260037) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997260120) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997260132) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997260885) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997260925) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997261997) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997262439) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997263035) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997263088) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997263578) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997263667) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997263845) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997263922) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997264470) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997264892) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997265277) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997265639) WARN    outstation - unsolicited confirm timeout
+outstation: group=X25519MLKEM768 sig=ecdsa-p256 port=20001
+ms(1796997265670) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997265721) WARN    outstation - unsolicited confirm timeout
+ms(1796997265946) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997266044) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997266057) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 3)
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997266207) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997266531) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997266706) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997267538) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997267759) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997268103) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997268315) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997268373) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997268508) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997268628) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997268799) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997269372) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997269391) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997269589) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997269750) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997270639) WARN    outstation - unsolicited confirm timeout
+channel state change: OPEN
+ms(1796997271032) WARN    outstation - unsolicited confirm with wrong seq: 9, expected: 10
+ms(1796997271056) WARN    outstation - unsolicited confirm with wrong seq: 9, expected: 10
+ms(1796997271146) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997271199) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997271509) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997271515) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997271773) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997271907) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997272107) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997272863) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997272864) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997272865) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997273297) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997273417) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997273584) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997273793) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997273811) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997274348) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997274809) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997274880) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997275348) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997275539) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997275661) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997275964) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997276363) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997276975) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997277001) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997277005) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997277248) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997277570) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997277725) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997278264) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997278855) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997278871) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997279046) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997279256) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997279311) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997279926) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997280055) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: CLOSED
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997280485) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997280823) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997281489) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997281789) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997282098) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997282639) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997282917) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997282919) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997283283) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997283402) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997283830) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997284581) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997284802) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997285047) WARN    outstation - unsolicited confirm timeout
+ms(1796997285102) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997285134) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997285189) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997285190) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997285329) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997285396) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997286775) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997286984) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997287016) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997287083) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997287178) WARN    outstation - unsolicited confirm timeout
+ms(1796997287258) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 10)
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997287530) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997287602) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997288004) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [767, 41, 0], "s2c": [763, 37, 0]}
+outstation: group=X25519MLKEM768 sig=mldsa44 port=20001
+ms(1796997288397) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997288660) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997288956) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997289277) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997289348) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997289353) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997289659) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997289818) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 11)
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997290266) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [734, 73, 0], "s2c": [743, 93, 0]}
+ms(1796997290476) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519 sig=ecdsa-p256 port=20001
+ms(1796997290564) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997290765) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997291098) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997291482) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997291877) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997292507) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997292993) WARN    outstation - unsolicited confirm timeout
+ms(1796997292997) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997293032) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=mldsa65 port=20001
+ms(1796997293098) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997293201) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 4)
+ms(1796997293275) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997293469) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997293643) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997293713) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997294068) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997294142) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997294174) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997294954) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997295009) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997295318) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997295587) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997295610) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997295704) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997295988) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997296533) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997296612) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997296661) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997296702) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997297855) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997298120) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997298278) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997298403) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997298729) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997298889) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997298899) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997298947) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997299501) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997299523) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997299608) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997300177) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997300372) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997300457) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997301268) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997301731) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997301842) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997302061) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997302122) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997302251) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997302480) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997302563) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997302603) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997303123) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997303288) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997303883) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997303890) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997304120) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997304220) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997304274) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997304951) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997305035) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997305452) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997305590) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997305706) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997305800) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997306167) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997306462) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997306468) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997307001) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997307160) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997307336) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997307349) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997307414) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997307666) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997307678) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997308130) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997308691) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997308759) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997309096) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997309196) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997309486) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997310465) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997310521) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997310630) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997310866) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997310881) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997311004) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997311778) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997312292) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997312532) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997312608) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997312653) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997312706) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997313006) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997313019) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997313438) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997313847) WARN    outstation - unsolicited confirm timeout
+{"c2s": [694, 39, 0], "s2c": [725, 35, 0]}
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997313977) WARN    outstation - unsolicited confirm with wrong seq: 12, expected: 13
+channel state change: OPEN
+outstation: group=MLKEM768 sig=mldsa65 port=20001
+ms(1796997314047) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997314195) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997314281) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997314498) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997314888) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997315082) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997315126) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997315275) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997315788) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997315798) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997315954) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997316050) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997316106) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997316639) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [648, 11, 0], "s2c": [666, 11, 0]}
+outstation: group=X25519 sig=mldsa65 port=20001
+ms(1796997317125) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997317246) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997317549) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997317660) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997318110) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997318813) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997319123) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997319380) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997319785) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997319863) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997319877) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997320463) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997321073) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997321452) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997321511) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997321845) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997321959) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997322387) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997322493) WARN    outstation - unsolicited confirm timeout
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997323117) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997323299) WARN    outstation - unsolicited confirm with wrong seq: 2, expected: 3
+ms(1796997323591) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997323671) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997323677) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997324194) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997324365) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997324964) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997325756) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997325794) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997325958) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997326070) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997326100) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997326383) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997326647) WARN    outstation - unsolicited confirm timeout
+channel state change: OPEN
+ms(1796997326861) WARN    outstation - unsolicited confirm with wrong seq: 10, expected: 11
+ms(1796997326890) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1218, 128, 0], "s2c": [1246, 142, 0]}
+channel state change: OPEN
+ms(1796997327384) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=ecdsa-p256 port=20001
+ms(1796997327405) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+{"c2s": [1214, 127, 0], "s2c": [1231, 141, 0]}
+outstation: group=X25519 sig=ecdsa-p256 port=20001
+ms(1796997327730) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997327970) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997328230) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997328297) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997328306) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997328685) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997328920) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997330064) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997330159) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997330237) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997330327) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [759, 13, 0], "s2c": [756, 12, 0]}
+ms(1796997330473) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519 sig=mldsa44 port=20001
+ms(1796997330543) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997330993) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997331035) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997331087) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997331468) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997331809) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997332098) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997332395) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997332703) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997332761) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997332860) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997333015) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997333222) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997333551) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997333555) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997333974) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997334590) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997335033) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [757, 11, 0], "s2c": [748, 7, 0]}
+ms(1796997335348) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=MLKEM768 sig=ecdsa-p256 port=20001
+ms(1796997335435) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997335491) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997335659) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997335934) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997336746) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997336813) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997337064) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997337383) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997337464) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+outstation: group=X25519MLKEM768 sig=mldsa65 port=20001
+ms(1796997337921) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997338003) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997338233) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997338256) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997338391) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997338534) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997338765) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997338806) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997339078) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997339099) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997339684) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997340404) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997340407) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997340533) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997340897) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997341338) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997341527) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997341966) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997342122) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997342325) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997342554) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997342573) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997342760) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997342797) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997342938) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997343503) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997343529) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997343890) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997343947) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997344156) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997344249) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997344275) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997344404) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997344762) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997344949) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997345891) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997346196) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997346316) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997346543) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997346596) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997346928) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997346953) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997347011) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997347398) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997347546) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997348033) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [654, 5, 0], "s2c": [661, 11, 0]}
+channel state change: OPEN
+outstation: group=secp256r1 sig=mldsa65 port=20001
+ms(1796997348234) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997348376) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997348461) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997348902) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997349092) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997349172) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997349341) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997349422) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997349470) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997349733) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997350980) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997351133) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997351152) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997351203) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997351372) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997351752) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997351977) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997352889) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997353341) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997353359) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997353909) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997354021) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997354079) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997354233) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997354267) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997354570) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997354661) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997355238) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997355323) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997355481) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997355543) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997355624) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997356037) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997356135) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997356511) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997356519) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997357533) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997357639) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997358361) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997358424) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997359425) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997359468) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997359645) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997359799) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997359855) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997359865) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997360177) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: CLOSED
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997360735) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997360751) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997361103) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997361214) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997361289) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1034, 51, 0], "s2c": [1061, 54, 0]}
+ms(1796997361868) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=secp256r1 sig=ecdsa-p256 port=20001
+ms(1796997361956) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997362055) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997362251) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997362347) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997363196) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997363378) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997363547) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997364250) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997364356) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997364387) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997364677) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997364808) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997364916) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997365252) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997365288) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997365557) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997365561) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997366107) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997366252) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997366284) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997366390) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997366541) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997366634) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997366940) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997367786) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997367829) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997367982) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997368153) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997368231) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997368394) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997368672) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997368868) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997369582) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997369915) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997369946) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997370036) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997370259) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997370459) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997370483) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997370526) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997371384) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997371726) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997371759) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997372270) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997372602) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997372781) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997372853) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997373144) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997373333) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997373706) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997374471) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997374838) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997374846) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997374864) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997374874) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997374878) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997374959) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997374972) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997375071) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997375909) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997376273) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997376485) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997376715) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997376978) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997377061) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997377071) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997377255) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997377607) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997377973) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997378032) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997378057) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997378674) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997379141) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997379276) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997379978) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997380190) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997380210) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997380239) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997380261) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997380438) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997380473) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997381487) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997381703) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997381824) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [656, 2, 0], "s2c": [669, 6, 0]}
+ms(1796997382092) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997382135) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997382153) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=secp256r1 sig=mldsa44 port=20001
+ms(1796997382213) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997382464) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997382473) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997382579) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997382713) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997383743) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997383865) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997384749) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997384756) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997384764) WARN    outstation - unsolicited confirm timeout
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997385382) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997385586) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997385966) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997386110) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997386347) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997386525) WARN    outstation - received unsolicited confirm while waiting for solicited confirm (seq: 3)
+ms(1796997386837) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997386980) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997387381) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997387456) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997387564) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997387577) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997387577) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997387608) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997387629) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997388015) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997388120) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997388308) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997389155) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997389768) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997389981) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997390074) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997390096) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997390489) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997390800) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997390869) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997391442) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997392026) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997392110) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997392546) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997392567) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997392571) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997392659) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997392765) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997392803) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997393505) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997393646) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997393668) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997394380) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997394568) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997394885) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997395204) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997395385) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997395971) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997395989) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997396027) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997396114) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997396627) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997397175) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+{"c2s": [752, 7, 0], "s2c": [739, 2, 0]}
+channel state change: OPEN
+ms(1796997397503) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+outstation: group=MLKEM768 sig=mldsa44 port=20001
+ms(1796997397550) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997397778) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997398556) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997398754) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997399156) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997399241) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997399364) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997399526) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+{"c2s": [1188, 67, 0], "s2c": [1232, 56, 0]}
+channel state change: OPEN
+outstation: group=MLKEM768 sig=mldsa65 port=20001
+ms(1796997400125) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997400455) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997400616) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997400642) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997401029) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997401120) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997401239) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997401243) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997401387) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997401488) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997402482) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1055, 22, 0], "s2c": [1080, 21, 0]}
+channel state change: OPEN
+outstation: group=X25519MLKEM768 sig=mldsa44 port=20001
+ms(1796997402894) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997403140) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997403145) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997403665) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [747, 7, 0], "s2c": [744, 2, 0]}
+ms(1796997403774) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=mldsa44 port=20001
+ms(1796997403963) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997404065) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997404565) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997404904) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997405078) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997405629) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1183, 61, 0], "s2c": [1218, 61, 0]}
+ms(1796997405930) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+outstation: group=X25519 sig=ecdsa-p256 port=20001
+channel state change: OPEN
+ms(1796997406025) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997406445) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997406448) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997406582) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997406662) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997407020) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997407627) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997407954) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997408309) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997408427) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997408489) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997409221) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997409522) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997409567) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997409573) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997410026) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997410137) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997410161) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997411287) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997411679) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997411797) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997411798) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997411921) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997412038) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997412183) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997412236) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997412960) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997412965) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997412982) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997412993) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997413460) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997413560) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997414053) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997414426) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997414467) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997414623) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997414695) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997415343) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997415605) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [645, 5, 0], "s2c": [664, 3, 0]}
+outstation: group=X25519MLKEM768 sig=ecdsa-p256 port=20001
+ms(1796997416649) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+ms(1796997416685) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997416937) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997417052) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997417233) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997417447) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997417465) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997417583) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997417601) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997418502) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997418668) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997418814) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997418896) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997418946) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997419141) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997419457) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997419702) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997419988) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997420624) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997421073) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997421611) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997422053) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997422087) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997422116) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997422156) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997422438) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997422787) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997422879) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997422937) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997423284) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997423652) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997423784) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997423963) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997424118) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997424584) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997425230) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997425827) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997425987) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997426457) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997426591) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997426611) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997426815) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997426958) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997427502) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997427631) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997427832) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997428156) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997428271) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997428398) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997428446) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1108, 120, 0], "s2c": [1144, 130, 0]}
+ms(1796997428477) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+outstation: group=MLKEM768 sig=mldsa65 port=20001
+ms(1796997428664) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997429345) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997430059) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997430485) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997430506) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [1061, 9, 0], "s2c": [1085, 11, 0]}
+ms(1796997431035) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997431176) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+outstation: group=X25519MLKEM768 sig=mldsa65 port=20001
+ms(1796997431211) INFO    tls-server - Listening on: 10.9.0.2:20001
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997431618) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997431939) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997432027) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997432372) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997432663) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997432666) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997432799) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997432820) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997433872) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997433905) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997433996) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997434549) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997434831) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997434994) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997435401) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997435543) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997435686) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997435789) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997436370) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997436614) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997436898) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1199, 23, 0], "s2c": [1216, 23, 0]}
+ms(1796997437074) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997437166) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997437450) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997437546) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997438066) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997438257) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997438300) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997439282) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997439418) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997439451) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997439837) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997440464) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997440680) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997440882) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997441024) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997441215) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997441493) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997441496) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997441637) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997441659) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997442562) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997442562) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997442903) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997443030) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997443449) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997443631) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997444434) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997444725) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997445116) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997445730) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997445816) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997445897) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997445971) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997445998) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997446104) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997446138) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997446282) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997446869) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997447121) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997447167) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997447480) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997448071) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997448543) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997448560) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997449357) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997449738) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997450154) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997450224) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997450360) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997450411) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997450588) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997450731) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997451098) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997451257) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997451461) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997451564) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997451658) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997451743) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997451977) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997452562) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997453007) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997453746) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997454048) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997454742) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997454898) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997454951) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997455107) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1230, 25, 0], "s2c": [1240, 21, 0]}
+channel state change: OPEN
+ms(1796997455424) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997455446) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997455858) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997456098) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997456244) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997456298) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997456499) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997456982) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997456990) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997457137) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997457212) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997458472) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [642, 0, 0], "s2c": [657, 0, 0]}
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997459186) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997459460) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997459538) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997459716) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997460294) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997460319) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997460592) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997460894) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997461401) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997461407) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997461716) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997461762) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997462462) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+{"c2s": [1189, 13, 0], "s2c": [1193, 11, 0]}
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997463585) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997463952) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997464002) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997464301) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997464649) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997465027) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997465423) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997465749) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997465773) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997465835) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997466363) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997466978) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997467159) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997467982) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997467985) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997468634) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997468849) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+{"c2s": [1059, 6, 0], "s2c": [1078, 7, 0]}
+ms(1796997469139) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997469991) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997470206) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997470270) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997470534) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997471271) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997471355) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997472296) WARN    tls-server - read error: Connection reset by peer
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997472407) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997472429) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997473223) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997473395) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997473471) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997474312) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997474325) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997474634) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997474680) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997476024) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997476617) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997476756) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997476826) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [1166, 10, 0], "s2c": [1191, 5, 0]}
+channel state change: OPEN
+ms(1796997477942) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997478387) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997478606) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997478878) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997478989) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997479076) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997479445) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997480774) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997481273) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997481561) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997481872) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997482293) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997482483) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997482973) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [747, 0, 0], "s2c": [739, 0, 0]}
+ms(1796997483514) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1212, 9, 0], "s2c": [1225, 17, 0]}
+ms(1796997483938) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997484472) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997486180) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997486975) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997487057) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997487077) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997487421) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997487803) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997488085) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997488327) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997489987) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997491480) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997491572) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997491992) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997492246) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997492545) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997492861) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997492920) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997493288) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997495474) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997496063) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997496644) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997496965) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997497418) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997497464) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997498026) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997499109) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997499424) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997500692) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997501009) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997501160) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997502180) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997502352) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997502470) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997502697) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997503564) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [1203, 6, 0], "s2c": [1229, 9, 0]}
+ms(1796997505179) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997505667) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997506482) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997506501) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997507637) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1165, 5, 0], "s2c": [1186, 10, 0]}
+ms(1796997507923) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997509054) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997509751) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997510164) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997510897) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997512019) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997512120) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997513463) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997514325) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997514561) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997514659) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997515190) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997516801) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997517505) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997518854) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997518934) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1052, 5, 0], "s2c": [1069, 8, 0]}
+ms(1796997519469) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997520088) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997521447) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997523005) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997523404) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997523721) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997524345) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997525641) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997525935) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997527928) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997528115) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997528470) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997529868) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997530540) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997531114) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997532498) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997532587) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997533890) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997535078) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997535334) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997536650) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1058, 2, 0], "s2c": [1075, 11, 0]}
+ms(1796997536985) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997539436) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997539651) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997540865) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+{"c2s": [1051, 0, 0], "s2c": [1077, 0, 0]}
+ms(1796997542132) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [1056, 6, 0], "s2c": [1084, 7, 0]}
+channel state change: OPEN
+ms(1796997544874) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997546307) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997547660) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997550436) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997551788) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997553162) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997555893) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997557201) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997558667) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+ms(1796997561436) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997562507) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+ms(1796997564176) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997566871) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+channel state change: OPEN
+{"c2s": [1195, 6, 0], "s2c": [1226, 9, 0]}
+ms(1796997569748) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997572413) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997575243) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997577844) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997580758) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997583312) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997586225) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997588781) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+ms(1796997591760) WARN    tls-server - read error: stream truncated
+channel state change: CLOSED
+channel state change: OPENING
+channel state change: OPEN
+{"c2s": [1203, 0, 0], "s2c": [1238, 0, 0]}
+channel state change: OPEN
+{"c2s": [1209, 0, 0], "s2c": [1231, 0, 0]}

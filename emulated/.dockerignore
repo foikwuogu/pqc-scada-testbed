@@ -1,0 +1,11 @@
+.git
+.venv
+results
+results-*
+dist
+certs
+handshake/src/hs_bench
+scada/dnp3/build
+**/__pycache__
+certs-oqs34
+handshake/src/hs_bench34

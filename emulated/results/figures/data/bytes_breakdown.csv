@@ -1,0 +1,13 @@
+profile,kem,cert,n_ok,tls_bytes_total,key_shares,certificates,certificate_verify,other
+microwave_licensed,x25519,ecdsa-p256,100,2061,64,1162,142,693
+microwave_licensed,x25519,mldsa44,100,13947,64,8350,4840,693
+microwave_licensed,x25519,mldsa65,100,18783,64,11408,6618,693
+microwave_licensed,p256,ecdsa-p256,100,2141,130,1162,142,707
+microwave_licensed,p256,mldsa44,100,14027,130,8350,4840,707
+microwave_licensed,p256,mldsa65,100,18863,130,11408,6618,707
+microwave_licensed,x25519mlkem768,ecdsa-p256,100,4339,2336,1162,142,699
+microwave_licensed,x25519mlkem768,mldsa44,100,16225,2336,8350,4840,699
+microwave_licensed,x25519mlkem768,mldsa65,100,21061,2336,11408,6618,699
+microwave_licensed,mlkem768,ecdsa-p256,100,4275,2272,1162,142,699
+microwave_licensed,mlkem768,mldsa44,100,16161,2272,8350,4840,699
+microwave_licensed,mlkem768,mldsa65,100,20997,2272,11408,6618,699

@@ -16,6 +16,13 @@ licensed 450 MHz LTE, licensed microwave, GEO VSAT and LEO satellite.
   pymodbus (Modbus/TLS), over the same netem links, recording time to first poll, bytes, CPU
   and peak memory of both ends. Verified end to end on loopback (540 connections, 0 failures);
   the netem plan is `scada/cells.txt`.
+- **Emulated-link run (`emulated/`, done):** real OpenSSL 3.5 handshakes, OpenDNP3 and pymodbus
+  over seven link profiles (licensed microwave, private LTE, public LTE, LTE 450, 900 MHz 64 kbps
+  and 12.5 kHz 19.2 kbps radio, GEO) through a user-space link emulator, with a 0-10 % loss sweep
+  and mitigations (resumption, full chain, Nagle, initial window 20, OpenSSL 3.4 + oqs-provider).
+  39,480 handshakes and 15,540 DNP3/Modbus connections, at least 30 per test case, on an x86-64
+  cloud VM. Browse the results in the dashboard: open `dashboard/index.html` in a browser
+  (one self-contained file, works offline). See `emulated/README.md`.
 
 How each part of the project goal is covered, and the security checks: `docs/GOAL_AUDIT.md`.
 
@@ -72,6 +79,8 @@ paper/     stats.json, figures/, tables/, manuscript_TII.docx, manuscript_IJCIP.
 phaseB/    run_netem.sh, shape_host.sh, compare.py, README.md
 docs/      BUILD_SPEC, DESIGN, CODEBOOK, LIMITATIONS, LINK_PROFILES, VERIFY_CHECKLIST, NEXT_STEPS, PUBLISH_GUIDE
 scada/     Phase C: OpenDNP3 + pymodbus over PQC TLS, netem cell runner, plan, summary
+emulated/  Emulated-link run: its own harness (hs_bench, linkemu, Docker), results/ and figures/
+dashboard/ index.html (results dashboard, open in a browser), build.py rebuilds it from emulated/results
 scripts/   publish_gate.py, publish_github.py, zenodo_deposit.py, provenance.py
 .github/   CI: build, sanitizers, QA, real-stack smoke test, gitleaks, shellcheck, bandit, cppcheck, audits
 ```
