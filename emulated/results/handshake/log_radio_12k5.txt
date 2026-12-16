@@ -1,0 +1,192 @@
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+{"c2s": [1771, 100, 0], "s2c": [1621, 78, 0]}
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+{"c2s": [1853, 44, 0], "s2c": [1691, 36, 0]}
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+{"c2s": [1894, 47, 0], "s2c": [1725, 35, 0]}
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+{"c2s": [1801, 91, 0], "s2c": [1662, 91, 0]}
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+{"c2s": [1952, 16, 0], "s2c": [1758, 18, 0]}
+{"c2s": [1957, 22, 0], "s2c": [1780, 12, 0]}
+{"c2s": [1685, 180, 0], "s2c": [1555, 194, 0]}
+{"c2s": [1706, 198, 0], "s2c": [1573, 178, 0]}
+{"c2s": [2037, 43, 0], "s2c": [1839, 45, 0]}
+{"c2s": [1986, 111, 0], "s2c": [1822, 90, 0]}
+{"c2s": [2091, 39, 0], "s2c": [1878, 51, 0]}
+{"c2s": [2146, 24, 0], "s2c": [1913, 15, 0]}
+{"c2s": [2176, 19, 0], "s2c": [1925, 20, 0]}
+{"c2s": [1781, 211, 0], "s2c": [1669, 185, 0]}
+{"c2s": [2039, 102, 0], "s2c": [1843, 107, 0]}
+{"c2s": [1743, 209, 0], "s2c": [1643, 179, 0]}
+{"c2s": [2556, 31, 0], "s2c": [2307, 34, 0]}
+{"c2s": [2538, 41, 0], "s2c": [2295, 24, 0]}
+{"c2s": [2655, 27, 0], "s2c": [2373, 40, 0]}
+{"c2s": [2666, 40, 0], "s2c": [2402, 27, 0]}
+{"c2s": [1987, 0, 0], "s2c": [1787, 0, 0]}
+{"c2s": [1965, 0, 0], "s2c": [1765, 0, 0]}
+{"c2s": [2183, 0, 0], "s2c": [1929, 0, 0]}
+{"c2s": [2184, 0, 0], "s2c": [1930, 0, 0]}
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:mlkem768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4431 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4432 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+hs_bench server on :4433 groups=X25519:secp256r1:X25519MLKEM768:MLKEM768 mtls=1
+{"c2s": [2162, 24, 0], "s2c": [1821, 11, 0]}
+{"c2s": [2168, 19, 0], "s2c": [1809, 16, 0]}
+{"c2s": [1906, 15, 0], "s2c": [1725, 18, 0]}
+{"c2s": [1721, 17, 0], "s2c": [1585, 15, 0]}
+{"c2s": [1670, 16, 0], "s2c": [1537, 16, 0]}
+{"c2s": [1979, 18, 0], "s2c": [1783, 15, 0]}
+{"c2s": [1959, 18, 0], "s2c": [1780, 15, 0]}
+{"c2s": [1969, 17, 0], "s2c": [1781, 16, 0]}
+{"c2s": [1956, 13, 0], "s2c": [1755, 20, 0]}
+{"c2s": [1962, 17, 0], "s2c": [1773, 16, 0]}
+{"c2s": [2025, 18, 0], "s2c": [1816, 16, 0]}
+{"c2s": [2288, 21, 0], "s2c": [2025, 19, 0]}
+{"c2s": [2283, 21, 0], "s2c": [2029, 19, 0]}
+{"c2s": [1829, 20, 0], "s2c": [1678, 12, 0]}
+{"c2s": [1838, 17, 0], "s2c": [1682, 15, 0]}
+{"c2s": [2161, 14, 0], "s2c": [1948, 23, 0]}
+{"c2s": [2169, 18, 0], "s2c": [1945, 19, 0]}
+{"c2s": [2138, 16, 0], "s2c": [1906, 20, 0]}
+{"c2s": [2146, 16, 0], "s2c": [1904, 20, 0]}
+{"c2s": [2157, 22, 0], "s2c": [1920, 14, 0]}
+{"c2s": [2437, 22, 0], "s2c": [2215, 20, 0]}
+{"c2s": [2501, 20, 0], "s2c": [2270, 22, 0]}
+{"c2s": [2549, 25, 0], "s2c": [2320, 17, 0]}
+{"c2s": [2552, 23, 0], "s2c": [2322, 19, 0]}

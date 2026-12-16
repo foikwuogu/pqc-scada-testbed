@@ -1,0 +1,10 @@
+PQC SCADA testbed
+Copyright 2026 the PQC SCADA testbed authors (see ../CITATION.cff)
+
+Code: MIT License, as the rest of this repository (../LICENSE). Data and figures in results/ and in
+the Zenodo deposit: Creative Commons Attribution 4.0 International (zenodo/LICENSE-DATA, ../LICENSE-DATA).
+
+Third-party software that the build scripts download and build (not redistributed here):
+  OpenSSL 3.5 (Apache-2.0), liboqs (MIT), oqs-provider (MIT), OpenDNP3 3.1.2 (Apache-2.0),
+  asio (BSL-1.0), exe4cpp and ser4cpp (Apache-2.0), pymodbus (BSD-3-Clause), matplotlib (PSF-based), NumPy (BSD-3-Clause).
+scada/patches/opendnp3-3.1.2-pqc.patch modifies OpenDNP3 and is distributed under Apache-2.0.

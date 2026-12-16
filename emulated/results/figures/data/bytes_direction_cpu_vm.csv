@@ -1,0 +1,13 @@
+profile,kem,cert,n_ok,bytes_rtu_to_master,bytes_master_to_rtu,server_cpu_ms_vm,client_cpu_ms_vm
+microwave_licensed,x25519,ecdsa-p256,100,1550,1546,1.432,0.868
+microwave_licensed,x25519,mldsa44,100,7805,7906,2.086,1.694
+microwave_licensed,x25519,mldsa65,100,10379,10532,2.691,2.184
+microwave_licensed,p256,ecdsa-p256,100,1597,1579,1.385,0.89
+microwave_licensed,p256,mldsa44,100,7904,7991,2.117,1.763
+microwave_licensed,p256,mldsa65,100,10426,10565,2.65,2.135
+microwave_licensed,x25519mlkem768,ecdsa-p256,100,2705,2774,1.495,0.988
+microwave_licensed,x25519mlkem768,mldsa44,100,8959,9134,2.172,1.712
+microwave_licensed,x25519mlkem768,mldsa65,100,11483,11760,2.658,2.506
+microwave_licensed,mlkem768,ecdsa-p256,100,2673,2742,1.361,0.913
+microwave_licensed,mlkem768,mldsa44,100,8927,9102,2.148,1.631
+microwave_licensed,mlkem768,mldsa65,100,11451,11728,2.909,2.067

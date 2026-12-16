@@ -1,0 +1,93 @@
+<section class="pqd-kpis" id="kpis">
+  <div class="pqd-card" id="kpi-handshakes" data-embeddable><div class="pqd-k-label">TLS handshakes measured</div>
+    <div class="pqd-k-num" id="k-hs" data-draw="k-hs" data-source="k_totals" data-field="handshakes" data-row="0">—</div>
+    <div class="pqd-k-sub" id="k-hs-ok" data-draw="k-hs-ok">—</div></div>
+  <div class="pqd-card" id="kpi-scada" data-embeddable><div class="pqd-k-label">DNP3 and Modbus connections</div>
+    <div class="pqd-k-num" id="k-sc" data-draw="k-sc" data-source="k_totals" data-field="scada" data-row="0">—</div>
+    <div class="pqd-k-sub" id="k-sc-ok" data-draw="k-sc-ok">—</div></div>
+  <div class="pqd-card" id="kpi-worst" data-embeddable><div class="pqd-k-label">Largest slowdown, time to first response</div>
+    <div class="pqd-k-num" id="k-worst" data-draw="k-worst" data-source="k_worst" data-field="ratio" data-row="0">—</div>
+    <div class="pqd-k-sub" id="k-worst-what" data-draw="k-worst-what">—</div></div>
+  <div class="pqd-card" id="kpi-hybrid" data-embeddable><div class="pqd-k-label">Hybrid key exchange alone, slowest radio</div>
+    <div class="pqd-k-num" id="k-hybrid" data-draw="k-hybrid" data-source="ttfr_ratio_heatmap" data-field="ratio" data-where="profile=radio_12k5&amp;kem=x25519mlkem768&amp;cert=ecdsa-p256">—</div>
+    <div class="pqd-k-sub" id="k-hybrid-what">12.5 kHz radio, X25519MLKEM768 + ECDSA P-256</div></div>
+</section>
+
+<section class="pqd-card" id="slowdown" data-embeddable>
+  <h2>How much slower is the first response?</h2>
+  <p class="pqd-note">Median time to first response divided by the X25519 + ECDSA P-256 baseline on the same link, at its nominal loss.
+  "n.s." means the 95 % bootstrap interval includes 1, so the difference is within noise. Darker is slower.</p>
+  <div class="pqd-chart" id="c-heat" data-draw="heat" data-source="ttfr_ratio_heatmap"></div>
+</section>
+
+<section class="pqd-card" id="links" data-embeddable>
+  <h2>Time to first response on each link</h2>
+  <p class="pqd-note">Median per combination at nominal loss; the whisker is the middle half of the runs. Log scale: each grid step is 2 to 2.5 times.</p>
+  <div class="pqd-legend" aria-hidden="true">
+  <span><i class="sw" style="background:#257de0"></i>ECDSA P-256</span><span><i class="sw" style="background:#f47230"></i>ML-DSA-44</span><span><i class="sw" style="background:#00b894"></i>ML-DSA-65</span>
+  <span class="sep"></span>
+  <span><svg width="14" height="12"><circle cx="7" cy="6" r="4.5" fill="currentColor"/></svg>X25519</span>
+  <span><svg width="14" height="12"><path d="M7,0.6L12.4,6L7,11.4L1.6,6Z" fill="currentColor"/></svg>P-256</span>
+  <span><svg width="14" height="12"><rect x="2.5" y="1.5" width="9" height="9" rx="1" fill="currentColor"/></svg>X25519MLKEM768 (hybrid)</span>
+  <span><svg width="14" height="12"><path d="M7,0.6L12.2,10.5L1.8,10.5Z" fill="currentColor"/></svg>ML-KEM-768</span>
+</div>
+  <div class="pqd-chart pqd-tall" id="c-links" data-draw="links" data-source="ttfr_by_link"></div>
+</section>
+
+<section class="pqd-card" id="loss" data-embeddable>
+  <h2>What packet loss does to the handshake</h2>
+  <div class="pqd-ctls"><label class="pqd-ctl"><span>Link</span><select class="dash-select" id="s-loss-profile" aria-label="Link"><option value="microwave_licensed">Licensed microwave</option><option value="private_lte">Private LTE</option><option value="lte_public">Public LTE</option><option value="lte450">LTE 450</option><option value="radio900_25k">900 MHz radio, 64 kbps</option><option value="radio_12k5" selected>12.5 kHz radio, 19.2 kbps</option><option value="satellite_geo">GEO satellite</option></select></label><label class="pqd-ctl"><span>Measure</span><select class="dash-select" id="s-loss-metric" aria-label="Measure"><option value="share_within_10s" selected>Answered within 10 s</option><option value="share_completed_60s">Answered at all (60 s timeout)</option></select></label></div>
+  <div class="pqd-legend" aria-hidden="true">
+  <span><i class="sw" style="background:#257de0"></i>ECDSA P-256</span><span><i class="sw" style="background:#f47230"></i>ML-DSA-44</span><span><i class="sw" style="background:#00b894"></i>ML-DSA-65</span>
+  <span class="sep"></span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2"/></svg>X25519</span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="1 3"/></svg>P-256</span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/></svg>X25519MLKEM768</span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg>ML-KEM-768</span>
+</div>
+  <div class="pqd-chart" id="c-loss" data-draw="loss" data-source="loss_completion"></div>
+  <p class="pqd-note">30 handshakes per point. On the half-duplex radios some handshakes retransmit even at 0 % loss, because ACKs wait behind the other direction's data; that is why the 12.5 kHz line is not smooth.</p>
+</section>
+
+<section class="pqd-card" id="scada" data-embeddable>
+  <h2>DNP3 and Modbus: handshake plus first poll</h2>
+  <div class="pqd-ctls"><label class="pqd-ctl"><span>Protocol</span><select class="dash-select" id="s-scada-proto" aria-label="Protocol"><option value="dnp3" selected>DNP3/TLS (OpenDNP3)</option><option value="modbus">Modbus/TLS (pymodbus)</option></select></label></div>
+  <div class="pqd-legend" aria-hidden="true">
+  <span><i class="sw" style="background:#257de0"></i>ECDSA P-256</span><span><i class="sw" style="background:#f47230"></i>ML-DSA-44</span><span><i class="sw" style="background:#00b894"></i>ML-DSA-65</span>
+  <span class="sep"></span>
+  <span><svg width="14" height="12"><circle cx="7" cy="6" r="4.5" fill="currentColor"/></svg>X25519</span>
+  <span><svg width="14" height="12"><path d="M7,0.6L12.4,6L7,11.4L1.6,6Z" fill="currentColor"/></svg>P-256</span>
+  <span><svg width="14" height="12"><rect x="2.5" y="1.5" width="9" height="9" rx="1" fill="currentColor"/></svg>X25519MLKEM768 (hybrid)</span>
+  <span><svg width="14" height="12"><path d="M7,0.6L12.2,10.5L1.8,10.5Z" fill="currentColor"/></svg>ML-KEM-768</span>
+</div>
+  <div class="pqd-chart pqd-tall" id="c-scada" data-draw="scada" data-source="scada_handshake"></div>
+</section>
+
+<section class="pqd-card" id="scada-loss" data-embeddable>
+  <h2>DNP3 and Modbus under packet loss</h2>
+  <div class="pqd-ctls"><label class="pqd-ctl"><span>Protocol</span><select class="dash-select" id="s-scada-loss-proto" aria-label="Protocol"><option value="dnp3" selected>DNP3/TLS</option><option value="modbus">Modbus/TLS</option></select></label><label class="pqd-ctl"><span>Link</span><select class="dash-select" id="s-scada-loss-profile" aria-label="Link"><option value="microwave_licensed">Licensed microwave</option><option value="private_lte">Private LTE</option><option value="lte_public">Public LTE</option><option value="lte450">LTE 450</option><option value="radio900_25k">900 MHz radio, 64 kbps</option><option value="radio_12k5" selected>12.5 kHz radio, 19.2 kbps</option><option value="satellite_geo">GEO satellite</option></select></label></div>
+  <div class="pqd-legend" aria-hidden="true">
+  <span><i class="sw" style="background:#257de0"></i>ECDSA P-256</span><span><i class="sw" style="background:#f47230"></i>ML-DSA-44</span><span><i class="sw" style="background:#00b894"></i>ML-DSA-65</span>
+  <span class="sep"></span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2"/></svg>X25519</span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="1 3"/></svg>P-256</span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/></svg>X25519MLKEM768</span>
+  <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg>ML-KEM-768</span>
+</div>
+  <div class="pqd-chart" id="c-scada-loss" data-draw="scada-loss" data-source="scada_loss"></div>
+  <p class="pqd-note">Share of connections whose first data arrived within 10 s, 30 connections per point. On the 12.5 kHz radio no ML-DSA connection gets there in 10 s even without loss (medians 12 to 14 s).</p>
+</section>
+
+<section class="pqd-card" id="mitigations" data-embeddable>
+  <h2>Mitigations and the older crypto backend</h2>
+  <div class="pqd-ctls"><label class="pqd-ctl"><span>Link</span><select class="dash-select" id="s-mit-profile" aria-label="Link"><option value="microwave_licensed">Licensed microwave</option><option value="private_lte">Private LTE</option><option value="lte_public">Public LTE</option><option value="lte450">LTE 450</option><option value="radio900_25k">900 MHz radio, 64 kbps</option><option value="radio_12k5" selected>12.5 kHz radio, 19.2 kbps</option><option value="satellite_geo">GEO satellite</option></select></label></div>
+  <p class="pqd-note">Each variant against a fresh baseline cell run beside it (same link, same combination). Resumption reuses a session ticket; with mutual TLS that ticket carries the client certificate.</p>
+  <div class="pqd-chart" id="c-mit" data-draw="mit" data-source="mitigations"></div>
+</section>
+
+<section class="pqd-card" id="bytes" data-embeddable>
+  <h2>Where the handshake bytes go</h2>
+  <p class="pqd-note">Both directions of one mutual TLS 1.3 handshake, leaf certificate only. ML-DSA certificates and signatures, sent by both sides, are most of the growth.</p>
+  <div class="pqd-legend" aria-hidden="true"><span><i class="sw" style="background:#257de0"></i>Key shares</span><span><i class="sw" style="background:#f47230"></i>Certificates</span><span><i class="sw" style="background:#00b894"></i>CertificateVerify</span><span><i class="sw" style="background:#bdbdbd"></i>Other records</span></div>
+  <div class="pqd-chart" id="c-bytes" data-draw="bytes" data-source="bytes_breakdown"></div>
+</section>

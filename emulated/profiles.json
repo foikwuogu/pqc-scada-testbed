@@ -1,0 +1,225 @@
+{
+  "_comment": [
+    "Link profiles shared by every experiment (linkemu.py, netem.sh, handshake/ and scada/ runners).",
+    "'master' is the TLS client (control centre), 'rtu' the TLS server (field device). On cellular links the",
+    "RTU is the UE, so the radio uplink is rtu_to_master. delay_ms is one-way. loss_pct is the nominal loss;",
+    "the loss sweep overrides it in both directions.",
+    "EVERY field listed in a profile's 'guess' array is an ASSUMPTION, not a measurement or datasheet value.",
+    "Replace those with field measurements before quoting results as representative of a real link.",
+    "'sources' lists what the remaining values are based on. See README.md#link-profiles."
+  ],
+  "profiles": {
+    "lte_public": {
+      "label": "Public 4G LTE (commercial carrier)",
+      "rtu_to_master": {
+        "rate_kbit": 8000,
+        "delay_ms": 30,
+        "jitter_ms": 5,
+        "loss_pct": 0.1
+      },
+      "master_to_rtu": {
+        "rate_kbit": 30000,
+        "delay_ms": 30,
+        "jitter_ms": 5,
+        "loss_pct": 0.1
+      },
+      "queue_bytes": 128000,
+      "basis": "Upload 6.8-14.4 Mbps national averages (Opensignal USA, June 2025); download set well below the 60-177 Mbps averages to reflect an edge/rural RTU (GUESS). RTT 60 ms, jitter and 0.1% loss are GUESS (typical 4G).",
+      "guess": [
+        "master_to_rtu.rate_kbit",
+        "rtu_to_master.delay_ms",
+        "master_to_rtu.delay_ms",
+        "rtu_to_master.jitter_ms",
+        "master_to_rtu.jitter_ms",
+        "rtu_to_master.loss_pct",
+        "master_to_rtu.loss_pct",
+        "queue_bytes"
+      ],
+      "sources": [
+        "https://insights.opensignal.com/reports/2025/06/usa/mobile-network-experience"
+      ]
+    },
+    "private_lte": {
+      "label": "Private LTE (srsRAN-class small cell)",
+      "rtu_to_master": {
+        "rate_kbit": 9800,
+        "delay_ms": 6,
+        "jitter_ms": 1,
+        "loss_pct": 0.0
+      },
+      "master_to_rtu": {
+        "rate_kbit": 43000,
+        "delay_ms": 6,
+        "jitter_ms": 1,
+        "loss_pct": 0.0
+      },
+      "queue_bytes": 128000,
+      "basis": "srsRAN eNodeB + srsEPC measured 43.1 Mbps DL / 9.8 Mbps UL / 11.6 ms end-to-end latency (WONS 2023, 'Evaluation of Open-Source Mobile Network Software Stacks'). We read 11.6 ms as RTT (GUESS); jitter GUESS.",
+      "guess": [
+        "rtu_to_master.delay_ms",
+        "master_to_rtu.delay_ms",
+        "rtu_to_master.jitter_ms",
+        "master_to_rtu.jitter_ms",
+        "queue_bytes"
+      ],
+      "sources": [
+        "https://dl.ifip.org/db/conf/wons2023/wons2023/1570863894.pdf"
+      ]
+    },
+    "lte450": {
+      "label": "Licensed 450 MHz private LTE (utility, 3 MHz carrier)",
+      "rtu_to_master": {
+        "rate_kbit": 1000,
+        "delay_ms": 25,
+        "jitter_ms": 5,
+        "loss_pct": 0.1
+      },
+      "master_to_rtu": {
+        "rate_kbit": 4000,
+        "delay_ms": 25,
+        "jitter_ms": 5,
+        "loss_pct": 0.1
+      },
+      "queue_bytes": 64000,
+      "basis": "3GPP LTE 450 bands 31/72/87/88 (u-blox, 450 MHz Alliance). Carriers are narrow (1.4-5 MHz), so rates are scaled down from 20 MHz LTE: 1 Mbps UL / 4 Mbps DL at cell edge is GUESS. RTT 50 ms GUESS.",
+      "guess": [
+        "rtu_to_master.rate_kbit",
+        "master_to_rtu.rate_kbit",
+        "rtu_to_master.delay_ms",
+        "master_to_rtu.delay_ms",
+        "rtu_to_master.jitter_ms",
+        "master_to_rtu.jitter_ms",
+        "rtu_to_master.loss_pct",
+        "master_to_rtu.loss_pct",
+        "queue_bytes"
+      ],
+      "sources": [
+        "https://www.u-blox.com/en/technologies/lte-450"
+      ]
+    },
+    "radio900_25k": {
+      "label": "Licensed 900 MHz narrowband data radio, 25 kHz channel",
+      "rtu_to_master": {
+        "rate_kbit": 64,
+        "delay_ms": 20,
+        "jitter_ms": 5,
+        "loss_pct": 0.5
+      },
+      "master_to_rtu": {
+        "rate_kbit": 64,
+        "delay_ms": 20,
+        "jitter_ms": 5,
+        "loss_pct": 0.5
+      },
+      "half_duplex": true,
+      "per_packet_overhead_ms": 15,
+      "queue_bytes": 32000,
+      "basis": "GE MDS Orbit licensed (896-960 MHz band): 25 kHz channel = 40 kbps QPSK, 80 kbps 16QAM, 120 kbps 64QAM over the air. 64 kbps net is GUESS (16QAM minus FEC/MAC). Half duplex, 15 ms per-packet keying/preamble overhead, 20 ms one-way and 0.5% loss are GUESS.",
+      "guess": [
+        "rtu_to_master.rate_kbit",
+        "master_to_rtu.rate_kbit",
+        "rtu_to_master.delay_ms",
+        "master_to_rtu.delay_ms",
+        "rtu_to_master.jitter_ms",
+        "master_to_rtu.jitter_ms",
+        "rtu_to_master.loss_pct",
+        "master_to_rtu.loss_pct",
+        "per_packet_overhead_ms",
+        "queue_bytes"
+      ],
+      "sources": [
+        "https://www.gevernova.com/grid-solutions/sites/default/files/resources/products/brochures/mds/GEA35829-MDS-Orbit-Licensed-Solutions-Brochure-0825.pdf"
+      ]
+    },
+    "radio_12k5": {
+      "label": "Licensed narrowband radio, 12.5 kHz channel (legacy/robust modulation)",
+      "rtu_to_master": {
+        "rate_kbit": 19.2,
+        "delay_ms": 20,
+        "jitter_ms": 5,
+        "loss_pct": 1.0
+      },
+      "master_to_rtu": {
+        "rate_kbit": 19.2,
+        "delay_ms": 20,
+        "jitter_ms": 5,
+        "loss_pct": 1.0
+      },
+      "half_duplex": true,
+      "per_packet_overhead_ms": 20,
+      "queue_bytes": 32000,
+      "basis": "GE MDS Orbit licensed: 12.5 kHz = 9.6 kbps legacy / 20 kbps QPSK; 25 kHz legacy = 19.2 kbps. 19.2 kbps is the low end of the 9.6-64 kbps range in the project brief. Half duplex, overhead, delay and 1% loss are GUESS.",
+      "guess": [
+        "rtu_to_master.delay_ms",
+        "master_to_rtu.delay_ms",
+        "rtu_to_master.jitter_ms",
+        "master_to_rtu.jitter_ms",
+        "rtu_to_master.loss_pct",
+        "master_to_rtu.loss_pct",
+        "per_packet_overhead_ms",
+        "queue_bytes"
+      ],
+      "sources": [
+        "https://www.gevernova.com/grid-solutions/sites/default/files/resources/products/brochures/mds/GEA35829-MDS-Orbit-Licensed-Solutions-Brochure-0825.pdf"
+      ]
+    },
+    "microwave_licensed": {
+      "label": "Licensed point-to-point microwave (6-11 GHz backhaul)",
+      "rtu_to_master": {
+        "rate_kbit": 100000,
+        "delay_ms": 0.5,
+        "jitter_ms": 0,
+        "loss_pct": 0.0
+      },
+      "master_to_rtu": {
+        "rate_kbit": 100000,
+        "delay_ms": 0.5,
+        "jitter_ms": 0,
+        "loss_pct": 0.0
+      },
+      "queue_bytes": 256000,
+      "basis": "Licensed PtP microwave is engineered for 99.999% availability and carries 100+ Mbps; per-hop latency is well under 1 ms. 100 Mbps, 0.5 ms one-way (a few hops) and zero loss are GUESS. Acts as the near-ideal reference link.",
+      "guess": [
+        "rtu_to_master.rate_kbit",
+        "master_to_rtu.rate_kbit",
+        "rtu_to_master.delay_ms",
+        "master_to_rtu.delay_ms",
+        "rtu_to_master.jitter_ms",
+        "master_to_rtu.jitter_ms",
+        "rtu_to_master.loss_pct",
+        "master_to_rtu.loss_pct",
+        "queue_bytes"
+      ],
+      "sources": []
+    },
+    "satellite_geo": {
+      "label": "GEO satellite (VSAT, no TCP accelerator)",
+      "rtu_to_master": {
+        "rate_kbit": 3000,
+        "delay_ms": 300,
+        "jitter_ms": 10,
+        "loss_pct": 0.5
+      },
+      "master_to_rtu": {
+        "rate_kbit": 20000,
+        "delay_ms": 300,
+        "jitter_ms": 10,
+        "loss_pct": 0.5
+      },
+      "queue_bytes": 256000,
+      "basis": "Minimum RTT about 600 ms measured on Viasat GEO (Kachooei et al., 'SEARCH: Robust TCP Slow Start Performance over Satellite Networks', IEEE LCN 2023). Rates for a small SCADA VSAT plan and 0.5% loss are GUESS. Real VSATs often add a TCP performance-enhancing proxy; this profile assumes none.",
+      "guess": [
+        "rtu_to_master.rate_kbit",
+        "master_to_rtu.rate_kbit",
+        "rtu_to_master.jitter_ms",
+        "master_to_rtu.jitter_ms",
+        "rtu_to_master.loss_pct",
+        "master_to_rtu.loss_pct",
+        "queue_bytes"
+      ],
+      "sources": [
+        "https://web.cs.wpi.edu/~claypool/papers/search-lcn-23/paper.pdf"
+      ]
+    }
+  }
+}

@@ -127,9 +127,11 @@ jobs:
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
           /tmp/gitleaks git --redact --no-banner --exit-code 1 .
       - name: Shell scripts (shellcheck)
-        run: shellcheck -S warning code/*.sh phaseB/*.sh scada/*.sh
+        run: shellcheck -S warning code/*.sh phaseB/*.sh scada/*.sh $(find emulated -name '*.sh')
       - name: Python (bandit, medium severity and up)
-        run: bandit -q -r code scripts scada phaseB -ll
+        run: bandit -q -r code scripts scada phaseB emulated dashboard -ll
+      - name: Dashboard matches the committed results
+        run: python dashboard/build.py && git diff --exit-code dashboard/index.html
       - name: Python dependencies (pip-audit)
         run: pip-audit -r requirements.txt
       - name: Node dependencies (npm audit)

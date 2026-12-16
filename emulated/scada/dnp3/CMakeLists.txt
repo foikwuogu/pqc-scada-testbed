@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.16)
+project(dnp3_pqc_tls CXX)
+set(CMAKE_CXX_STANDARD 14)
+# PQC_PREFIX: where common/build_stack.sh installed OpenSSL 3.5 and the patched OpenDNP3
+set(PQC_PREFIX "/opt/pqc" CACHE PATH "PQC stack prefix (common/build_stack.sh)")
+# OpenDNP3 3.1.2 installs only an export file, no opendnp3Config.cmake
+set(OPENSSL_ROOT_DIR ${PQC_PREFIX})
+find_package(OpenSSL 3.5 REQUIRED)
+find_package(Threads REQUIRED)
+include(${PQC_PREFIX}/lib/cmake/opendnp3-export.cmake)
+set(CMAKE_INSTALL_RPATH ${PQC_PREFIX}/lib)
+set(CMAKE_BUILD_RPATH ${PQC_PREFIX}/lib)
+foreach(t master outstation)
+  add_executable(dnp3-${t} ${t}.cpp)
+  target_link_libraries(dnp3-${t} PRIVATE opendnp3::opendnp3)
+endforeach()

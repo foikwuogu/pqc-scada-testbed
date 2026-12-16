@@ -1,0 +1,4 @@
+# Python packages for the Modbus/TLS stack and the figures (Python >= 3.11)
+pymodbus==3.16.3
+matplotlib==3.11.2
+numpy==2.5.5
