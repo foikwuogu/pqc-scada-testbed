@@ -50,8 +50,10 @@ def main():
     token = os.environ.get(env)
     if not token:
         sys.exit(f"{env} is not set. Export it in the shell (never write it to a file).")
-    params = {"access_token": token}
-    hdr = {"Content-Type": "application/json"}
+    # Token in the Authorization header, never in the URL: URLs end up in logs, proxies and
+    # in requests' HTTPError messages.
+    auth = {"Authorization": f"Bearer {token}"}
+    hdr = {**auth, "Content-Type": "application/json"}
 
     for f in a.files:
         if not os.path.isfile(f):
@@ -61,7 +63,8 @@ def main():
     # creators from AUTHORS.json when the metadata does not name them, so the record
     # carries exactly the author block used everywhere else in the project
     if not metadata.get("creators") and a.authors and os.path.isfile(a.authors):
-        block = json.load(open(a.authors))
+        with open(a.authors) as fh:
+            block = json.load(fh)
         people = block.get("authors", []) + block.get("collaborators", [])
         creators = []
         for p in people:
@@ -80,15 +83,15 @@ def main():
 
     if a.new_version_of:
         r = requests.post(f"{base}/deposit/depositions/{a.new_version_of}/actions/newversion",
-                          params=params, timeout=60)
+                          headers=auth, timeout=60)
         r.raise_for_status()
         dep_url = r.json()["links"]["latest_draft"]
-        dep = requests.get(dep_url, params=params, timeout=60).json()
+        dep = requests.get(dep_url, headers=auth, timeout=60).json()
         # remove files carried over from the previous version
         for old in dep.get("files", []):
-            requests.delete(old["links"]["self"], params=params, timeout=60)
+            requests.delete(old["links"]["self"], headers=auth, timeout=60)
     else:
-        r = requests.post(f"{base}/deposit/depositions", params=params, json={}, headers=hdr, timeout=60)
+        r = requests.post(f"{base}/deposit/depositions", json={}, headers=hdr, timeout=60)
         r.raise_for_status()
         dep = r.json()
     dep_id = dep["id"]
@@ -98,18 +101,18 @@ def main():
     for f in a.files:
         name = os.path.basename(f)
         with open(f, "rb") as fh:
-            up = requests.put(f"{bucket}/{name}", data=fh, params=params, timeout=600)
+            up = requests.put(f"{bucket}/{name}", data=fh, headers=auth, timeout=600)
         up.raise_for_status()
         print(f"  uploaded {name} ({os.path.getsize(f)} bytes)")
 
-    r = requests.put(f"{base}/deposit/depositions/{dep_id}", params=params, headers=hdr,
+    r = requests.put(f"{base}/deposit/depositions/{dep_id}", headers=hdr,
                      data=json.dumps({"metadata": metadata}), timeout=60)
     if r.status_code >= 400:
         sys.exit(f"metadata rejected: {r.status_code} {r.text[:500]}")
     print("  metadata set")
 
     if a.publish:
-        r = requests.post(f"{base}/deposit/depositions/{dep_id}/actions/publish", params=params, timeout=60)
+        r = requests.post(f"{base}/deposit/depositions/{dep_id}/actions/publish", headers=auth, timeout=60)
         if r.status_code >= 400:
             sys.exit(f"publish failed: {r.status_code} {r.text[:500]}")
         rec = r.json()

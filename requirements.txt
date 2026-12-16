@@ -1,0 +1,6 @@
+# Python packages for the analysis pipeline, the Modbus/TLS stack (Phase C) and the publishing scripts.
+# Pinned for reproducibility; Dependabot proposes updates (.github/dependabot.yml).
+matplotlib==3.11.2
+numpy==2.5.3
+pymodbus==3.16.3
+requests==2.34.2

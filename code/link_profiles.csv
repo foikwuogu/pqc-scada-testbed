@@ -5,3 +5,6 @@ lte-m,300000,375000,50,1400,0,0,LTE-M (Cat-M1) cellular
 lte-cat1,10000000,5000000,25,1400,0,0,LTE Cat-1 cellular
 geo-vsat,1000000,256000,300,1400,0,0,GEO satellite VSAT
 leo,100000000,10000000,20,1400,0,0,LEO satellite
+private-lte,43000000,9800000,6,1400,0,0,Private LTE small cell (srsRAN-class)
+lte450,4000000,1000000,25,1400,0,0,Licensed 450 MHz private LTE (band 31; 3 MHz)
+microwave-licensed,100000000,100000000,1,1400,0,0,Licensed point-to-point microwave

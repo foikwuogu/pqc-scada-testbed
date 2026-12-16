@@ -141,7 +141,7 @@ for j, (lab, key, col, mk) in enumerate(series):
     ys = [i + (j - 2) * 0.12 for i in range(len(order))]
     ax.scatter(xs, ys, s=26, color=col, marker=mk, label=lab, zorder=3, edgecolor="white", linewidth=0.8)
 ax.set_xscale("log"); ax.set_yticks(range(len(order))); ax.set_yticklabels([names[n] for n in order], fontsize=8)
-ax.invert_yaxis(); ax.axvline(30, color="#b00020", lw=0.8, ls="--"); ax.text(29, 5.45, "30 s timeout ", color="#b00020", fontsize=7, ha="right", va="center")
+ax.invert_yaxis(); ax.axvline(30, color="#b00020", lw=0.8, ls="--"); ax.text(29, len(order) - 0.55, "30 s timeout ", color="#b00020", fontsize=7, ha="right", va="center")
 ax.set_xlabel("Time to first secured DNP3 poll (s, log scale), no loss")
 ax.xaxis.grid(True, which="major", color=GRID, lw=0.6); ax.set_axisbelow(True)
 ax.legend(frameon=False, fontsize=7, loc="lower right")
@@ -178,6 +178,35 @@ ax.set_yticks(range(3)); ax.set_yticklabels(cats, fontsize=8); ax.invert_yaxis()
 ax.set_xlabel("Bytes on the wire (kB), ticket flight included")
 ax.xaxis.grid(True, color=GRID, lw=0.6); ax.set_axisbelow(True); ax.set_xlim(0, max(vals) * 1.15)
 fig.tight_layout(); stamp(fig); fig.savefig(F / "fig4_resumption_bytes.png"); plt.close(fig)
+
+# ---- Figure S1: the full comparison matrix on every link profile ----
+# Key exchange (classical, hybrid, pure ML-KEM) x certificate (ECDSA, ML-DSA-44, ML-DSA-65), loss-free,
+# modelled time to the first secured DNP3 poll as a multiple of ECDSA + X25519 on the same link.
+from matplotlib.colors import LinearSegmentedColormap
+SEQ = LinearSegmentedColormap.from_list("seq_blue", ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
+mx_rows = [(s_, g_) for s_ in ("ecdsa-p256", "mldsa44", "mldsa65") for g_ in ("x25519", "X25519MLKEM768", "MLKEM768")]
+mx_names = {"ecdsa-p256": "ECDSA P-256", "mldsa44": "ML-DSA-44", "mldsa65": "ML-DSA-65",
+            "x25519": "X25519", "X25519MLKEM768": "X25519MLKEM768", "MLKEM768": "ML-KEM-768"}
+mx_prof = [p_["name"] for p_ in prof]
+grid_ = [[float(lrow(sid(s_, g_), pn)["median_ms"]) / float(lrow(sid("ecdsa-p256", "x25519"), pn)["median_ms"])
+          for pn in mx_prof] for s_, g_ in mx_rows]
+fig, ax = plt.subplots(figsize=(7.4, 3.9))
+im = ax.imshow(grid_, cmap=SEQ, vmin=1, vmax=max(max(r_) for r_ in grid_), aspect="auto")
+for i, r_ in enumerate(grid_):
+    for j, v in enumerate(r_):
+        ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=6.5, color="white" if v > 0.55 * max(max(q) for q in grid_) else INK)
+ax.set_xticks(range(len(mx_prof))); ax.set_xticklabels([names[n] for n in mx_prof], rotation=35, ha="right", fontsize=6.5)
+ax.set_yticks(range(len(mx_rows))); ax.set_yticklabels([f"{mx_names[s_]} + {mx_names[g_]}" for s_, g_ in mx_rows], fontsize=7)
+for sp in ax.spines.values(): sp.set_visible(False)
+ax.set_xticks([x - 0.5 for x in range(1, len(mx_prof))], minor=True); ax.set_yticks([y - 0.5 for y in range(1, len(mx_rows))], minor=True)
+ax.grid(which="minor", color="white", lw=2); ax.tick_params(which="minor", length=0)
+cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02); cb.set_label("x ECDSA + X25519 (same link)", fontsize=7); cb.ax.tick_params(labelsize=6.5)
+ax.set_title("Modelled time to first secured DNP3 poll, no loss, relative to classical TLS", fontsize=8.5, color=INK)
+fig.tight_layout(); stamp(fig); fig.savefig(F / "figS1_comparison_matrix.png"); plt.close(fig)
+with open(ROOT / "paper/tables/tableS1_comparison_matrix.csv", "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["certificate", "key_exchange"] + [f"{n}_t0_ms" for n in mx_prof] + [f"{n}_x_classical" for n in mx_prof])
+    for (s_, g_), r_ in zip(mx_rows, grid_):
+        w.writerow([s_, g_] + [float(lrow(sid(s_, g_), n)["median_ms"]) for n in mx_prof] + [round(v, 3) for v in r_])
 
 # ---- Table 1: crypto cost per configuration (CSV for the manuscript) ----
 with open(ROOT / "paper/tables/table1_crypto_cost.csv", "w", newline="") as fh:

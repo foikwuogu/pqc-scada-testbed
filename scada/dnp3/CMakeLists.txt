@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+project(dnp3_pqc_tls CXX)
+set(CMAKE_CXX_STANDARD 14)
+# STACK_PREFIX: where scada/build_opendnp3.sh installed the patched OpenDNP3
+set(STACK_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/../../.stack" CACHE PATH "OpenDNP3 install prefix")
+find_package(OpenSSL 3.5 REQUIRED)
+find_package(Threads REQUIRED)
+# OpenDNP3 3.1.2 installs only an export file, no opendnp3Config.cmake
+include(${STACK_PREFIX}/lib/cmake/opendnp3-export.cmake)
+get_filename_component(OPENSSL_LIBDIR ${OPENSSL_SSL_LIBRARY} DIRECTORY)
+set(CMAKE_INSTALL_RPATH "${STACK_PREFIX}/lib;${OPENSSL_LIBDIR}")
+set(CMAKE_BUILD_RPATH "${STACK_PREFIX}/lib;${OPENSSL_LIBDIR}")
+foreach(t master outstation)
+  add_executable(dnp3-${t} ${t}.cpp)
+  target_compile_options(dnp3-${t} PRIVATE -Wall -Wextra)
+  target_link_libraries(dnp3-${t} PRIVATE opendnp3::opendnp3)
+endforeach()

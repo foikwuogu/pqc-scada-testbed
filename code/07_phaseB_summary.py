@@ -77,7 +77,7 @@ for key, v in pb["measured"].items():
     ts = conn_times(spec, sig, group, mode, tickets, loss)
     if ts: v["measured_min_ms"], v["measured_max_ms"] = round(ts[0], 1), round(ts[-1], 1)
     v["measured_fail30_ci95"] = wilson(round(v["measured_fail30"] * v["n"]), v["n"])
-rng = random.Random(20261213)
+rng = random.Random(20261213)  # nosec B311 - seeded bootstrap resampling, not cryptography
 for name, rr in (("ratio_loss0", r0), ("ratio_loss1", r1), ("ratio_loss5", r5)):
     bs = sorted(st.median(rng.choices(rr, k=len(rr))) for _ in range(10000))
     pb[name]["median_ci95"] = [round(bs[249], 2), round(bs[9749], 2)]
