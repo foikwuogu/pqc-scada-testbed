@@ -22,7 +22,9 @@ licensed 450 MHz LTE, licensed microwave, GEO VSAT and LEO satellite.
   and mitigations (resumption, full chain, Nagle, initial window 20, OpenSSL 3.4 + oqs-provider).
   39,480 handshakes and 15,540 DNP3/Modbus connections, at least 30 per test case, on an x86-64
   cloud VM. Browse the results in the dashboard: open `dashboard/index.html` in a browser
-  (one self-contained file, works offline). See `emulated/README.md`.
+  (one self-contained file, works offline), or, once the repository is public, at
+  https://foikwuogu.github.io/pqc-scada-testbed/ (published by `.github/workflows/pages.yml`).
+  See `emulated/README.md`.
 
 How each part of the project goal is covered, and the security checks: `docs/GOAL_AUDIT.md`.
 
