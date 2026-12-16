@@ -3,6 +3,7 @@
 # unprivileged user + network namespaces (no sudo needed; needs a kernel that allows
 # unprivileged user namespaces, which Ubuntu and Debian do by default).
 #
+# Ubuntu 23.10+: unprivileged user namespaces need  sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
 # Usage: phaseB/run_cell_userns.sh PROFILE LOSS_PCT SIG GROUP RESUME TICKETS ITERS OUT.jsonl
 #   e.g. phaseB/run_cell_userns.sh radio-9k6 1 mldsa44 X25519MLKEM768 0 stateless 5 data/raw/phaseB_x.jsonl
 #

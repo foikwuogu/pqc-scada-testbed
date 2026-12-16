@@ -46,7 +46,9 @@ python3 scada/summarize.py data/raw/phaseC_$(hostname).jsonl    # -> data/proces
 
 `run_cell_userns.sh` uses the same rootless namespaces and netem shaping as Phase B
 (`phaseB/run_cell_userns.sh`), so it needs Linux with unprivileged user namespaces and the
-`sch_netem` module. Per cell it records, besides one row per connection, the bytes netem carried
+`sch_netem` module. Ubuntu 23.10 and later block unprivileged user namespaces through AppArmor;
+allow them with `sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0` (the Phase B runs
+used Ubuntu 22.04, which allows them by default). Per cell it records, besides one row per connection, the bytes netem carried
 in each direction and the CPU seconds and peak RSS of the master and the outstation (GNU time).
 On a Raspberry Pi outstation run the same scripts on the Pi to get Pi CPU and memory.
 

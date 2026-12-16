@@ -17,7 +17,14 @@
 # master and the outstation (GNU time, when /usr/bin/time exists).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [ "${PQ_INNER:-0}" != 1 ]; then
+# Shaped runs re-execute inside a private user + network namespace. Ubuntu 23.10 and later
+# restrict unprivileged user namespaces by AppArmor; there, allow them with
+#   sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+# PQ_SHAPE=0 needs no namespace (loopback only).
+if [ "${PQ_INNER:-0}" != 1 ] && [ "${PQ_SHAPE:-1}" = 1 ]; then
+  if ! unshare -rn true 2>/dev/null; then
+    echo "unprivileged user namespaces are not available (see the comment in $0)" >&2; exit 1
+  fi
   exec env PQ_INNER=1 unshare -rn bash "$0" "$@"
 fi
 PROTO="$1"; P="$2"; L="$3"; SIG="$4"; GRP="$5"; N="$6"; OUT="$7"
@@ -36,8 +43,8 @@ fi
 WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 TIMEP=(); [ -x /usr/bin/time ] && TIMEP=(/usr/bin/time -f "%U %S %M" -o)
 
-ip link set lo up
 if [ "$SHAPE" = 1 ]; then
+  ip link set lo up
   unshare -n sleep 100000 & B=$!
   sleep 0.2
   ip link add vm type veth peer name vo
