@@ -1,0 +1,53 @@
+# Publish the results dashboard (dashboard/index.html) to GitHub Pages.
+# Runs only while the repository is public: GitHub Pages for private repositories needs a paid plan,
+# so on a private repository every job is skipped instead of failing.
+# One-time setup after making the repository public: Settings > Pages > Build and deployment >
+# Source: "GitHub Actions". Then re-run this workflow (Actions > pages > Run workflow) or push to main.
+# The page is served at https://<owner>.github.io/<repository>/
+name: pages
+on:
+  push:
+    branches: [main]
+    paths: ["dashboard/**", "emulated/results/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Rebuild the dashboard from the committed results
+        run: python dashboard/build.py
+      - name: Assemble the site (the dashboard page only)
+        run: |
+          mkdir -p _site
+          cp dashboard/index.html _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

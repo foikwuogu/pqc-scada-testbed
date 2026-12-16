@@ -61,3 +61,16 @@ International Journal of Critical Infrastructure Protection after a TII decision
 
 For each step record: date, artifact, venue, URL / DOI / manuscript ID, status, saved
 confirmation file. A row template is in your open-project-build evidence log.
+
+## Results dashboard on GitHub Pages
+
+The workflow `.github/workflows/pages.yml` publishes `dashboard/index.html` to
+https://foikwuogu.github.io/pqc-scada-testbed/ on every push to `main` that touches the dashboard or
+the emulated-run results. It is skipped while the repository is private (Pages for private
+repositories needs a paid plan). After making the repository public, once:
+
+1. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+2. Actions > **pages** > **Run workflow** (branch `main`).
+
+The page is live a minute later. It contains only the dashboard, which is built from the committed
+results in `emulated/results/`.
