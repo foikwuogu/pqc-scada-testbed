@@ -30,6 +30,8 @@
 #include <time.h>
 #include <errno.h>
 #include <unistd.h>
+#include <fcntl.h>
+#include <signal.h>
 #include <sys/stat.h>
 #include <sys/socket.h>
 #include <sys/time.h>
@@ -139,7 +141,10 @@ static void wpem_cert(const char *dir, const char *name, X509 *x) {
 }
 static void wpem_key(const char *dir, const char *name, EVP_PKEY *k) {
     char p[1024]; snprintf(p, sizeof p, "%s/%s", dir, name);
-    FILE *f = fopen(p, "w"); if (!f) die("open key file");
+    /* Private keys are created owner-only (0600), whatever the umask. */
+    int fd = open(p, O_WRONLY | O_CREAT | O_TRUNC, 0600); if (fd < 0) die("open key file");
+    if (fchmod(fd, 0600)) die("chmod key file");
+    FILE *f = fdopen(fd, "w"); if (!f) die("open key file");
     PEM_write_PrivateKey(f, k, NULL, NULL, 0, NULL, NULL); fclose(f);
 }
 static int mode_certs(void) {
@@ -163,19 +168,24 @@ static int mode_certs(void) {
 /* ---------- TLS contexts ---------- */
 static X509 *load_cert(const char *d, const char *n) {
     char p[2100]; snprintf(p, sizeof p, "%s/%s", d, n); FILE *f = fopen(p, "r");
-    if (!f) { die("missing certificate (run: pqbench certs)"); } X509 *x = PEM_read_X509(f, NULL, NULL, NULL); fclose(f); return x;
+    if (!f) { die("missing certificate (run: pqbench certs)"); } X509 *x = PEM_read_X509(f, NULL, NULL, NULL); fclose(f);
+    if (!x) die("unreadable certificate");
+    return x;
 }
 static EVP_PKEY *load_key(const char *d, const char *n) {
     char p[2100]; snprintf(p, sizeof p, "%s/%s", d, n); FILE *f = fopen(p, "r");
-    if (!f) { die("missing key"); } EVP_PKEY *k = PEM_read_PrivateKey(f, NULL, NULL, NULL); fclose(f); return k;
+    if (!f) { die("missing key"); } EVP_PKEY *k = PEM_read_PrivateKey(f, NULL, NULL, NULL); fclose(f);
+    if (!k) die("unreadable private key");
+    return k;
 }
 static int g_stateful = 0;   /* 1: server keeps sessions and issues short stateful tickets */
 static SSL_CTX *mkctx(int server, const char *dir, const char *sig, const char *group, int mtls, int tickets) {
     char d[1024]; snprintf(d, sizeof d, "%s/%s", dir, sig);
     SSL_CTX *c = SSL_CTX_new(server ? TLS_server_method() : TLS_client_method());
+    if (!c) die("SSL_CTX_new");
     SSL_CTX_set_min_proto_version(c, TLS1_3_VERSION); SSL_CTX_set_max_proto_version(c, TLS1_3_VERSION);
     if (SSL_CTX_set1_groups_list(c, group) != 1) die("group not supported");
-    X509_STORE *st = SSL_CTX_get_cert_store(c); X509_STORE_add_cert(st, load_cert(d, "root.pem"));
+    X509_STORE *st = SSL_CTX_get_cert_store(c); if (X509_STORE_add_cert(st, load_cert(d, "root.pem")) != 1) die("trust anchor");
     if (server || mtls) {
         X509 *leaf = load_cert(d, server ? "server.pem" : "client.pem");
         if (SSL_CTX_use_certificate(c, leaf) != 1) die("use cert");
@@ -308,6 +318,7 @@ static int one_mem(SSL_CTX *cc, SSL_CTX *sc, SSL_SESSION **sess, int resume, FIL
 static int mode_mem(void) {
     const char *dir = arg("--dir", "certs"), *sig = arg("--sig", "ecdsa-p256"), *group = arg("--group", "x25519");
     int iters = atoi(arg("--iters", "100")), mtls = atoi(arg("--mtls", "1")), tickets = atoi(arg("--tickets", "1"));
+    if (iters < 0 || tickets < 0) die("--iters and --tickets must be >= 0");
     int warm = 5;
     g_stateful = !strcmp(arg("--ticket-mode", "stateless"), "stateful");
     SSL_CTX *cc = mkctx(0, dir, sig, group, mtls, tickets), *sc = mkctx(1, dir, sig, group, mtls, tickets);
@@ -340,6 +351,9 @@ static int mode_server(void) {
     const char *appm = arg("--app", "dnp3"); int port = atoi(arg("--port", "20000")), mtls = atoi(arg("--mtls", "1"));
     g_stateful = !strcmp(arg("--ticket-mode", "stateless"), "stateful");
     SSL_CTX *sc = mkctx(1, dir, sig, group, mtls, atoi(arg("--tickets", "1")));
+    /* A client that disconnects while the server writes must not kill the server (SIGPIPE). */
+    signal(SIGPIPE, SIG_IGN);
+    if (port < 1 || port > 65535) die("--port must be 1-65535");
     int one = 1, zero = 0;
     /* Dual-stack listener where IPv6 exists; plain IPv4 otherwise. */
     int ls = socket(AF_INET6, SOCK_STREAM, 0);
@@ -350,7 +364,7 @@ static int mode_server(void) {
         if (bind(ls, (struct sockaddr *)&a, sizeof a) || listen(ls, 16)) { close(ls); ls = -1; }
     }
     if (ls < 0) {
-        ls = socket(AF_INET, SOCK_STREAM, 0);
+        ls = socket(AF_INET, SOCK_STREAM, 0); if (ls < 0) die("socket");
         setsockopt(ls, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
         struct sockaddr_in a4 = {0}; a4.sin_family = AF_INET; a4.sin_port = htons((uint16_t)port); a4.sin_addr.s_addr = htonl(INADDR_ANY);
         if (bind(ls, (struct sockaddr *)&a4, sizeof a4) || listen(ls, 16)) die("bind/listen");
@@ -363,6 +377,7 @@ static int mode_server(void) {
         int fd = accept(ls, NULL, NULL); if (fd < 0) continue;
         setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
         struct timeval tv = {60, 0}; setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+        setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv);
         SSL *s = SSL_new(sc); SSL_set_fd(s, fd);
         if (SSL_accept(s) == 1) {
             uint8_t in[512];
@@ -377,8 +392,11 @@ static int mode_client(void) {
     const char *dir = arg("--dir", "certs"), *sig = arg("--sig", "ecdsa-p256"), *group = arg("--group", "x25519");
     const char *host = arg("--host", "127.0.0.1"), *appm = arg("--app", "dnp3"), *port = arg("--port", "20000");
     const char *label = arg("--label", "");
+    for (const char *q = label; *q; q++) if (*q == '"' || *q == '\\' || (unsigned char)*q < 0x20) die("--label must not contain quotes, backslashes or control characters");
     int iters = atoi(arg("--iters", "20")), mtls = atoi(arg("--mtls", "1")), resume = atoi(arg("--resume", "0"));
     int tmo = atoi(arg("--timeout-ms", "30000"));
+    if (iters < 0 || tmo <= 0) die("--iters must be >= 0 and --timeout-ms > 0");
+    signal(SIGPIPE, SIG_IGN);
     SSL_CTX *cc = mkctx(0, dir, sig, group, mtls, 1);
     uint8_t req[512], resp[512];
     size_t rqn = !strcmp(appm, "modbus") ? modbus_request(req) : dnp3_request(req);
@@ -391,6 +409,7 @@ static int mode_client(void) {
         g_sock_tx = g_sock_rx = 0;
         double t0 = wall_us(), c0 = cpu_us();
         int fd = socket(ai->ai_family, SOCK_STREAM, 0), one = 1, ok = 0; const char *why = "ok";
+        if (fd < 0) die("socket");
         struct timeval tv = {tmo / 1000, (tmo % 1000) * 1000};
         setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv); setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
         setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);

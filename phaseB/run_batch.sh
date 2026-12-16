@@ -2,9 +2,9 @@
 # Run cells from phaseB/cells.txt in order, skipping finished ones, within a time budget.
 # A cell's rows are appended to OUT only when the whole cell finishes.
 # Usage: phaseB/run_batch.sh OUT.jsonl BUDGET_SECONDS
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 OUT="$1"; BUDGET="${2:-160}"; START=$(date +%s); mkdir -p phaseB/done
-declare -A PER=( [lte-cat1]=1 [leo]=1 [lte-m]=2 [geo-vsat]=4 [radio-19k2]=20 [radio-9k6]=40 )
+declare -A PER=( [lte-cat1]=1 [leo]=1 [private-lte]=1 [microwave-licensed]=1 [lte450]=1 [lte-m]=2 [geo-vsat]=4 [radio-19k2]=20 [radio-9k6]=40 )
 n=0
 while read -r P L S G R T N; do
   key="$P-$L-$S-$G-$R-$T"; [ -f "phaseB/done/$key" ] && continue

@@ -2,7 +2,7 @@
 # Run up to J not-yet-done lines of CELLS at once, each in its own unprivileged network
 # namespace pair (cells do not share links). Results go to phaseB/parts_<cells>/<line>.jsonl.
 # Usage: phaseB/run_parallel_lines.sh CELLS J
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 CELLS="$1"; J="${2:-4}"; B="$(basename "$CELLS" .txt)"; D="phaseB/done_$B"; O="phaseB/parts_$B"; mkdir -p "$D" "$O"
 i=0; k=0
 while read -r P L S G R T N; do

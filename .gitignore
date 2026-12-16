@@ -5,3 +5,8 @@ certs/
 __pycache__/
 node_modules/
 *.pdf
+.stack/
+.stack-src/
+scada/done_*/
+phaseB/done*/
+phaseB/parts_*/

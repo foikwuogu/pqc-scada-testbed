@@ -1,0 +1,141 @@
+# Build, test and security checks for every push and pull request.
+# Runs entirely on GitHub-hosted Ubuntu; no secrets are used.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  OPENSSL_VERSION: "3.6.1"
+  OPENSSL_PREFIX: /home/runner/openssl
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: System packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q ninja-build cmake iproute2 time
+      - name: Cache OpenSSL ${{ env.OPENSSL_VERSION }}
+        id: ossl
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.OPENSSL_PREFIX }}
+          key: openssl-${{ env.OPENSSL_VERSION }}-${{ runner.os }}-v1
+      - name: Build OpenSSL ${{ env.OPENSSL_VERSION }} (native ML-KEM / ML-DSA)
+        if: steps.ossl.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --branch "openssl-$OPENSSL_VERSION" https://github.com/openssl/openssl.git /tmp/openssl
+          cd /tmp/openssl
+          ./Configure --prefix="$OPENSSL_PREFIX" --libdir=lib no-docs no-tests
+          make -j"$(nproc)" >/dev/null && make install_sw >/dev/null
+      - name: Build (warnings are errors)
+        run: make OPENSSL_PREFIX="$OPENSSL_PREFIX" CFLAGS="-O2 -Wall -Wextra -Werror"
+      - name: Memory safety (AddressSanitizer + UBSan)
+        env:
+          ASAN_OPTIONS: detect_leaks=0:abort_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: |
+          mkdir -p /tmp/asan
+          gcc -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -I"$OPENSSL_PREFIX/include" code/pqbench.c \
+            -o /tmp/asan/pqbench -L"$OPENSSL_PREFIX/lib" -Wl,-rpath,"$OPENSSL_PREFIX/lib" -lssl -lcrypto
+          gcc -g -O1 -fsanitize=address,undefined code/linksim.c -o /tmp/asan/linksim -lm
+          for s in ecdsa-p256 mldsa44 mldsa65; do
+            /tmp/asan/pqbench certs --dir /tmp/asan/c --sig "$s" > /dev/null
+            for g in x25519 X25519MLKEM768 MLKEM768; do
+              for t in stateless stateful; do
+                /tmp/asan/pqbench mem --dir /tmp/asan/c --sig "$s" --group "$g" --iters 2 --ticket-mode "$t" > /dev/null
+              done
+            done
+          done
+          /tmp/asan/pqbench server --dir /tmp/asan/c --sig mldsa44 --group MLKEM768 --port 20555 & sleep 1
+          /tmp/asan/pqbench client --dir /tmp/asan/c --sig mldsa44 --group MLKEM768 --port 20555 --iters 3 --resume 1 | grep -c '"ok":1' | grep -qx 3
+          kill %1
+          head -20 data/processed/scenarios.txt > /tmp/asan/s.txt
+          /tmp/asan/linksim /tmp/asan/s.txt code/link_profiles.csv 0,0.05 50 1 > /dev/null
+      - name: Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Reproduce the model and QA from the committed handshakes
+        run: |
+          python code/02_build.py
+          ./code/03_run_linkmodel.sh
+          python code/04_qa.py | tail -1 | grep -q "ALL CHECKS PASSED"
+          # handshake summaries must match the committed ones exactly; the model is built with
+          # -march=native, so its last digits may differ between CPUs and is checked by QA instead
+          git diff --exit-code -- data/processed/scenarios.txt data/processed/handshake_summary.csv
+      - name: DNP3 / Modbus frame check (39 checks)
+        run: python code/09_frame_check.py | tail -1 | grep -q "ALL CHECKS PASSED"
+      - name: Phase A handshake smoke run (group negotiated, resumption works)
+        run: |
+          mkdir -p /tmp/smoke && for s in ecdsa-p256 mldsa44; do ./bin/pqbench certs --dir /tmp/smoke --sig "$s" > /dev/null; done
+          ./bin/pqbench mem --dir /tmp/smoke --sig mldsa44 --group X25519MLKEM768 --iters 3 | python -c "
+          import json, sys
+          rows = [json.loads(l) for l in sys.stdin]
+          assert all(r['neg_group'] == 'X25519MLKEM768' for r in rows), 'group not negotiated'
+          assert all(r['reused'] == (r['mode'] == 'resumed') for r in rows), 'resumption failed'
+          print('smoke ok:', len(rows), 'handshakes')"
+      - name: Build OpenDNP3 (patched) and the DNP3 master / outstation
+        run: OPENSSL_PREFIX="$OPENSSL_PREFIX" scada/build_opendnp3.sh
+      - name: Real DNP3 and Modbus over post-quantum TLS (loopback)
+        env:
+          # setup-python links ssl against Ubuntu's OpenSSL 3.0; load the same-soname 3.6.1 instead
+          LD_LIBRARY_PATH: ${{ env.OPENSSL_PREFIX }}/lib
+        run: |
+          printf '%s\n' "dnp3 loopback 0 ecdsa-p256 x25519 3" "dnp3 loopback 0 mldsa44 X25519MLKEM768 3" \
+            "dnp3 loopback 0 mldsa65 MLKEM768 3" "modbus loopback 0 ecdsa-p256 x25519 3" \
+            "modbus loopback 0 mldsa44 X25519MLKEM768 3" "modbus loopback 0 mldsa65 MLKEM768 3" > /tmp/cells.txt
+          PQ_SHAPE=0 PQ_POLLS=2 scada/run_matrix.sh /tmp/phaseC.jsonl /tmp/cells.txt
+          python scada/summarize.py /tmp/phaseC.jsonl --out /tmp/phaseC.csv | tee /tmp/sum.txt
+          grep -q "18 connections, 0 failed" /tmp/sum.txt
+      - name: Manuscript generator runs
+        run: npm ci --no-audit --no-fund && node code/06_manuscript.js
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q shellcheck cppcheck
+          python -m pip install bandit pip-audit
+      - name: Secret scan (gitleaks, full history)
+        env:
+          GITLEAKS_VERSION: "8.28.0"
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --no-banner --exit-code 1 .
+      - name: Shell scripts (shellcheck)
+        run: shellcheck -S warning code/*.sh phaseB/*.sh scada/*.sh
+      - name: Python (bandit, medium severity and up)
+        run: bandit -q -r code scripts scada phaseB -ll
+      - name: Python dependencies (pip-audit)
+        run: pip-audit -r requirements.txt
+      - name: Node dependencies (npm audit)
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: C static analysis (cppcheck)
+        run: cppcheck --error-exitcode=1 --enable=warning,portability --inline-suppr --quiet code/pqbench.c code/linksim.c
+      - name: No secrets or keys in the tree (publish gate, secrets part)
+        run: |
+          python scripts/publish_gate.py . | grep BLOCKED | grep -Ei "secret|key|token|credential" && exit 1 || echo "no secrets found"

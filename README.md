@@ -5,13 +5,19 @@ Zenodo DOI (reserved, published at release): [10.5281/zenodo.25175790](https://d
 
 Open test bed measuring what post-quantum TLS 1.3 (ML-KEM key exchange, ML-DSA certificates)
 costs a secured SCADA poll (DNP3, Modbus/TCP) under IEC 62351-3-style mutual TLS, over the slow,
-lossy links pipelines use: 9.6 / 19.2 kbps licensed radio, LTE-M, LTE Cat-1, GEO VSAT and LEO
-satellite.
+lossy links pipelines use: 9.6 / 19.2 kbps licensed radio, LTE-M, LTE Cat-1, private LTE,
+licensed 450 MHz LTE, licensed microwave, GEO VSAT and LEO satellite.
 
 - **Phase A (this release):** real handshakes with OpenSSL 3.6.1 (bytes per flight, CPU, heap),
   fed into a discrete-event TCP link model (time to first secured poll, failure share vs loss).
 - **Phase B (kit included):** the same binary over real kernel TCP shaped by `tc netem`, on a
   Linux machine or a laptop + Raspberry Pi, to validate the model.
+- **Phase C (kit included, `scada/`):** the real protocol stacks, OpenDNP3 (DNP3/TLS) and
+  pymodbus (Modbus/TLS), over the same netem links, recording time to first poll, bytes, CPU
+  and peak memory of both ends. Verified end to end on loopback (540 connections, 0 failures);
+  the netem plan is `scada/cells.txt`.
+
+How each part of the project goal is covered, and the security checks: `docs/GOAL_AUDIT.md`.
 
 ## Headline results (from `paper/stats.json`; DRAFT)
 
@@ -35,7 +41,8 @@ With mutual TLS, OpenSSL's default stateless session ticket carries the client c
 
 ## Run it
 
-Requirements: Linux, a C compiler, Python 3 with matplotlib, Node.js with `docx`, and
+Requirements: Linux, a C compiler, Python 3 (`pip install -r requirements.txt`), Node.js
+(`npm ci`), CMake for Phase C, and
 OpenSSL >= 3.5 headers and libraries (`openssl version`). For Phase B: root, iproute2 (`tc`),
 the `sch_netem` kernel module.
 
@@ -49,6 +56,7 @@ python3 code/05_figures.py           # figures + paper/stats.json (add --final a
 python3 code/09_frame_check.py       # independent decoder checks the DNP3 / Modbus frames (39 checks)
 ./code/08_cpu_sensitivity.sh         # model with CPU time x1, x10, x50 (slower field processors)
 python3 code/07_phaseB_summary.py    # Phase B (real Linux TCP over netem) vs model, adds to stats.json
+scada/build_opendnp3.sh              # Phase C: patched OpenDNP3 + DNP3 master/outstation (see scada/README.md)
 node code/06_manuscript.js           # manuscripts from stats.json (add --final after verification)
 ```
 
@@ -63,7 +71,9 @@ data/processed/  handshake_summary.csv, scenarios.txt, linkmodel.csv, qa_report.
 paper/     stats.json, figures/, tables/, manuscript_TII.docx, manuscript_IJCIP.docx, references.md
 phaseB/    run_netem.sh, shape_host.sh, compare.py, README.md
 docs/      BUILD_SPEC, DESIGN, CODEBOOK, LIMITATIONS, LINK_PROFILES, VERIFY_CHECKLIST, NEXT_STEPS, PUBLISH_GUIDE
+scada/     Phase C: OpenDNP3 + pymodbus over PQC TLS, netem cell runner, plan, summary
 scripts/   publish_gate.py, publish_github.py, zenodo_deposit.py, provenance.py
+.github/   CI: build, sanitizers, QA, real-stack smoke test, gitleaks, shellcheck, bandit, cppcheck, audits
 ```
 
 ## Limitations
@@ -71,6 +81,10 @@ scripts/   publish_gate.py, publish_github.py, zenodo_deposit.py, provenance.py
 Read `docs/LIMITATIONS.md` first. In short: Phase A link timings are modelled; loss is
 independent per packet; CPU figures come from an x86-64 server; link profiles are assumptions
 anchored to public sources (`docs/LINK_PROFILES.md`).
+
+## Security
+
+See `SECURITY.md`. Every push runs the checks in `.github/workflows/ci.yml`.
 
 ## License and citation
 

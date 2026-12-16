@@ -16,6 +16,7 @@ Usage:
 """
 
 import argparse
+import base64
 import os
 import subprocess
 import sys
@@ -26,9 +27,25 @@ API = "https://api.github.com"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def sh(cmd, cwd, check=True):
+def sh(cmd, cwd, check=True, env=None):
+    """Run a command. Never pass a secret in cmd: it would show in the process list and here."""
     print("  $", " ".join(cmd))
-    return subprocess.run(cmd, cwd=cwd, check=check, capture_output=True, text=True)
+    return subprocess.run(cmd, cwd=cwd, check=check, capture_output=True, text=True, env=env)
+
+
+def git_auth_env(token):
+    """Environment that gives git the token as an HTTP header for this one process only.
+
+    The token is never written to .git/config, never put in a remote URL, never placed on a
+    command line (visible in `ps`) and never printed.
+    """
+    basic = base64.b64encode(f"x-access-token:{token}".encode()).decode()
+    env = dict(os.environ)
+    env.update({"GIT_CONFIG_COUNT": "1",
+                "GIT_CONFIG_KEY_0": "http.https://github.com/.extraheader",
+                "GIT_CONFIG_VALUE_0": f"AUTHORIZATION: basic {basic}",
+                "GIT_TERMINAL_PROMPT": "0"})
+    return env
 
 
 def headers(token):
@@ -97,12 +114,11 @@ def main():
                 pass
         sh(["git", "-c", f"user.name={name}", "-c", f"user.email={email}",
             "commit", "-m", "Publish"], root)
-    remote = f"https://x-access-token:{token}@github.com/{owner}/{a.repo}.git"
     sh(["git", "remote", "remove", "origin"], root, check=False)
-    sh(["git", "remote", "add", "origin", remote], root)
-    sh(["git", "push", "-u", "origin", "main"], root)
-    # scrub the token from the stored remote
-    sh(["git", "remote", "set-url", "origin", f"https://github.com/{owner}/{a.repo}.git"], root)
+    sh(["git", "remote", "add", "origin", f"https://github.com/{owner}/{a.repo}.git"], root)
+    push = sh(["git", "push", "-u", "origin", "main"], root, check=False, env=git_auth_env(token))
+    if push.returncode != 0:
+        sys.exit("git push failed:\n" + push.stderr.replace(token, "***"))
     print(f"pushed to https://github.com/{owner}/{a.repo}")
 
     if a.release:

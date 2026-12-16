@@ -4,7 +4,7 @@ QA REPORT - PQC SCADA Link Test Bed (Phase A)
    raw handshakes ............ 44800
    configurations ............ 224
    link-model scenarios ...... 450
-   link-model rows ........... 16200
+   link-model rows ........... 24300
 PASS  every configuration has 200 handshakes
 PASS  model rows = scenarios x profiles x 6 loss rates
 

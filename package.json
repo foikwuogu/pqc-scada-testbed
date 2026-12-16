@@ -1,0 +1,9 @@
+{
+  "name": "pqc-scada-testbed-manuscript",
+  "private": true,
+  "description": "Builds the manuscripts from paper/stats.json (code/06_manuscript.js)",
+  "license": "MIT",
+  "dependencies": {
+    "docx": "9.17.0"
+  }
+}

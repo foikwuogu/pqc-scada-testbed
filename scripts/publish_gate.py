@@ -20,7 +20,7 @@ import re
 import sys
 
 TEXT_EXT = {".md", ".txt", ".html", ".py", ".js", ".csv", ".json", ".tex", ".cff", ".yml", ".yaml", ".rst", ".bib"}
-SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", ".stack", ".stack-src", "certs", "bin"}
 
 DRAFT_PATTERNS = [
     (re.compile(r"\bDRAFT\b"), "DRAFT stamp or banner"),
@@ -33,7 +33,10 @@ DRAFT_PATTERNS = [
 ]
 SECRET_PATTERNS = [
     (re.compile(r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"), "GitHub token"),
-    (re.compile(r"-----BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY-----"), "private key"),
+    (re.compile(r"-----BEGIN (RSA |OPENSSH |EC |DSA |ENCRYPTED )?PRIVATE KEY-----"), "private key"),
+    (re.compile(r"gh[ousr]_[A-Za-z0-9]{30,}"), "GitHub OAuth/app token"),
+    (re.compile(r"x-access-token:[^@\s]{8,}@"), "token embedded in a URL"),
+    (re.compile(r"(?i)access_token=[A-Za-z0-9]{20,}"), "access token in a URL"),
     (re.compile(r"(?i)(api[_-]?key|secret|token)\s*[=:]\s*['\"][A-Za-z0-9_\-]{16,}['\"]"), "hardcoded credential"),
 ]
 REQUIRED = ["README.md", "LICENSE"]
@@ -47,7 +50,7 @@ def scan(root, allow_prefixes):
         for fn in filenames:
             path = os.path.join(dirpath, fn)
             rel = os.path.relpath(path, root)
-            if fn == ".env" or fn.endswith(".pem"):
+            if fn == ".env" or fn.endswith((".pem", ".key", ".p12", ".pfx")):
                 blockers.append((rel, "secrets file present"))
                 continue
             if os.path.splitext(fn)[1].lower() not in TEXT_EXT:
@@ -60,7 +63,8 @@ def scan(root, allow_prefixes):
             for pat, label in SECRET_PATTERNS:
                 if pat.search(text):
                     blockers.append((rel, label))
-            allowed = any(rel.startswith(p) for p in allow_prefixes)
+            # The gate's own pattern list would otherwise match itself.
+            allowed = any(rel.startswith(p) for p in allow_prefixes) or path == os.path.abspath(__file__)
             for pat, label in DRAFT_PATTERNS:
                 m = pat.search(text)
                 if m:

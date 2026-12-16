@@ -194,10 +194,15 @@ int main(int argc, char **argv) {
     }
     fclose(f);
     if (getenv("LSDEBUG")) for (int i = 0; i < np; i++) fprintf(stderr, "%s half=%d mss=%d\n", pr[i].name, pr[i].half, pr[i].mss);
-    double losses[16]; int nl = 0; char *ls = strdup(argv[3]);
+    double losses[16]; int nl = 0; char *ls = strdup(argv[3]); if (!ls) { perror("strdup"); return 1; }
     for (char *t = strtok(ls, ","); t && nl < 16; t = strtok(NULL, ",")) losses[nl++] = atof(t);
     int runs = atoi(argv[4]); double cpu_scale = atof(argv[5]);
-    double *times = malloc(sizeof(double) * (runs > 1 ? runs : 1));
+    if (runs < 1 || runs > 10000000 || !(cpu_scale > 0) || nl < 1 || np < 1 || ns < 1) {
+        fprintf(stderr, "linksim: need runs >= 1, cpu_scale > 0, and at least one loss rate, profile and scenario\n"); return 2;
+    }
+    for (int i = 0; i < np; i++) if (!(pr[i].bps[0] > 0 && pr[i].bps[1] > 0) || pr[i].mss < 1) { fprintf(stderr, "linksim: bad profile %s\n", pr[i].name); return 2; }
+    for (int i = 0; i < nl; i++) if (losses[i] < 0 || losses[i] >= 1) { fprintf(stderr, "linksim: loss must be in [0, 1)\n"); return 2; }
+    double *times = malloc(sizeof(double) * (size_t)runs); if (!times) { perror("malloc"); return 1; }
     printf("scenario,profile,loss,runs,median_ms,p95_ms,mean_ms,fail10,fail30,mean_wire_bytes,mean_retx,first_ms,p25_ms,p75_ms,median_lo_ms,median_hi_ms,fail30_lo,fail30_hi\n");
     for (int s = 0; s < ns; s++) for (int p = 0; p < np; p++) {
         P = 0; rseed(1); double first = run_once(&sc[s], &pr[p], cpu_scale);
@@ -214,7 +219,8 @@ int main(int argc, char **argv) {
             double med = times[R / 2], p95 = times[(int)floor(0.95 * (R - 1))];
             double q25 = times[(int)floor(0.25 * (R - 1))], q75 = times[(int)floor(0.75 * (R - 1))];
             int jl = (int)floor(R / 2.0 - 1.96 * sqrt((double)R) / 2.0), ju = (int)ceil(R / 2.0 + 1.96 * sqrt((double)R) / 2.0);
-            if (jl < 0) jl = 0; if (ju > R - 1) ju = R - 1;
+            if (jl < 0) jl = 0;
+            if (ju > R - 1) ju = R - 1;
             double mlo = times[jl], mhi = times[ju];
             double ph = (double)f30 / R, z = 1.96, den = 1 + z * z / R, cen = (ph + z * z / (2.0 * R)) / den,
                    hw = z * sqrt(ph * (1 - ph) / R + z * z / (4.0 * R * R)) / den;

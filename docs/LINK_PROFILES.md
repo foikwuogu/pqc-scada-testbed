@@ -14,6 +14,9 @@ each row reflects the links pipeline operators actually run, or change it and re
 | lte-cat1 | 10 / 5 Mbps | 25 ms | 1400 | full | GSMA: LTE Cat 1 targets 10 Mbps downlink and 5 Mbps uplink. Delay: assumption. |
 | geo-vsat | 1 Mbps / 256 kbps | 300 ms | 1400 | full | GEO single-hop propagation is about 270 ms one way / 540 ms round trip (Via Satellite); Viasat cites about 600 ms. Rates are an assumption for a small remote-site VSAT plan. No TCP performance-enhancing proxy is modelled. |
 | leo | 100 / 10 Mbps | 20 ms | 1400 | full | Starlink reports 25.7 ms median peak-hour latency in the US (July 2025); RAD's solution brief cites 10-25 Mbps upload. |
+| private-lte | 43 / 9.8 Mbps | 6 ms | 1400 | full | srsRAN eNodeB + srsEPC measured 43.1 Mbps down, 9.8 Mbps up and 11.6 ms end-to-end latency (WONS 2023, "Evaluation of Open-Source Mobile Network Software Stacks", https://dl.ifip.org/db/conf/wons2023/wons2023/1570863894.pdf); 11.6 ms read as round trip: assumption. The RTU is the UE, so the slower uplink is outstation -> master. |
+| lte450 | 4 / 1 Mbps | 25 ms | 1400 | full | 3GPP LTE band 31 (450 MHz) carriers are 1.4-5 MHz wide; rates scaled from a 3 MHz carrier at cell edge and the 50 ms round trip are assumptions (u-blox / 450 MHz Alliance band descriptions). Phase 2 of the project replaces this row with measurements of a real band 31 link. |
+| microwave-licensed | 100 / 100 Mbps | 1 ms | 1400 | full | Licensed point-to-point microwave backhaul (6-11 GHz) carries 100 Mbps and more with per-hop latency well under 1 ms; all values are assumptions. Near-ideal reference link. |
 
 Every packet adds 52 bytes of TCP/IPv4 header (20 + 20 + 12 for timestamps); radio profiles add
 8 bytes of link framing (assumption).
@@ -34,3 +37,12 @@ now has a primary basis, with manufacturer data kept only as labelled examples
 | geo-vsat | Endres et al. 2022: GEO RTT of 600 ms or more typical [21]; no PEP assumed | - |
 | leo | Michel et al., IMC 2022: ~20 ms minimum latency [31] | Starlink network update [22] (operator data) |
 | lte-cat1 | 3GPP Cat-1 10/5 Mbps (as before) | - |
+| private-lte | Measured srsRAN small cell (WONS 2023) | - |
+| lte450 | 3GPP band 31 carrier widths; rates assumed | u-blox, 450 MHz Alliance (industry) |
+| microwave-licensed | Assumption (reference link) | - |
+
+The last three rows were added on 2026-12-16 to cover the project goal's private LTE link and
+the licensed 450 MHz and microwave links the author prioritised. They are in the model
+(`data/processed/linkmodel.csv`, `paper/figures/figS1_comparison_matrix.png`) and in the
+Phase B / C plans (`phaseB/cells_new_profiles.txt`, `scada/cells.txt`), not yet in the
+manuscripts, which still describe the original six profiles.
