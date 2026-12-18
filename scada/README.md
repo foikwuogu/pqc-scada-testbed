@@ -36,7 +36,15 @@ OpenSSL 3.5; oqs-provider disables its own ML-KEM / ML-DSA on OpenSSL >= 3.5.
 
 ## Run
 
+**Windows, macOS or Linux with Docker:** follow `docs/RUN_ANYWHERE.md`. In short:
+`docker compose build`, then `docker compose run --rm testbed check`, `smoke`, `netem-smoke`,
+`cell ...`, `matrix` and `summarize`. On Windows load netem first in WSL2 with
+`sudo modprobe sch_netem`.
+
+**Linux without Docker** (build steps above, then):
+
 ```bash
+scada/check_env.sh                       # says what is missing for netem runs, and how to fix it
 # one cell: protocol, link profile, loss %, certificate, group, connections
 scada/run_cell_userns.sh dnp3 private-lte 1 mldsa44 X25519MLKEM768 30 data/raw/phaseC_$(hostname).jsonl
 # the whole plan (scada/cells.txt: 378 cells; resumable; the radio cells take hours)
@@ -48,7 +56,8 @@ python3 scada/summarize.py data/raw/phaseC_$(hostname).jsonl    # -> data/proces
 (`phaseB/run_cell_userns.sh`), so it needs Linux with unprivileged user namespaces and the
 `sch_netem` module. Ubuntu 23.10 and later block unprivileged user namespaces through AppArmor;
 allow them with `sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0` (the Phase B runs
-used Ubuntu 22.04, which allows them by default). Per cell it records, besides one row per connection, the bytes netem carried
+used Ubuntu 22.04, which allows them by default), or run the scripts as root, which uses a plain
+network namespace instead (this is what the Docker container does). Per cell it records, besides one row per connection, the bytes netem carried
 in each direction and the CPU seconds and peak RSS of the master and the outstation (GNU time).
 On a Raspberry Pi outstation run the same scripts on the Pi to get Pi CPU and memory.
 

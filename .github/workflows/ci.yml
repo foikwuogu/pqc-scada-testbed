@@ -105,6 +105,25 @@ jobs:
       - name: Manuscript generator runs
         run: npm ci --no-audit --no-fund && node code/06_manuscript.js
 
+  docker-netem:
+    # The Docker image that docs/RUN_ANYWHERE.md uses on Windows, macOS and Linux: build it, then run
+    # real DNP3 / Modbus over post-quantum TLS on loopback and over netem-shaped links.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker compose build
+      - name: Loopback smoke test (18 connections)
+        run: docker compose run --rm testbed smoke | tee /tmp/smoke.txt && grep -q "18 connections, 0 failed" /tmp/smoke.txt
+      - name: netem smoke test (6 shaped cells, 18 connections)
+        run: |
+          sudo modprobe sch_netem
+          docker compose run --rm testbed check
+          docker compose run --rm testbed netem-smoke | tee /tmp/nsmoke.txt && grep -q "18 connections, 0 failed" /tmp/nsmoke.txt
+
   security:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -127,7 +146,7 @@ jobs:
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
           /tmp/gitleaks git --redact --no-banner --exit-code 1 .
       - name: Shell scripts (shellcheck)
-        run: shellcheck -S warning code/*.sh phaseB/*.sh scada/*.sh $(find emulated -name '*.sh')
+        run: shellcheck -S warning code/*.sh phaseB/*.sh scada/*.sh docker/*.sh $(find emulated -name '*.sh')
       - name: Python (bandit, medium severity and up)
         run: bandit -q -r code scripts scada phaseB emulated dashboard -ll
       - name: Dashboard matches the committed results

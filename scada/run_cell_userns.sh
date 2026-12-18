@@ -21,11 +21,15 @@ cd "$(dirname "$0")/.."
 # restrict unprivileged user namespaces by AppArmor; there, allow them with
 #   sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
 # PQ_SHAPE=0 needs no namespace (loopback only).
+# As root (a Linux host with sudo, or the --privileged Docker container in docker/) a plain network
+# namespace is enough, so no user namespace is needed.
 if [ "${PQ_INNER:-0}" != 1 ] && [ "${PQ_SHAPE:-1}" = 1 ]; then
-  if ! unshare -rn true 2>/dev/null; then
-    echo "unprivileged user namespaces are not available (see the comment in $0)" >&2; exit 1
+  if [ "$(id -u)" = 0 ] && unshare -n true 2>/dev/null; then NS=(unshare -n)
+  elif unshare -rn true 2>/dev/null; then NS=(unshare -rn)
+  else
+    echo "cannot create a network namespace: unprivileged user namespaces are not available (see the comment in $0), or run as root / in the Docker container (docs/RUN_ANYWHERE.md)" >&2; exit 1
   fi
-  exec env PQ_INNER=1 unshare -rn bash "$0" "$@"
+  exec env PQ_INNER=1 "${NS[@]}" bash "$0" "$@"
 fi
 PROTO="$1"; P="$2"; L="$3"; SIG="$4"; GRP="$5"; N="$6"; OUT="$7"
 TMO="${PQ_TIMEOUT_MS:-60000}"; POLLS="${PQ_POLLS:-5}"
@@ -40,7 +44,9 @@ if [ "$SHAPE" = 1 ]; then
   MTU=$(( $(field 5) + 52 ))
 fi
 [ -f "certs/$SIG/server-chain.pem" ] || scada/prep_certs.sh certs "$SIG" > /dev/null
-WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
+WORK=$(mktemp -d); B=""
+# On any exit, also stop namespace B's placeholder process (|| true: errexit is on in the trap too)
+trap 'rm -rf "$WORK"; if [ -n "$B" ]; then kill "$B" 2>/dev/null || true; fi' EXIT
 TIMEP=(); [ -x /usr/bin/time ] && TIMEP=(/usr/bin/time -f "%U %S %M" -o)
 
 if [ "$SHAPE" = 1 ]; then
@@ -86,5 +92,4 @@ IFS=, read -r CC CR <<< "$(rd "$WORK/cli.time")"; IFS=, read -r SC SR <<< "$(rd 
 printf '{"cell":true,"label":"%s|loss%s","proto":"%s","sig":"%s","group":"%s","connects":%s,"netem_bytes_fwd":%s,"netem_bytes_rev":%s,"cpu_s_master":%s,"maxrss_kb_master":%s,"cpu_s_outstation":%s,"maxrss_kb_outstation":%s,"host":"%s","kernel":"%s"}\n' \
   "$P" "$L" "$PROTO" "$SIG" "$GRP" "$N" "${FWDB:-null}" "${REVB:-null}" "$CC" "$CR" "$SC" "$SR" \
   "$(uname -m)" "$(uname -r)" >> "$OUT"
-[ "$SHAPE" = 1 ] && kill "$B" 2>/dev/null
 exit 0
