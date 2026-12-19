@@ -12,3 +12,6 @@ phaseB/done*/
 phaseB/parts_*/
 # figures of the emulated-link run are part of the data (the paper uses the PDFs)
 !emulated/results/figures/*.pdf
+data/raw/parts_*/
+data/raw/*_parts/
+data/raw/emu_run.log

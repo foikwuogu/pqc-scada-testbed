@@ -21,6 +21,11 @@ between them through a model of the link, per direction:
   * a per-packet airtime overhead (models radio preamble/keying/MAC time)
   * a drop-tail queue limit in bytes
   * half-duplex mode: both directions share one channel (narrowband radio)
+  * optional per-packet link-layer framing bytes (profile "l2_bytes")
+  * optional "loss after airtime" (profile "loss_after_tx": true): a lost packet still
+    occupies the channel, as a frame lost on a real radio does (netem and the default
+    here drop before the rate limiter, so a lost packet costs no airtime)
+  * --ge-burst B: simple Gilbert bursty loss with the --loss mean and mean burst length B
 
 It counts IP bytes and packets per TCP flow (keyed by the client port) and
 writes them to a CSV at exit, so the benchmark can report true bytes on the
@@ -61,7 +66,7 @@ def open_tun_in_netns(netns, name):
 
 class Direction:
     def __init__(self, name, rate_bps, delay_ms, jitter_ms, loss, queue_bytes,
-                 overhead_ms, ge, rng):
+                 overhead_ms, ge, rng, l2_bytes=0, loss_after_tx=False):
         self.name = name
         self.rate = rate_bps
         self.delay = delay_ms / 1000.0
@@ -72,6 +77,8 @@ class Direction:
         self.ge = ge  # None or dict(p, r, h, k) Gilbert-Elliott
         self.ge_bad = False
         self.rng = rng
+        self.l2 = l2_bytes
+        self.loss_after_tx = loss_after_tx
         self.busy_until = 0.0  # replaced by a shared object in half-duplex mode
         self.queued = 0
         self.last_arrival = 0.0
@@ -122,6 +129,8 @@ def main():
     ap.add_argument("--name", required=True, help="profile name")
     ap.add_argument("--loss", type=float, default=None, help="override loss %% (both directions)")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--ge-burst", type=float, default=0.0,
+                    help="with --loss: Gilbert bursty loss, mean burst length in packets (> 1)")
     ap.add_argument("--server-ports", default="4431,4432,4433,4434,4435,4436")
     ap.add_argument("--flows-out", default=None, help="CSV of per-flow wire bytes")
     ap.add_argument("--ready-file", default=None)
@@ -134,9 +143,15 @@ def main():
         d = prof[key]
         loss = d.get("loss_pct", 0.0) if a.loss is None else a.loss
         ge = prof.get("gilbert_elliott") if a.loss is None else None
+        if a.loss is not None and a.ge_burst > 1 and loss > 0:
+            # simple Gilbert: every packet lost in the bad state, none in the good state;
+            # stationary loss = p / (p + r) = loss, mean burst = 1 / r
+            r = 1.0 / a.ge_burst
+            ge = {"p": r * (loss / 100.0) / (1 - loss / 100.0), "r": r, "h": 0.0, "k": 1.0}
         return Direction(dirname, d["rate_kbit"] * 1000.0, d["delay_ms"], d.get("jitter_ms", 0.0),
                          loss / 100.0, prof.get("queue_bytes", 64000),
-                         prof.get("per_packet_overhead_ms", 0.0), ge, rng)
+                         prof.get("per_packet_overhead_ms", 0.0), ge, rng,
+                         prof.get("l2_bytes", 0), bool(prof.get("loss_after_tx", False)))
 
     up = mk("c2s", "master_to_rtu")    # client (master) -> server (RTU)
     down = mk("s2c", "rtu_to_master")  # server (RTU) -> client (master)
@@ -188,7 +203,8 @@ def main():
                                                  "c2s_qdrop": 0, "s2c_qdrop": 0})
                     f[f"{fk[1]}_pkts"] += 1
                     f[f"{fk[1]}_bytes"] += len(pkt)
-                if d.lost():
+                lost = d.lost()
+                if lost and not d.loss_after_tx:
                     d.dropped_loss += 1
                     if fk:
                         flows[fk[0]][f"{fk[1]}_lost"] += 1
@@ -200,8 +216,13 @@ def main():
                     continue
                 clk = clocks[dname]
                 start = max(now, clk.busy_until)
-                tx_end = start + d.overhead + len(pkt) * 8.0 / d.rate
+                tx_end = start + d.overhead + (len(pkt) + d.l2) * 8.0 / d.rate
                 clk.busy_until = tx_end
+                if lost:  # loss after airtime: the frame used the channel but never arrives
+                    d.dropped_loss += 1
+                    if fk:
+                        flows[fk[0]][f"{fk[1]}_lost"] += 1
+                    continue
                 arrival = tx_end + d.delay + (rng.uniform(-d.jitter, d.jitter) if d.jitter else 0.0)
                 arrival = max(arrival, d.last_arrival)  # no reordering
                 d.last_arrival = arrival

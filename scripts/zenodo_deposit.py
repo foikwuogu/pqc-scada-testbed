@@ -23,7 +23,10 @@ metadata.json example:
 
 Usage:
   python zenodo_deposit.py --files release.zip README.md --metadata metadata.json [--sandbox]
-                           [--publish] [--new-version-of <record_id>]
+                           [--publish] [--new-version-of <record_id> | --draft-id <deposition_id>]
+
+Use --draft-id to fill an existing draft, e.g. the one holding a DOI reserved in the web UI
+(the deposition id is the number after zenodo.org/uploads/ and, for a reserved DOI, its suffix).
 """
 
 import argparse
@@ -41,6 +44,8 @@ def main():
     ap.add_argument("--sandbox", action="store_true")
     ap.add_argument("--publish", action="store_true", help="publish (mints the DOI); omit to leave as draft")
     ap.add_argument("--new-version-of", help="existing record id to version instead of creating a new record")
+    ap.add_argument("--draft-id", help="existing draft deposition id to fill (keeps its reserved DOI)")
+    ap.add_argument("--expect-doi", help="stop unless the draft's reserved DOI equals this")
     ap.add_argument("--authors", default="AUTHORS.json",
                     help="author block to build creators from when metadata has none (default: AUTHORS.json)")
     a = ap.parse_args()
@@ -81,7 +86,25 @@ def main():
         if not metadata.get(k):
             sys.exit(f"metadata missing required field: {k}")
 
-    if a.new_version_of:
+    if a.new_version_of and a.draft_id:
+        sys.exit("use --new-version-of or --draft-id, not both")
+    if a.draft_id:
+        r = requests.get(f"{base}/deposit/depositions/{a.draft_id}", headers=auth, timeout=60)
+        r.raise_for_status()
+        dep = r.json()
+        if dep.get("submitted"):
+            sys.exit(f"deposition {a.draft_id} is already published; use --new-version-of")
+        reserved = (dep.get("metadata", {}).get("prereserve_doi") or {}).get("doi")
+        print(f"draft {a.draft_id}: reserved DOI {reserved}")
+        if a.expect_doi and reserved != a.expect_doi:
+            sys.exit(f"reserved DOI {reserved} does not match --expect-doi {a.expect_doi}")
+        if reserved:
+            metadata["prereserve_doi"] = True
+        existing = {f.get("filename") for f in dep.get("files", [])}
+        clash = existing & {os.path.basename(f) for f in a.files}
+        if clash:
+            sys.exit(f"draft already holds {sorted(clash)}; delete them in the web UI first")
+    elif a.new_version_of:
         r = requests.post(f"{base}/deposit/depositions/{a.new_version_of}/actions/newversion",
                           headers=auth, timeout=60)
         r.raise_for_status()

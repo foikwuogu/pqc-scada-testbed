@@ -1,5 +1,5 @@
 {
-  "_comment": "Author block for this project, as supplied by the lead author on 2026-12-13. Every document, citation file, Zenodo record, manuscript author list and commit reads from here. Order is author order.",
+  "_comment": "Author block for this project, as supplied by the lead author on 2026-12-13. Every document, citation file, Zenodo record, manuscript author list and commit reads from here. Order is author order. CRediT roles of the co-authors supplied by the lead author on 2026-12-19.",
   "authors": [
     {
       "name": "Friday Ogochukwu Ikwuogu",
@@ -8,7 +8,16 @@
       "orcid": "0009-0009-2222-1318",
       "email": "fo.ikwuogu@gmail.com",
       "affiliation": "Independent Researcher, Odessa, Texas, USA",
-      "roles": ["Conceptualization", "Methodology", "Software", "Validation", "Formal analysis", "Investigation", "Writing - original draft", "Writing - review and editing"],
+      "roles": [
+        "Conceptualization",
+        "Methodology",
+        "Software",
+        "Validation",
+        "Formal analysis",
+        "Investigation",
+        "Writing – original draft",
+        "Writing – review & editing"
+      ],
       "corresponding": true
     },
     {
@@ -18,7 +27,15 @@
       "orcid": "",
       "email": "ejiadedeji@gmail.com",
       "affiliation": "Software Engineer, Microsoft, Redmond, Washington, USA",
-      "roles": ["[VERIFY: CRediT roles]"],
+      "roles": [
+        "Conceptualization",
+        "Methodology",
+        "Software",
+        "Formal analysis",
+        "Investigation",
+        "Visualization",
+        "Writing – original draft"
+      ],
       "corresponding": false
     },
     {
@@ -28,7 +45,13 @@
       "orcid": "",
       "email": "aadeyemi@emich.edu",
       "affiliation": "Geographical Information System Department, Eastern Michigan University, USA",
-      "roles": ["[VERIFY: CRediT roles]"],
+      "roles": [
+        "Methodology",
+        "Validation",
+        "Data curation",
+        "Formal analysis",
+        "Writing – review & editing"
+      ],
       "corresponding": false
     },
     {
@@ -38,7 +61,14 @@
       "orcid": "",
       "email": "abutu_s@pti.edu.ng",
       "affiliation": "Electrical and Electronic Engineering Department, Petroleum Training Institute, Effurun, Delta State, Nigeria",
-      "roles": ["[VERIFY: CRediT roles]"],
+      "roles": [
+        "Conceptualization",
+        "Supervision",
+        "Resources",
+        "Project administration",
+        "Validation",
+        "Writing – review & editing"
+      ],
       "corresponding": false
     }
   ],

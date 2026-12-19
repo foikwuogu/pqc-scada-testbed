@@ -130,12 +130,12 @@ ax.set_xlim(0, max(a + b for a, b in zip(m2r, r2m)) * 1.18)
 fig.tight_layout(); stamp(fig); fig.savefig(F / "fig1_handshake_bytes.png"); plt.close(fig)
 
 # ---- Figure 2: time to first secured poll, loss-free, per link (log scale) ----
-order = ["radio-9k6", "radio-19k2", "geo-vsat", "lte-m", "lte-cat1", "leo"]
+order = ["radio-9k6", "radio-19k2", "geo-vsat", "lte-m", "lte450", "lte-cat1", "leo", "private-lte", "microwave-licensed"]
 names = {p["name"]: p["label"] for p in prof}
 series = [("No TLS (reference)", None, "#8a8a8a", "o"), ("ECDSA + X25519 (classical)", "classical", S1, "o"),
           ("ECDSA + X25519MLKEM768 (hybrid KEX)", "hybrid_kex", S2, "s"), ("ML-DSA-44 + X25519MLKEM768", "pq44", S3, "D"),
           ("ML-DSA-65 + X25519MLKEM768", "pq65", S4, "^")]
-fig, ax = plt.subplots(figsize=(6.6, 3.2))
+fig, ax = plt.subplots(figsize=(6.6, 4.6))
 for j, (lab, key, col, mk) in enumerate(series):
     xs = [stats["plaintext"][n] / 1000 if key is None else stats["configs"][key]["links"][n]["t0_ms"] / 1000 for n in order]
     ys = [i + (j - 2) * 0.12 for i in range(len(order))]
@@ -144,7 +144,7 @@ ax.set_xscale("log"); ax.set_yticks(range(len(order))); ax.set_yticklabels([name
 ax.invert_yaxis(); ax.axvline(30, color="#b00020", lw=0.8, ls="--"); ax.text(29, len(order) - 0.55, "30 s timeout ", color="#b00020", fontsize=7, ha="right", va="center")
 ax.set_xlabel("Time to first secured DNP3 poll (s, log scale), no loss")
 ax.xaxis.grid(True, which="major", color=GRID, lw=0.6); ax.set_axisbelow(True)
-ax.legend(frameon=False, fontsize=7, loc="lower right")
+ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.32, -0.16), ncol=2)
 fig.tight_layout(); stamp(fig); fig.savefig(F / "fig2_time_to_first_poll.png"); plt.close(fig)
 
 # ---- Figure 3: failure share vs loss on narrowband radio ----

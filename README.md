@@ -1,6 +1,6 @@
 # PQC SCADA Link Test Bed
 
-**Status: DRAFT v0.1 (December 2026). Not yet verified by the author. Do not cite.**
+**Status: v1.0.0 (December 2026). Verified by the authors; revised after peer review (docs/RESPONSE_TO_REVIEWERS_R2.md).**
 Zenodo DOI (reserved, published at release): [10.5281/zenodo.25175790](https://doi.org/10.5281/zenodo.25175790)
 
 Open test bed measuring what post-quantum TLS 1.3 (ML-KEM key exchange, ML-DSA certificates)
@@ -31,7 +31,7 @@ licensed 450 MHz LTE, licensed microwave, GEO VSAT and LEO satellite.
 
 How each part of the project goal is covered, and the security checks: `docs/GOAL_AUDIT.md`.
 
-## Headline results (from `paper/stats.json`; DRAFT)
+## Headline results (from `paper/stats.json`)
 
 | | ECDSA + X25519 | ECDSA + X25519MLKEM768 | ML-DSA-44 + X25519MLKEM768 |
 |---|---|---|---|
@@ -46,7 +46,15 @@ measured / modelled time had a median ratio of 1.03 (bootstrap 95% CI 1.02-1.04,
 without loss. ML-DSA-44 + X25519MLKEM768 on 9.6 kbps radio measured 28.5 s full duplex (n = 10);
 fully post-quantum ML-KEM-768 28.2 s; ML-DSA-65 37.3 s and missed 30 s in 10 of 10; resumption with
 a stateful ticket 4.0 s. At 5% loss 3 of 10 ML-DSA-44 attempts missed 30 s (Wilson CI 11-60%)
-against 86% in the model: the model is the upper bound, netem the lower. Raspberry Pi run pending.
+against 86% in the model. The two are contrasting estimates, not bounds on field performance.
+Raspberry Pi run pending.
+
+Half-duplex emulation and sensitivity (1,510 connections over a user-space half-duplex, bursty-loss
+emulator, `data/raw/emu_cloud.jsonl`; `code/11_sensitivity.py`): without loss the emulator matched the
+half-duplex model for ML-DSA-44 (31.6 s vs 32.0 s on 9.6 kbps). Under loss the published model overstates
+the tail; a variant with SACK recovery comes close. Failure shares for timeouts of 10/20/30/45/60 s are in
+`data/processed/timeout_sensitivity.csv` and `data/processed/model_sensitivity.csv`. These are emulations,
+not physical radio measurements.
 
 Phase C (real OpenDNP3 and pymodbus over netem, 9,660 connections, `data/processed/phaseC_summary.csv`):
 on 9.6 kbps radio the first secured DNP3 integrity poll took 5.1 s classical, 7.4 s with hybrid key

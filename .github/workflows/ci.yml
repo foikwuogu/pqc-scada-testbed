@@ -70,6 +70,8 @@ jobs:
           /tmp/asan/linksim /tmp/asan/s.txt code/link_profiles.csv 0,0.05 50 1 > /dev/null
       - name: Python dependencies
         run: python -m pip install -r requirements.txt
+      - name: Checksums of the committed records and tables (SHA256SUMS)
+        run: python scripts/checksums.py --check
       - name: Reproduce the model and QA from the committed handshakes
         run: |
           python code/02_build.py
@@ -78,6 +80,12 @@ jobs:
           # handshake summaries must match the committed ones exactly; the model is built with
           # -march=native, so its last digits may differ between CPUs and is checked by QA instead
           git diff --exit-code -- data/processed/scenarios.txt data/processed/handshake_summary.csv
+      - name: Phase C tables regenerate from the committed raw data
+        run: |
+          python scada/summarize.py data/raw/phaseC_desktop-97dt35g.jsonl data/raw/phaseC_redo_desktop-97dt35g.jsonl
+          python code/10_phaseC_summary.py
+          git diff --exit-code -- data/processed/phaseC_summary.csv paper/tables/table2_phaseC.csv
+          git checkout -- paper/stats.json paper/figures
       - name: DNP3 / Modbus frame check (39 checks)
         run: python code/09_frame_check.py | tail -1 | grep -q "ALL CHECKS PASSED"
       - name: Phase A handshake smoke run (group negotiated, resumption works)
@@ -125,6 +133,13 @@ jobs:
           test "$(grep -c '"ok": false' data/raw/phaseC_failtest.jsonl)" = 4
           test "$(grep -c '"cell":true' data/raw/phaseC_failtest.jsonl)" = 2
           sudo rm -f data/raw/phaseC_failtest.jsonl
+      - name: Half-duplex emulator smoke test (user-space emulator, real TCP)
+        run: |
+          docker compose run --rm -e PQ_HOST=emusmoke testbed emu-cell lte-m 1 mldsa44 X25519MLKEM768 2
+          docker compose run --rm -e PQ_HOST=emusmoke -e PQ_DUPLEX=half -e PQ_BURST=3 testbed emu-cell lte-m 5 ecdsa-p256 x25519 2
+          test "$(grep -c '"ok":1' data/raw/emu_emusmoke.jsonl)" = 4
+          grep -q 'emu-half|burst3' data/raw/emu_emusmoke.jsonl
+          sudo rm -f data/raw/emu_emusmoke.jsonl
       - name: netem smoke test (6 shaped cells, 18 connections)
         run: |
           sudo modprobe sch_netem
