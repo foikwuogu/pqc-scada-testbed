@@ -118,6 +118,13 @@ jobs:
         run: docker compose build
       - name: Loopback smoke test (18 connections)
         run: docker compose run --rm testbed smoke | tee /tmp/smoke.txt && grep -q "18 connections, 0 failed" /tmp/smoke.txt
+      - name: A cell whose connections fail is kept, with ok=false rows (regression)
+        run: |
+          docker compose run --rm -e PQ_SHAPE=0 -e PQ_TIMEOUT_MS=1 -e PQ_HOST=failtest testbed cell modbus loopback 0 mldsa44 X25519MLKEM768 2
+          docker compose run --rm -e PQ_SHAPE=0 -e PQ_TIMEOUT_MS=1 -e PQ_HOST=failtest testbed cell dnp3 loopback 0 mldsa44 X25519MLKEM768 2
+          test "$(grep -c '"ok": false' data/raw/phaseC_failtest.jsonl)" = 4
+          test "$(grep -c '"cell":true' data/raw/phaseC_failtest.jsonl)" = 2
+          sudo rm -f data/raw/phaseC_failtest.jsonl
       - name: netem smoke test (6 shaped cells, 18 connections)
         run: |
           sudo modprobe sch_netem

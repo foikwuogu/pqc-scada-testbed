@@ -38,6 +38,8 @@ CONFIGS = {"classical": ("ecdsa-p256", "x25519"), "hybrid_kex": ("ecdsa-p256", "
 LABEL = {"classical": "ECDSA + X25519", "hybrid_kex": "ECDSA + X25519MLKEM768", "pq44": "ML-DSA-44 + X25519MLKEM768",
          "pure_pq44": "ML-DSA-44 + ML-KEM-768", "pq65": "ML-DSA-65 + X25519MLKEM768", "pure_pq65": "ML-DSA-65 + ML-KEM-768"}
 
+fnum = lambda v: float(v) if v not in ("", None) else None  # empty when every connection in a cell failed
+
 def get(proto, profile, cfg, loss=0.0):
     s, g = CONFIGS[cfg]
     return next((r for r in rows if (r["proto"], r["profile"], r["sig"], r["group"]) == (proto, profile, s, g)
@@ -48,7 +50,7 @@ missing = [" ".join(c[:5]) for c in plan if (c[0], c[1], float(c[2]), c[3], c[4]
 pc = {"environment": env, "cells": len(rows), "cells_planned": len(plan), "missing_cells": missing,
       "connections": sum(int(r["n"]) for r in rows), "failed": sum(int(r["failed"]) for r in rows),
       "connections_per_cell": {"min": min(int(r["n"]) for r in rows), "max": max(int(r["n"]) for r in rows)},
-      "first_poll_max_ms": max(float(r["first_poll_ms_max"]) for r in rows),
+      "first_poll_max_ms": max(float(r["first_poll_ms_max"]) for r in rows if r["first_poll_ms_max"]),
       "loss0": {}, "loss": {}}
 for proto in ("dnp3", "modbus"):
     pc["loss0"][proto] = {}
@@ -73,7 +75,7 @@ for proto in ("dnp3", "modbus"):
                 r = get(proto, p, cfg, loss)
                 if r:
                     pc["loss"][proto].setdefault(p, {}).setdefault(cfg, {})[f"{loss:g}"] = {
-                        "first_poll_ms": float(r["first_poll_ms_median"]), "first_poll_max_ms": float(r["first_poll_ms_max"]),
+                        "first_poll_ms": fnum(r["first_poll_ms_median"]), "first_poll_max_ms": fnum(r["first_poll_ms_max"]),
                         "n": int(r["n"]), "failed": int(r["failed"]),
                         "over30s": sum(1 for x in first_polls(proto, p, *CONFIGS[cfg], loss) if x > 30000)}
 fast = [p for p in PROFILES if not p.startswith("radio")]
