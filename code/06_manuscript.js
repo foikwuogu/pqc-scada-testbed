@@ -11,6 +11,7 @@ const ROOT = path.resolve(__dirname, "..");
 const FINAL = process.argv.includes("--final");
 const S = JSON.parse(fs.readFileSync(path.join(ROOT, "paper/stats.json")));
 const A = JSON.parse(fs.readFileSync(path.join(ROOT, "AUTHORS.json"))).authors;
+const DECL = JSON.parse(fs.readFileSync(path.join(ROOT, "paper/declarations.json")));
 const C = S.configs, H = S.headline, B = S.phaseB, PC = S.phaseC;
 const PC0 = (proto, link, cfg) => PC.loss0[proto][link][cfg];
 const kB = b => (b / 1000).toFixed(1) + " kB";
@@ -190,8 +191,14 @@ function body() {
 const backmatter = () => [
   h1("Data and Code Availability"),
   p(`The harness, link model, scripts, raw handshake records, processed results, QA report and Phase B and C kits, including a container image that runs the netem experiments on Linux, Windows and macOS, are available at https://github.com/foikwuogu/pqc-scada-testbed and archived on Zenodo at https://doi.org/10.5281/zenodo.25175790 under the MIT (code) and CC BY 4.0 (data) licences.`),
-  h1("Use of AI Tools"),
-  p(`An AI assistant (Claude, Anthropic) was used to help write the test-bed code, run the experiments and draft this manuscript. The authors designed the study, verified every measurement and reference, and take full responsibility for the content.`),
+  h1("CRediT Authorship Contribution Statement"),
+  p(A.map(a => `${a.name}: ${(a.roles || []).join(", ")}.`).join(" ")),
+  h1("Declaration of Competing Interest"),
+  p(DECL.competing_interests),
+  h1("Funding"),
+  p(DECL.funding),
+  h1("Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process"),
+  p(`During the preparation of this work the authors used Claude (Anthropic) in order to help write the test-bed code, run the experiments and draft and edit this manuscript. After using this tool, the authors reviewed and edited the content as needed, verified every measurement and reference, and take full responsibility for the content of the published article.`),
   h1("References"),
   ...fs.readFileSync(path.join(ROOT, "paper/references.md"), "utf8").split("\n").filter(l => /^\[\d+\]/.test(l)).map(l => new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: l, font: FONT, size: 18 })] })),
 ];

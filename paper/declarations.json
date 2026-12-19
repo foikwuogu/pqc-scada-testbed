@@ -1,0 +1,5 @@
+{
+  "_comment": "Statements printed at the end of both manuscripts. Replace each [VERIFY] value with the authors' own statement; publish_gate.py blocks release while any remains.",
+  "competing_interests": "[VERIFY: e.g. The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.]",
+  "funding": "[VERIFY: e.g. This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]"
+}
