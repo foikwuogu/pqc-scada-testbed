@@ -38,9 +38,10 @@
    timeouts, which vary by product and configuration.
 10. **Single implementation.** OpenSSL 3.6.1 defaults (for example one session ticket, the
     ec_point_formats behaviour) shape the byte counts; other TLS stacks will differ slightly.
-12. **Phase C ran on one Windows PC, full duplex, 10-30 connections per cell.** 9,620 connections
-    in 376 of 378 cells (`data/raw/phaseC_desktop-97dt35g.jsonl`); two 10 % loss cells produced no
-    rows and are to be repeated. netem cannot emulate half duplex, so radio times are a lower bound.
+12. **Phase C ran on one Windows PC, full duplex, 10-30 connections per cell.** 9,660 connections
+    in 378 cells. Until PR #11 the cell script discarded any cell with a failed connection, so the
+    first run lost two 10 % loss cells (each had at least one failed connection, count unknown);
+    they were rerun with the fix (`data/raw/phaseC_redo_desktop-97dt35g.jsonl`, all 40 completed). netem cannot emulate half duplex, so radio times are a lower bound.
     CPU and peak RSS are from the x86-64 PC under WSL2, not a field device. The OpenDNP3 master
     checks the outstation's certificate chain but not its name.
 13. **Three newer profiles are not in Phase B.** private-lte, lte450 and microwave-licensed are in
