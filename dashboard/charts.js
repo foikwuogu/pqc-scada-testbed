@@ -7,15 +7,22 @@
   const NS = "http://www.w3.org/2000/svg";
 
   // Same names, order and colours as the paper figures (analysis/make_figures.py).
-  const PROFILES = ["microwave_licensed", "private_lte", "lte_public", "lte450", "radio900_25k", "radio_12k5", "satellite_geo"];
+  const PROFILES = ["microwave_licensed", "private_lte", "lte_public", "lte450", "radio900_25k", "radio_12k5", "satellite_geo",
+    // Phase C (real stacks over Linux netem), code/link_profiles.csv names with a pc_ prefix
+    "pc_microwave-licensed", "pc_private-lte", "pc_leo", "pc_lte-cat1", "pc_lte450", "pc_lte-m", "pc_geo-vsat", "pc_radio-19k2", "pc_radio-9k6"];
   const PNAME = {
     microwave_licensed: "Licensed microwave", private_lte: "Private LTE", lte_public: "Public LTE",
     lte450: "LTE 450", radio900_25k: "900 MHz radio, 64 kbps", radio_12k5: "12.5 kHz radio, 19.2 kbps",
-    satellite_geo: "GEO satellite"
+    satellite_geo: "GEO satellite",
+    "pc_microwave-licensed": "Licensed microwave", "pc_private-lte": "Private LTE", pc_leo: "LEO satellite",
+    "pc_lte-cat1": "LTE Cat-1", pc_lte450: "LTE 450", "pc_lte-m": "LTE-M", "pc_geo-vsat": "GEO VSAT",
+    "pc_radio-19k2": "Licensed radio, 19.2 kbps", "pc_radio-9k6": "Licensed radio, 9.6 kbps"
   };
   const PSHORT = {
     microwave_licensed: "Microwave", private_lte: "Private LTE", lte_public: "Public LTE", lte450: "LTE 450",
-    radio900_25k: "900 MHz", radio_12k5: "12.5 kHz", satellite_geo: "GEO"
+    radio900_25k: "900 MHz", radio_12k5: "12.5 kHz", satellite_geo: "GEO",
+    "pc_microwave-licensed": "Microwave", "pc_private-lte": "Private LTE", pc_leo: "LEO", "pc_lte-cat1": "LTE Cat-1",
+    pc_lte450: "LTE 450", "pc_lte-m": "LTE-M", "pc_geo-vsat": "GEO", "pc_radio-19k2": "19.2 kbps", "pc_radio-9k6": "9.6 kbps"
   };
   const KEMS = ["x25519", "p256", "x25519mlkem768", "mlkem768"];
   const KNAME = { x25519: "X25519", p256: "P-256", x25519mlkem768: "X25519MLKEM768", mlkem768: "ML-KEM-768" };

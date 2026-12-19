@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build dashboard/index.html: one self-contained page (no network, no libraries) from the
-emulated-link run in emulated/results/. Run from anywhere:  python3 dashboard/build.py"""
+emulated-link run in emulated/results/ and the Phase C netem run (data/processed/phaseC_summary.csv,
+data/raw/phaseC_*.jsonl). Run from anywhere:  python3 dashboard/build.py"""
 import csv
 import json
 from pathlib import Path
@@ -8,6 +9,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "emulated" / "results"
 FIG = RES / "figures" / "data"
+DATA = HERE.parent / "data"
+KEM = {"x25519": "x25519", "X25519MLKEM768": "x25519mlkem768", "MLKEM768": "mlkem768"}
 TABLES = ["ttfr_ratio_heatmap", "ttfr_by_link", "loss_completion", "scada_handshake", "scada_loss",
           "mitigations", "bytes_breakdown"]
 
@@ -38,9 +41,38 @@ def kpis():
     }
 
 
+def phasec():
+    """Phase C cells in the dot-chart shape: profile keys prefixed pc_, quartiles from the raw rows."""
+    summ = DATA / "processed" / "phaseC_summary.csv"
+    if not summ.exists():
+        return [], {}
+    times = {}
+    for f in sorted((DATA / "raw").glob("phaseC_*.jsonl")):
+        if "loopback" in f.name:
+            continue
+        for line in open(f):
+            r = json.loads(line) if line.strip() else {}
+            if not r or r.get("cell") or not r.get("ok"):
+                continue
+            prof, loss = r["label"].split("|")
+            t = r["handshake_ms"] + r["integrity_ms"] if r["proto"] == "dnp3" else r["first_poll_ms"]
+            times.setdefault((r["proto"], prof, float(loss[4:]), r["sig"], r["group"]), []).append(t)
+    q = lambda xs, f: round(sorted(xs)[min(len(xs) - 1, int(f * (len(xs) - 1) + 0.5))], 2) if xs else ""
+    out = []
+    for r in read(summ):
+        ts = times.get((r["proto"], r["profile"], float(r["loss_pct"]), r["sig"], r["group"]), [])
+        out.append({"proto": r["proto"], "profile": "pc_" + r["profile"], "loss_pct": float(r["loss_pct"]),
+                    "kem": KEM[r["group"]], "cert": r["sig"], "n": int(r["n"]), "n_ok": int(r["n"]) - int(r["failed"]),
+                    "median_ms": float(r["first_poll_ms_median"]), "p25_ms": q(ts, 0.25), "p75_ms": q(ts, 0.75),
+                    "max_ms": float(r["first_poll_ms_max"]), "slowdown": float(r["slowdown_vs_classical"] or 1)})
+    k = {"cells": len(out), "connections": sum(r["n"] for r in out), "failed": sum(r["n"] - r["n_ok"] for r in out)}
+    return out, k
+
+
 def main():
     data = {t: read(FIG / f"{t}.csv") for t in TABLES}
     data["kpis"] = kpis()
+    data["phasec"], data["kpis"]["phasec"] = phasec()
     page = (HERE / "template.html").read_text()
     blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     for key, val in (("/*STYLE*/", (HERE / "style.css").read_text()),

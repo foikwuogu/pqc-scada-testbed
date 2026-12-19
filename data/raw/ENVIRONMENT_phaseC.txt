@@ -1,0 +1,11 @@
+date_utc: 2026-12-19 (run finished; summary received 2026-12-19T20:10Z)
+host: Windows PC desktop-97dt35g (same PC as Phase B), WSL2 kernel 6.18.58.1-microsoft-standard-WSL2 x86_64, Docker Desktop
+cpu: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz (4 cores, 8 threads), 32 GB RAM (confirmed by the user, Windows "About")
+container: docker/Dockerfile (Ubuntu 24.04) at commit 5448424, via compose.yaml (privileged, network_mode none)
+openssl: 3.6.1 built from the openssl-3.6.1 git tag (native ML-KEM / ML-DSA); Python ssl loads the same library
+stacks: OpenDNP3 3.1.2 + scada/patches/opendnp3-3.1.2-pqc.patch; pymodbus 3.16.3
+emulation: network namespaces as root inside the container, veth pair, tc netem rate/delay/loss per direction, MTU = MSS + 52 (full duplex)
+plan: scada/cells.txt (378 cells); 376 cells present in data/processed/phaseC_summary.csv
+missing cells: dnp3 radio-9k6 10% mldsa44 X25519MLKEM768; modbus lte450 10% ecdsa-p256 X25519MLKEM768 (no rows; rerun pending)
+raw rows: data/raw/phaseC_desktop-97dt35g.jsonl (9,620 connection rows + 376 cell rows; scada/summarize.py on it reproduces data/processed/phaseC_summary.csv exactly)
+per-connection settings: PQ_POLLS=5, PQ_TIMEOUT_MS=60000 (defaults)

@@ -4,7 +4,7 @@
   const D = window.PQC_DATA, P = window.PQC, num = P.num;
   const $ = (s) => document.querySelector(s);
   const state = { lossProfile: "radio_12k5", lossMetric: "share_within_10s", scadaProto: "dnp3",
-    scadaLossProto: "dnp3", scadaLossProfile: "radio_12k5", mitProfile: "radio_12k5" };
+    scadaLossProto: "dnp3", scadaLossProfile: "radio_12k5", mitProfile: "radio_12k5", pcProto: "dnp3", pcLoss: "0" };
 
   function bind(id, key) {
     const sel = document.getElementById(id);
@@ -28,9 +28,13 @@
     set("k-worst-what", P.PNAME[k.worst.profile] + ", " + P.KNAME[k.worst.kem] + " + " + P.CNAME[k.worst.cert]);
     set("k-hybrid", P.fmtRatio(k.hybrid_radio.ratio));
     set("k-run", k.run_date);
+    if (k.phasec && k.phasec.cells) set("pc-sum", P.fmtInt(k.phasec.connections) + " connections in " + k.phasec.cells +
+      " cells, nine link profiles, 0 to 10 % loss. " + done(k.phasec.connections, k.phasec.connections - k.phasec.failed) + " within the 60 s timeout.");
   }
 
   function draw() {
+    P.dotChart($("#c-pc"), (D.phasec || []).filter((r) => r.proto === state.pcProto && r.loss_pct === +state.pcLoss),
+      { label: "Median connect to first poll (log scale)", aria: "Phase C time to first secured poll per link, real stacks over netem" });
     P.heatTable($("#c-heat"), D.ttfr_ratio_heatmap);
     P.dotChart($("#c-links"), D.ttfr_by_link, { aria: "Median time to first response per link and combination, log scale" });
     P.lossLines($("#c-loss"), D.loss_completion.filter((r) => r.profile === state.lossProfile),
@@ -49,6 +53,8 @@
   bind("s-scada-loss-proto", "scadaLossProto");
   bind("s-scada-loss-profile", "scadaLossProfile");
   bind("s-mit-profile", "mitProfile");
+  bind("s-pc-proto", "pcProto");
+  bind("s-pc-loss", "pcLoss");
   kpis();
   draw();
   let t;
