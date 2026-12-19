@@ -79,7 +79,14 @@ srv_time=(); cli_time=()
 "${INB[@]}" "${srv_time[@]}" sh -c 'echo $$ > "$0"; exec "$@"' "$WORK/srv.pid" "${SRV[@]}" > "$WORK/srv.log" 2>&1 &
 S=$!
 sleep "${PQ_SERVER_WAIT:-2}"
-"${cli_time[@]}" "${CLI[@]}" 2> "$WORK/cli.err" | { grep '^{' || true; } | { grep -v '"summary"' || true; } >> "$OUT"
+# The master exits 2 when some connections failed. Those connections are rows with "ok": false and
+# are part of the measurement, so the cell is kept; any other non-zero exit (setup error) aborts it.
+# (Before this, errexit dropped every cell with a failed connection and run_matrix.sh retried it.)
+rc=0
+"${cli_time[@]}" "${CLI[@]}" 2> "$WORK/cli.err" | { grep '^{' || true; } | { grep -v '"summary"' || true; } >> "$OUT" || rc=$?
+if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then
+  echo "master failed (exit $rc):" >&2; tail -5 "$WORK/cli.err" >&2; exit "$rc"
+fi
 # Stop the outstation itself, so GNU time still writes its report, then wait for the wrapper.
 kill "$(cat "$WORK/srv.pid" 2>/dev/null)" 2>/dev/null || true; wait "$S" 2>/dev/null || true
 FWDB=null; REVB=null
