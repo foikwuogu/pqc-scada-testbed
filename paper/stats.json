@@ -7946,7 +7946,7 @@
   "environment": [
    "date_utc: 2026-12-19 (run finished; summary received 2026-12-19T20:10Z)",
    "host: Windows PC desktop-97dt35g (same PC as Phase B), WSL2 kernel 6.18.58.1-microsoft-standard-WSL2 x86_64, Docker Desktop",
-   "cpu: not recorded by the run; Phase B on this PC reported Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz, 4 cpus (to be confirmed)",
+   "cpu: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz (4 cores, 8 threads), 32 GB RAM (confirmed by the user, Windows \"About\")",
    "container: docker/Dockerfile (Ubuntu 24.04) at commit 5448424, via compose.yaml (privileged, network_mode none)",
    "openssl: 3.6.1 built from the openssl-3.6.1 git tag (native ML-KEM / ML-DSA); Python ssl loads the same library",
    "stacks: OpenDNP3 3.1.2 + scada/patches/opendnp3-3.1.2-pqc.patch; pymodbus 3.16.3",
