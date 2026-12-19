@@ -38,9 +38,10 @@
    timeouts, which vary by product and configuration.
 10. **Single implementation.** OpenSSL 3.6.1 defaults (for example one session ticket, the
     ec_point_formats behaviour) shape the byte counts; other TLS stacks will differ slightly.
-12. **Phase C real-stack runs over netem are planned, not yet run.** The OpenDNP3 and pymodbus
-    stacks are verified end to end on loopback only (`data/raw/phaseC_loopback.jsonl`); link
-    timings for them need a Linux host with `sch_netem` (`scada/README.md`). The OpenDNP3 master
+12. **Phase C ran on one Windows PC, full duplex, 10-30 connections per cell.** 9,620 connections
+    in 376 of 378 cells (`data/raw/phaseC_desktop-97dt35g.jsonl`); two 10 % loss cells produced no
+    rows and are to be repeated. netem cannot emulate half duplex, so radio times are a lower bound.
+    CPU and peak RSS are from the x86-64 PC under WSL2, not a field device. The OpenDNP3 master
     checks the outstation's certificate chain but not its name.
-13. **Three newer profiles are modelled only.** private-lte, lte450 and microwave-licensed are in
-    the model and in the Phase B / C plans, not in the Phase B measurements or the manuscripts.
+13. **Three newer profiles are not in Phase B.** private-lte, lte450 and microwave-licensed are in
+    the model and measured with the real stacks in Phase C, not in the Phase B measurements.

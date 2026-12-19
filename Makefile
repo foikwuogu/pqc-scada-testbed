@@ -26,4 +26,5 @@ data: all
 	./code/08_cpu_sensitivity.sh
 	python3 code/05_figures.py $(FINAL)
 	python3 code/07_phaseB_summary.py $(FINAL)
+	python3 code/10_phaseC_summary.py $(FINAL)
 	node code/06_manuscript.js $(FINAL)

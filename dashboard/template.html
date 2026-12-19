@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PQC SCADA testbed: results dashboard (emulated-link run)</title>
+<title>PQC SCADA testbed: results dashboard (emulated-link and netem runs)</title>
 <style>
 :root { --color-fg:#191919; --color-fg-muted:#5f5f5f; --color-bg:#ffffff; --color-panel:#fafafa; --color-border-line:#e2e2e2;
   --cds-chart-grid:#ececec; --cds-chart-axis:#b5b5b5; --cds-text-secondary:#5f5f5f; --tip-bg:#ffffff; }
@@ -21,11 +21,12 @@ body { margin:0; background:var(--color-bg); color:var(--color-fg); font:15px/1.
   <h1>Post-quantum TLS for SCADA: results dashboard</h1>
   <p class="pqd-lede">Emulated-link run, <span id="k-run">–</span>. Real OpenSSL 3.5 handshakes, OpenDNP3 and pymodbus over a
   user-space link emulator with seven link profiles, at least 30 repetitions per test case. CPU figures come from an x86-64 cloud
-  VM, not a Raspberry Pi. Source: <code>emulated/results/</code> in this repository.</p>
+  VM, not a Raspberry Pi. Source: <code>emulated/results/</code> in this repository. The first chart adds the Phase C run: the same
+  real stacks over Linux kernel TCP shaped by tc netem (9 profiles, Windows PC with WSL2).</p>
 </header>
 /*BODY*/
 <footer class="pqd-foot">
-  <p>Data: <code>emulated/results/figures/data/*.csv</code> (each chart's numbers), <code>emulated/results/handshake/summary.md</code>,
+  <p>Data: <code>data/processed/phaseC_summary.csv</code> (Phase C), <code>emulated/results/figures/data/*.csv</code> (each other chart's numbers), <code>emulated/results/handshake/summary.md</code>,
   <code>emulated/results/scada/summary.md</code>. Rebuild this page with <code>python3 dashboard/build.py</code>. Data licence CC BY 4.0, code MIT.</p>
 </footer>
 </div>

@@ -13,6 +13,23 @@
     <div class="pqd-k-sub" id="k-hybrid-what">12.5 kHz radio, X25519MLKEM768 + ECDSA P-256</div></div>
 </section>
 
+<section class="pqd-card" id="phasec" data-embeddable>
+  <h2>Real DNP3 and Modbus stacks over Linux netem (Phase C)</h2>
+  <p class="pqd-note" id="pc-sum">—</p>
+  <div class="pqd-ctls"><label class="pqd-ctl"><span>Protocol</span><select class="dash-select" id="s-pc-proto" aria-label="Protocol"><option value="dnp3" selected>DNP3/TLS (OpenDNP3)</option><option value="modbus">Modbus/TLS (pymodbus)</option></select></label><label class="pqd-ctl"><span>Packet loss</span><select class="dash-select" id="s-pc-loss" aria-label="Packet loss"><option value="0" selected>0 % (all combinations)</option><option value="1">1 %</option><option value="2">2 %</option><option value="5">5 %</option><option value="10">10 %</option></select></label></div>
+  <div class="pqd-legend" aria-hidden="true">
+  <span><i class="sw" style="background:#257de0"></i>ECDSA P-256</span><span><i class="sw" style="background:#f47230"></i>ML-DSA-44</span><span><i class="sw" style="background:#00b894"></i>ML-DSA-65</span>
+  <span class="sep"></span>
+  <span><svg width="14" height="12"><circle cx="7" cy="6" r="4.5" fill="currentColor"/></svg>X25519</span>
+  <span><svg width="14" height="12"><rect x="2.5" y="1.5" width="9" height="9" rx="1" fill="currentColor"/></svg>X25519MLKEM768 (hybrid)</span>
+  <span><svg width="14" height="12"><path d="M7,0.6L12.2,10.5L1.8,10.5Z" fill="currentColor"/></svg>ML-KEM-768</span>
+</div>
+  <div class="pqd-chart pqd-tall" id="c-pc" data-draw="phasec" data-source="phasec"></div>
+  <p class="pqd-note">Median time from connect() to the first secured poll response (DNP3 integrity poll, Modbus FC03 read); the whisker is the middle half of the connections.
+  10 connections per radio cell, 30 per other cell. Real kernel TCP shaped by tc netem, full duplex, on a Windows PC (WSL2) with the Docker image in <code>docs/RUN_ANYWHERE.md</code>.
+  Data: <code>data/processed/phaseC_summary.csv</code>, <code>data/raw/phaseC_desktop-97dt35g.jsonl</code>. The other charts below come from the separate emulated-link run.</p>
+</section>
+
 <section class="pqd-card" id="slowdown" data-embeddable>
   <h2>How much slower is the first response?</h2>
   <p class="pqd-note">Median time to first response divided by the X25519 + ECDSA P-256 baseline on the same link, at its nominal loss.
