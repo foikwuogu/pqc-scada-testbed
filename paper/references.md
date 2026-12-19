@@ -1,4 +1,4 @@
-# References (each checked against the source page on 2026-12-13/14)
+# References (each checked against the source page on 2026-12-13/14; all DOIs re-checked against Crossref / doi.org on 2026-12-19)
 #
 # Source types: standards and regulation [1]-[5], [24]-[27], [29], [30]; peer-reviewed research [6]-[12], [23], [31]-[38];
 # dissertation [13]; technical reports and presentations [3], [14]; preprints [10], [21]; Internet-Draft (expired) [15];
@@ -11,10 +11,10 @@
 [5] IEC 62351-3:2023, "Power systems management and associated information exchange - Data and communications security - Part 3: Communication network and system security - Profiles including TCP/IP," Ed. 2.0, June 2023.
 [6] C. Paquin, D. Stebila, G. Tamvada, "Benchmarking post-quantum cryptography in TLS," in Proc. PQCrypto 2020, LNCS 12100, Springer, 2020, pp. 72-91.
 [7] D. Sikeridis, P. Kampanakis, M. Devetsikiotis, "Post-quantum authentication in TLS 1.3: A performance study," in Proc. NDSS 2020. https://dx.doi.org/10.14722/ndss.2020.24203
-[8] P. Kampanakis, W. Childs-Klein, "The impact of data-heavy, post-quantum TLS 1.3 on the time-to-last-byte of real-world connections," in Proc. MADWeb 2024. https://dx.doi.org/10.14722/madweb.2024.23010
+[8] P. Kampanakis, W. Childs-Klein, "The impact of data-heavy, post-quantum TLS 1.3 on the time-to-last-byte of Web connections," in Proc. MADWeb 2024. https://dx.doi.org/10.14722/madweb.2024.23010
 [9] P. Kampanakis, M. Kallitsis, "Faster post-quantum TLS handshakes without intermediate CA certificates," in Proc. CSCML 2022, Springer, 2022.
 [10] D. Sikeridis, S. Huntley, D. Ott, M. Devetsikiotis, "Intermediate certificate suppression in post-quantum TLS: An approximate membership querying approach," 2022, IACR ePrint 2022/1556.
-[11] S. Paul, Y. Kuzovkova, N. Lahr, R. Niederhagen, "Mixed certificate chains for the transition to post-quantum authentication in TLS 1.3," in Proc. ACM ASIA CCS 2022. https://doi.org/10.1145/3488932.3497755
+[11] S. Paul, Y. Kuzovkova, N. Lahr, R. Niederhagen, "Mixed certificate chains for the transition to post-quantum authentication in TLS 1.3," in Proc. ACM ASIA CCS 2022, pp. 727-740. https://doi.org/10.1145/3488932.3497755
 [12] P. Schwabe, D. Stebila, T. Wiggers, "Post-quantum TLS without handshake signatures," in Proc. ACM CCS 2020, pp. 1461-1480. https://doi.org/10.1145/3372297.3423350
 [13] S. Paul, "On the transition to post-quantum cryptography in the Industrial Internet of Things," Ph.D. dissertation, Technische Universität Darmstadt, Darmstadt, Germany, 2022. https://doi.org/10.26083/tuprints-00021368
 [14] C. C. Lamb, G. White, "Encryption effects on short range communication," presented at the Advanced Reactor Safeguards & Security Program Review, Apr. 28-30, 2026, Sandia National Laboratories report SAND2026-20356C (technical presentation).

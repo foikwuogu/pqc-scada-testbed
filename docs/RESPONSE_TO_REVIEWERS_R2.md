@@ -152,8 +152,9 @@ The Discussion now treats the timeout as a design parameter.
   pymodbus 3.16.3, `requirements.txt`, `package-lock.json`, the Dockerfile); link profiles, cell plans
   and model variants are machine-readable files in the release.
 - *References.* Every reference was checked against its source in December 2026 (recorded at the top
-  of `paper/references.md`); the two references added in this revision ([41], [42]) were checked
-  against the publisher and 3GPP pages.
+  of `paper/references.md`). For this revision all twelve DOIs were re-resolved against Crossref and
+  doi.org; this corrected the title of [8] ("... of Web connections") and added the page range of [11].
+  The two references added in this revision ([41], [42]) were checked against the publisher and 3GPP pages.
 - *Four flights.* Section III-G now defines a flight as everything one side writes before it waits
   for the peer, counted at the memory BIO, and lists the four flights of a full mutual handshake
   (ClientHello; ServerHello through server Finished; client Certificate, CertificateVerify and Finished;
