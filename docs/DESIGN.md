@@ -1,7 +1,7 @@
 # Design document: PQC SCADA Link Test Bed
 
 **Authors:** Friday Ogochukwu Ikwuogu (lead; Independent Researcher, Odessa, Texas, USA; ORCID 0009-0009-2222-1318), Ayodeji Olutosin Ejiade (Microsoft), Adedayo Adeyemi (Eastern Michigan University), Silas Abutu (Petroleum Training Institute)
-**Version:** 0.1 (DRAFT) · December 2026
+**Version:** 1.0 · December 2026
 
 ## 1. Problem
 

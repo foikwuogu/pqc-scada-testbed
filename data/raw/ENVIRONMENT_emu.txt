@@ -1,0 +1,7 @@
+date_utc: 2026-12-19T21:43:35Z
+host: cloud VM (Intel Xeon @ 2.30GHz, 4 vCPU), Linux 6.18.44-fc-v3140 x86_64
+container: Phase C image (docker/Dockerfile, Ubuntu 24.04.5), OpenSSL 3.6.1, pqbench from code/pqbench.c
+emulation: user-space emulator emulated/common/linkemu.py between two network namespaces (TUN devices); phaseB/run_cell_linkemu.sh, phaseB/cells_emu.txt
+tcp: cubic congestion control (set per namespace; bbr only in the cells labelled bbr); sack=1 unless labelled tcp_sack=0; timestamps=1
+loss: applied after the frame has used the channel (air1) unless labelled air0; bursty cells use a 2-state Gilbert chain, mean burst 3 packets
+timeout: 90 s per connection step (pqbench --timeout-ms 90000)

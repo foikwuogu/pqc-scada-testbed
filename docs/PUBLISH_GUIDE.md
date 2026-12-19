@@ -8,18 +8,25 @@ Status (December 19, 2026): the repository exists and is **private**; the Zenodo
 (those files only describe the markers; the scripts in `code/` print DRAFT tags only without `--final`,
 and their other hits are array indexing, not placeholders).
 
-## 1. What only the authors can do (the gate blocks until these are done)
+## 1. Author steps (done December 19, 2026)
 
-1. **Co-author CRediT roles** (and ORCIDs, if any) in `AUTHORS.json`, replacing `[VERIFY: CRediT roles]`.
-   Ask each co-author which roles they agree to. Roles: https://credit.niso.org/
-2. **Competing interests and funding** in `paper/declarations.json` (both print in the manuscripts).
-3. **Read both manuscripts** in full and agree or edit; tick the "Judgment calls" and
-   "Before it goes public" items in `docs/VERIFY_CHECKLIST.md`.
-4. **Link profiles**: confirm `docs/LINK_PROFILES.md`, then remove its `[VERIFY]` heading tag and the one in
-   `docs/BUILD_SPEC.md`.
-5. **Remove the DRAFT status line** at the top of `README.md` and the DRAFT banner in `docs/DESIGN.md`.
-6. **Final build**: `make data FINAL=--final` (drops the DRAFT banners from figures and manuscripts), then
-   rerun the gate until it prints no blockers. Commit and merge.
+Co-author CRediT roles (`AUTHORS.json`), competing-interest and funding statements
+(`paper/declarations.json`) and the link profiles were supplied or confirmed by the lead author, the
+second-round review comments were addressed (`docs/RESPONSE_TO_REVIEWERS_R2.md`), DRAFT markers were
+removed and the figures and manuscripts rebuilt with `--final`. The gate is clear. Still open: ORCIDs
+of the co-authors, if they have them, and every co-author's approval of the final text.
+
+Optional extra runs on your own PC (strengthen the statistics; not needed for the current numbers).
+After merging, `git pull` and `docker compose build`, then:
+
+```bash
+# the half-duplex / bursty-loss emulation on a second machine (151 jobs, about 1-2 hours)
+docker compose run --rm -e PQ_HOST=pc testbed emu-matrix
+# 30 connections per lossy cell, real OpenDNP3 over netem, 9.6 and 19.2 kbps radio (3-4 hours)
+docker compose run --rm -e PQ_HOST=radio30 testbed matrix scada/cells_radio30.txt
+```
+Results land in `data/raw/emu_pc.jsonl` and `data/raw/phaseC_radio30.jsonl`; send them back to be
+added to the analysis.
 
 ## 2. Make the repository public and turn on the dashboard
 

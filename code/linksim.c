@@ -34,6 +34,18 @@
  *   - Each packet costs (payload + 52 B TCP/IPv4 with timestamps + l2_bytes) on the wire and
  *     is lost independently with probability p after using the link.
  *   - A run is capped at 120 s.
+ *
+ * Sensitivity options (environment; all off by default, so default output is unchanged):
+ *   LS_SACK=1        SACK-based loss recovery: fast retransmit on the third duplicate ACK,
+ *                    holes repaired one per ACK (RFC 6675, simplified), and after a timeout
+ *                    only un-SACKed segments are resent (instead of go-back-N).
+ *   LS_GE_BURST=B    bursty loss: simple Gilbert chain per direction with the same mean loss
+ *                    and a mean burst of B packets (B > 1).
+ *   LS_AIRLOSS=0     a lost packet uses no airtime (as with netem); default 1 = it does.
+ *   LS_PKT_OVH_MS=T  extra channel time per packet (radio keying / turnaround).
+ *   LS_IW=N          initial window (default 10);  LS_RTOMIN=ms (default 200).
+ *   LS_DUMP=1        print one row per run (scenario,profile,loss,run,t_ms; t_ms = -1 if
+ *                    the run passed the 120 s cap) instead of the summary.
  * MIT licence.
  */
 #include <stdio.h>
@@ -59,6 +71,16 @@ static void rseed(uint64_t a) { uint64_t z = a + 0x9E3779B97F4A7C15ULL; for (int
 
 /* ---- per-run state ---- */
 static double P;                       /* loss probability */
+static int o_sack, o_air = 1, o_iw = 10; static double o_burst, o_ovh, o_rtomin = 200;
+static int ge_bad[2];
+static int lost_draw(int dir) {
+    if (o_burst > 1 && P > 0) {            /* simple Gilbert: lose every packet in the bad state */
+        double r = 1.0 / o_burst, pg = r * P / (1 - P);
+        if (ge_bad[dir]) { if (runif() < r) ge_bad[dir] = 0; } else if (runif() < pg) ge_bad[dir] = 1;
+        return ge_bad[dir];
+    }
+    return runif() < P;
+}
 static double link_free[2];            /* time each direction's transmitter is next idle (ms) */
 static double wire_bytes; static int retx_count;
 typedef struct { double cwnd, ssthresh, srtt, rttvar, rto; int have_rtt; } tcp_t;
@@ -67,16 +89,17 @@ static tcp_t tcp[2];
 static double tx(int dir, double now, double bytes, const prof_t *pr, int *lost) {
     int ch = pr->half ? 0 : dir;       /* half duplex: one shared channel for both directions */
     double start = now > link_free[ch] ? now : link_free[ch];
-    double done = start + (bytes + TCPIP + pr->l2) * 8.0 / pr->bps[dir] * 1000.0;
+    double done = start + o_ovh + (bytes + TCPIP + pr->l2) * 8.0 / pr->bps[dir] * 1000.0;
+    *lost = lost_draw(dir);
+    if (*lost && !o_air) done = start;    /* netem-like: the lost packet never used the channel */
     link_free[ch] = done; wire_bytes += bytes + TCPIP + pr->l2;
-    *lost = (runif() < P);
     return done + pr->owd_ms;          /* arrival time if not lost */
 }
 static void rtt_sample(tcp_t *t, double r) {
     if (!t->have_rtt) { t->srtt = r; t->rttvar = r / 2; t->have_rtt = 1; }
     else { t->rttvar = 0.75 * t->rttvar + 0.25 * fabs(t->srtt - r); t->srtt = 0.875 * t->srtt + 0.125 * r; }
     /* Linux-style: RTO = SRTT + max(4 RTTVAR, 200 ms), bounded to [200 ms, 60 s]. */
-    t->rto = t->srtt + fmax(200.0, 4 * t->rttvar); if (t->rto < 200) t->rto = 200; if (t->rto > 60000) t->rto = 60000;
+    t->rto = t->srtt + fmax(200.0, 4 * t->rttvar); if (t->rto < o_rtomin) t->rto = o_rtomin; if (t->rto > 60000) t->rto = 60000;
 }
 
 /* ---- tiny event heap ---- */
@@ -89,15 +112,20 @@ static ev_t pop(void) { ev_t r = heap[0]; heap[0] = heap[--hn]; int i = 0; for (
 static double flight(int dir, double t0, double bytes, const prof_t *pr) {
     int mss = pr->mss, n = (int)ceil(bytes / mss); if (n < 1) n = 1; if (n > MAXSEG) n = MAXSEG;
     double segsz[MAXSEG]; for (int i = 0; i < n; i++) segsz[i] = (i < n - 1) ? mss : bytes - (double)mss * (n - 1);
-    static double sent_at[MAXSEG]; static int got[MAXSEG];
-    for (int i = 0; i < n; i++) { sent_at[i] = -1; got[i] = 0; }
+    static double sent_at[MAXSEG]; static int got[MAXSEG], sacked[MAXSEG], rtx_rec[MAXSEG];
+    for (int i = 0; i < n; i++) { sent_at[i] = -1; got[i] = 0; sacked[i] = 0; rtx_rec[i] = 0; }
+    int dupacks = 0, in_rec = 0, recover = 0, hi_sack = -1;
     tcp_t *t = &tcp[dir]; int rdir = 1 - dir;
     int una = 0, nxt = 0, cum = 0, timer_gen = 0, high = 0, frto = 0; double backoff = 1, save_cwnd = 0, save_ss = 0, rto_at = 0;
     hn = 0;
     double now = t0;
-    #define SEND_MORE() while (nxt < n && nxt - una < (int)t->cwnd) { int lost; \
+    #define SEND_MORE() while (o_sack && nxt < n && sacked[nxt]) nxt++; \
+        while (nxt < n && nxt - una < (int)t->cwnd) { int lost; \
         if (sent_at[nxt] >= 0) { retx_count++; } sent_at[nxt] = now; \
-        double arr = tx(dir, now, segsz[nxt], pr, &lost); if (!lost) push((ev_t){arr, 0, nxt, 0, now}); nxt++; if (nxt > high) high = nxt; }
+        double arr = tx(dir, now, segsz[nxt], pr, &lost); if (!lost) push((ev_t){arr, 0, nxt, 0, now}); nxt++; \
+        while (o_sack && nxt < n && sacked[nxt]) { nxt++; } if (nxt > high) high = nxt; }
+    #define RTX_ONE(i) do { int lost_; retx_count++; sent_at[i] = now; rtx_rec[i] = 1; \
+        double arr_ = tx(dir, now, segsz[i], pr, &lost_); if (!lost_) push((ev_t){arr_, 0, i, 0, now}); } while (0)
     SEND_MORE();
     push((ev_t){now + t->rto * backoff, 2, 0, ++timer_gen, 0});
     while (hn) {
@@ -107,9 +135,25 @@ static double flight(int dir, double t0, double bytes, const prof_t *pr) {
             got[e.seg] = 1; while (cum < n && got[cum]) cum++;
             if (cum == n) return now;              /* the flight is complete at the receiver */
             int lost; double arr = tx(rdir, now, 0, pr, &lost);
-            if (!lost) push((ev_t){arr, 1, 0, cum, e.ts});   /* ACK echoes the segment's timestamp */
+            if (!lost) push((ev_t){arr, 1, e.seg, cum, e.ts});   /* ACK echoes the segment's timestamp */
         } else if (e.type == 1) {                  /* cumulative ACK reaches sender */
+            if (o_sack) { sacked[e.seg] = 1; if (e.seg > hi_sack) hi_sack = e.seg; }
+            if (o_sack && e.ack <= una && una < n) {  /* duplicate ACK carrying a SACK block */
+                dupacks++;
+                if (!in_rec && dupacks >= 3) {     /* fast retransmit, enter recovery */
+                    in_rec = 1; recover = high; t->ssthresh = fmax(t->cwnd / 2, 2); t->cwnd = t->ssthresh;
+                    RTX_ONE(una);
+                    push((ev_t){now + t->rto * backoff, 2, 0, ++timer_gen, 0});
+                } else if (in_rec) {               /* repair the next hole below the highest SACK */
+                    for (int i = una; i < hi_sack; i++) if (!sacked[i] && !rtx_rec[i]) { RTX_ONE(i); break; }
+                }
+                continue;
+            }
             if (e.ack > una) {
+                dupacks = 0;
+                if (o_sack) { for (int i = una; i < e.ack; i++) sacked[i] = 1;
+                    if (in_rec && e.ack >= recover) { in_rec = 0; for (int i = 0; i < n; i++) rtx_rec[i] = 0; }
+                    else if (in_rec) { for (int i = e.ack; i < hi_sack; i++) if (!sacked[i] && !rtx_rec[i]) { RTX_ONE(i); break; } } }
                 int newly = e.ack - una;
                 if (frto) {                        /* Eifel detection (RFC 3522) via timestamps */
                     frto = 0;
@@ -128,6 +172,7 @@ static double flight(int dir, double t0, double bytes, const prof_t *pr) {
             if (!frto) { save_cwnd = t->cwnd; save_ss = t->ssthresh; }
             t->ssthresh = fmax(t->cwnd / 2, 2); t->cwnd = 1; backoff *= 2; if (t->rto * backoff > 60000) backoff = 60000 / t->rto;
             frto = 1; rto_at = now;
+            if (o_sack) { in_rec = 0; dupacks = 0; for (int i = 0; i < n; i++) rtx_rec[i] = 0; }
             nxt = una; SEND_MORE();
             push((ev_t){now + t->rto * backoff, 2, 0, ++timer_gen, 0});
         }
@@ -160,7 +205,7 @@ static int cmpd(const void *a, const void *b) { double x = *(const double *)a, y
 
 static double run_once(const scen_t *sc, const prof_t *pr, double cpu_scale) {
     link_free[0] = link_free[1] = 0; wire_bytes = 0; retx_count = 0;
-    for (int d = 0; d < 2; d++) tcp[d] = (tcp_t){10, 1e9, 0, 0, 1000, 0};
+    for (int d = 0; d < 2; d++) { tcp[d] = (tcp_t){o_iw, 1e9, 0, 0, 1000, 0}; ge_bad[d] = 0; }
     double rtt = -1, now = syn_exchange(pr, &rtt);
     if (!isfinite(now) || now > CAP_MS) return INFINITY;
     if (rtt > 0) { rtt_sample(&tcp[0], rtt); rtt_sample(&tcp[1], rtt); }
@@ -197,13 +242,18 @@ int main(int argc, char **argv) {
     double losses[16]; int nl = 0; char *ls = strdup(argv[3]); if (!ls) { perror("strdup"); return 1; }
     for (char *t = strtok(ls, ","); t && nl < 16; t = strtok(NULL, ",")) losses[nl++] = atof(t);
     int runs = atoi(argv[4]); double cpu_scale = atof(argv[5]);
+    #define ENVD(n, v) do { const char *e_ = getenv(n); if (e_ && *e_) v = atof(e_); } while (0)
+    { double x = 0; ENVD("LS_SACK", x); o_sack = x > 0; x = 1; ENVD("LS_AIRLOSS", x); o_air = x > 0;
+      x = 10; ENVD("LS_IW", x); o_iw = (int)x; ENVD("LS_GE_BURST", o_burst); ENVD("LS_PKT_OVH_MS", o_ovh); ENVD("LS_RTOMIN", o_rtomin); }
+    int dump = getenv("LS_DUMP") != NULL;
     if (runs < 1 || runs > 10000000 || !(cpu_scale > 0) || nl < 1 || np < 1 || ns < 1) {
         fprintf(stderr, "linksim: need runs >= 1, cpu_scale > 0, and at least one loss rate, profile and scenario\n"); return 2;
     }
     for (int i = 0; i < np; i++) if (!(pr[i].bps[0] > 0 && pr[i].bps[1] > 0) || pr[i].mss < 1) { fprintf(stderr, "linksim: bad profile %s\n", pr[i].name); return 2; }
     for (int i = 0; i < nl; i++) if (losses[i] < 0 || losses[i] >= 1) { fprintf(stderr, "linksim: loss must be in [0, 1)\n"); return 2; }
     double *times = malloc(sizeof(double) * (size_t)runs); if (!times) { perror("malloc"); return 1; }
-    printf("scenario,profile,loss,runs,median_ms,p95_ms,mean_ms,fail10,fail30,mean_wire_bytes,mean_retx,first_ms,p25_ms,p75_ms,median_lo_ms,median_hi_ms,fail30_lo,fail30_hi\n");
+    if (dump) printf("scenario,profile,loss,run,t_ms\n");
+    else printf("scenario,profile,loss,runs,median_ms,p95_ms,mean_ms,fail10,fail30,mean_wire_bytes,mean_retx,first_ms,p25_ms,p75_ms,median_lo_ms,median_hi_ms,fail30_lo,fail30_hi\n");
     for (int s = 0; s < ns; s++) for (int p = 0; p < np; p++) {
         P = 0; rseed(1); double first = run_once(&sc[s], &pr[p], cpu_scale);
         for (int l = 0; l < nl; l++) {
@@ -212,6 +262,7 @@ int main(int argc, char **argv) {
                 rseed(((uint64_t)p << 40) ^ ((uint64_t)l << 32) ^ (uint64_t)r);
                 double t = run_once(&sc[s], &pr[p], cpu_scale);
                 times[r] = t; wsum += wire_bytes; rsum += retx_count;
+                if (dump) printf("%s,%s,%.4f,%d,%.1f\n", sc[s].id, pr[p].name, P, r, isfinite(t) ? t : -1.0);
                 if (!(t <= 10000)) f10++;
                 if (!(t <= 30000)) f30++; else { tsum += t; fin++; }
             }
@@ -226,7 +277,7 @@ int main(int argc, char **argv) {
                    hw = z * sqrt(ph * (1 - ph) / R + z * z / (4.0 * R * R)) / den;
             double wlo = R > 1 ? fmax(0, cen - hw) : ph, whi = R > 1 ? fmin(1, cen + hw) : ph;
             #define FIN(x) (isfinite(x) ? (x) : -1)
-            printf("%s,%s,%.4f,%d,%.1f,%.1f,%.1f,%.4f,%.4f,%.0f,%.3f,%.1f,%.1f,%.1f,%.1f,%.1f,%.4f,%.4f\n", sc[s].id, pr[p].name, P, R,
+            if (!dump) printf("%s,%s,%.4f,%d,%.1f,%.1f,%.1f,%.4f,%.4f,%.0f,%.3f,%.1f,%.1f,%.1f,%.1f,%.1f,%.4f,%.4f\n", sc[s].id, pr[p].name, P, R,
                    FIN(med), FIN(p95), fin ? tsum / fin : -1,
                    (double)f10 / R, (double)f30 / R, wsum / R, rsum / R, first, FIN(q25), FIN(q75), FIN(mlo), FIN(mhi), wlo, whi);
         }

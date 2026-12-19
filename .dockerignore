@@ -10,6 +10,7 @@ phaseB/done*
 phaseB/parts_*
 data
 emulated
+!emulated/common/linkemu.py
 paper
 dashboard
 **/__pycache__

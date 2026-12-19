@@ -28,7 +28,7 @@ items; these are yours.
 ## Before it goes public
 - [x] Co-author names, affiliations and emails in `AUTHORS.json` (supplied 2026-12-13)
 - [x] Co-authors have verified their items (confirmed by the lead author, 2026-12-13)
-- [ ] Co-author CRediT roles (and ORCIDs, if they have them) recorded in `AUTHORS.json`
+- [x] Co-author CRediT roles recorded in `AUTHORS.json` (supplied by the lead author, 2026-12-19; ORCIDs still to add if they have them)
 - [ ] Manuscripts rewritten in your own voice (all [VERIFY] notes resolved 2026-12-14)
 - [ ] AI-use statement matches the journal's policy and what actually happened
 - [ ] Regenerate with `--final` (figures and manuscripts); `python3 scripts/publish_gate.py .` passes

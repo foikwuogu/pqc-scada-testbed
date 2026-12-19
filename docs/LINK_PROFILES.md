@@ -1,4 +1,4 @@
-# Link profiles [VERIFY]
+# Link profiles
 
 `code/link_profiles.csv` is the single source of link parameters for the model (Phase A) and
 for netem (Phase B). "Forward" is SCADA master (TLS client) to outstation/RTU (TLS server).
