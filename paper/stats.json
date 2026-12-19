@@ -7956,19 +7956,16 @@
    "raw rows: data/raw/phaseC_desktop-97dt35g.jsonl (9,620 connection rows + 376 cell rows; scada/summarize.py on it reproduces data/processed/phaseC_summary.csv exactly)",
    "per-connection settings: PQ_POLLS=5, PQ_TIMEOUT_MS=60000 (defaults)"
   ],
-  "cells": 376,
+  "cells": 378,
   "cells_planned": 378,
-  "missing_cells": [
-   "dnp3 radio-9k6 10 mldsa44 X25519MLKEM768",
-   "modbus lte450 10 ecdsa-p256 X25519MLKEM768"
-  ],
-  "connections": 9620,
+  "missing_cells": [],
+  "connections": 9660,
   "failed": 0,
   "connections_per_cell": {
    "min": 10,
    "max": 30
   },
-  "first_poll_max_ms": 46945.23,
+  "first_poll_max_ms": 65509.6,
   "loss0": {
    "dnp3": {
     "microwave-licensed": {
@@ -10559,6 +10556,13 @@
        "n": 10,
        "failed": 0,
        "over30s": 4
+      },
+      "10": {
+       "first_poll_ms": 36469.25,
+       "first_poll_max_ms": 65509.6,
+       "n": 10,
+       "failed": 0,
+       "over30s": 8
       }
      }
     }
@@ -10981,6 +10985,13 @@
       "5": {
        "first_poll_ms": 196.0,
        "first_poll_max_ms": 2234.17,
+       "n": 30,
+       "failed": 0,
+       "over30s": 0
+      },
+      "10": {
+       "first_poll_ms": 198.02,
+       "first_poll_max_ms": 3814.45,
        "n": 30,
        "failed": 0,
        "over30s": 0
@@ -11411,7 +11422,7 @@
     "pq65": 1351.5
    }
   },
-  "raw_connections": 9620,
+  "raw_connections": 9660,
   "maxrss_kb_range": {
    "dnp3": [
     12556,

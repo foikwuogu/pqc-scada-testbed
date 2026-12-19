@@ -5,7 +5,7 @@ container: docker/Dockerfile (Ubuntu 24.04) at commit 5448424, via compose.yaml 
 openssl: 3.6.1 built from the openssl-3.6.1 git tag (native ML-KEM / ML-DSA); Python ssl loads the same library
 stacks: OpenDNP3 3.1.2 + scada/patches/opendnp3-3.1.2-pqc.patch; pymodbus 3.16.3
 emulation: network namespaces as root inside the container, veth pair, tc netem rate/delay/loss per direction, MTU = MSS + 52 (full duplex)
-plan: scada/cells.txt (378 cells); 376 cells present in data/processed/phaseC_summary.csv
-missing cells: dnp3 radio-9k6 10% mldsa44 X25519MLKEM768; modbus lte450 10% ecdsa-p256 X25519MLKEM768 (no rows; rerun pending)
-raw rows: data/raw/phaseC_desktop-97dt35g.jsonl (9,620 connection rows + 376 cell rows; scada/summarize.py on it reproduces data/processed/phaseC_summary.csv exactly)
+plan: scada/cells.txt (378 cells); all 378 in data/processed/phaseC_summary.csv
+redo: dnp3 radio-9k6 10% mldsa44 X25519MLKEM768 and modbus lte450 10% ecdsa-p256 X25519MLKEM768 were dropped by the first run (script bug: a cell with any failed connection was discarded; fixed in PR #11) and rerun on 2026-12-19 with the fix: data/raw/phaseC_redo_desktop-97dt35g.jsonl (40 connections, all completed)
+raw rows: data/raw/phaseC_desktop-97dt35g.jsonl (9,620 connections, 376 cells) + data/raw/phaseC_redo_desktop-97dt35g.jsonl (40 connections, 2 cells); scada/summarize.py on both reproduces data/processed/phaseC_summary.csv
 per-connection settings: PQ_POLLS=5, PQ_TIMEOUT_MS=60000 (defaults)

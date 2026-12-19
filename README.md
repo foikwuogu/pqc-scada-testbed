@@ -14,9 +14,10 @@ licensed 450 MHz LTE, licensed microwave, GEO VSAT and LEO satellite.
   Linux machine or a laptop + Raspberry Pi, to validate the model.
 - **Phase C (kit included, `scada/`):** the real protocol stacks, OpenDNP3 (DNP3/TLS) and
   pymodbus (Modbus/TLS), over the same netem links, recording time to first poll, bytes, CPU
-  and peak memory of both ends. **Run done (Dec 2026):** 9,620 connections in 376 of the 378 cells
-  of `scada/cells.txt`, nine link profiles, 0-10 % loss, 0 failures within 60 s, on a Windows PC
-  with the Docker image (`docs/RUN_ANYWHERE.md`). Rows: `data/raw/phaseC_desktop-97dt35g.jsonl`;
+  and peak memory of both ends. **Run done (Dec 2026):** 9,660 connections in all 378 cells of
+  `scada/cells.txt`, nine link profiles, 0-10 % loss, no timeouts, on a Windows PC with the Docker
+  image (`docs/RUN_ANYWHERE.md`); two 10 % loss cells were rerun after a script fix (see
+  `docs/LIMITATIONS.md`). Rows: `data/raw/phaseC_desktop-97dt35g.jsonl` and `phaseC_redo_*.jsonl`;
   summary: `data/processed/phaseC_summary.csv`; Fig. 6 and Table IV of the manuscripts.
 - **Emulated-link run (`emulated/`, done):** real OpenSSL 3.5 handshakes, OpenDNP3 and pymodbus
   over seven link profiles (licensed microwave, private LTE, public LTE, LTE 450, 900 MHz 64 kbps
@@ -47,7 +48,7 @@ fully post-quantum ML-KEM-768 28.2 s; ML-DSA-65 37.3 s and missed 30 s in 10 of 
 a stateful ticket 4.0 s. At 5% loss 3 of 10 ML-DSA-44 attempts missed 30 s (Wilson CI 11-60%)
 against 86% in the model: the model is the upper bound, netem the lower. Raspberry Pi run pending.
 
-Phase C (real OpenDNP3 and pymodbus over netem, 9,620 connections, `data/processed/phaseC_summary.csv`):
+Phase C (real OpenDNP3 and pymodbus over netem, 9,660 connections, `data/processed/phaseC_summary.csv`):
 on 9.6 kbps radio the first secured DNP3 integrity poll took 5.1 s classical, 7.4 s with hybrid key
 exchange, 26.2 s with ML-DSA-44 and 33.8 s with ML-DSA-65 (all 10 over 30 s); on the seven faster
 profiles ML-DSA-44 added at most 0.54 s (LTE-M) and hybrid key exchange at most 60 ms.

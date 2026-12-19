@@ -12,7 +12,7 @@ later. Status of each requirement after this audit:
 | Links: cellular, private LTE, radio, satellite | Cellular (LTE-M, Cat-1), radio (9.6 / 19.2 kbps), satellite (GEO, LEO) met. **Private LTE was missing**; added with licensed 450 MHz LTE and licensed microwave (author's priority). 9 profiles. | `code/link_profiles.csv`, `docs/LINK_PROFILES.md` |
 | Key exchange: ECDHE, X25519MLKEM768, pure ML-KEM | Met: X25519, P-256, X25519MLKEM768, SecP256r1MLKEM768, ML-KEM-512/768/1024. | Phase A, B, C |
 | Certificates: ECDSA vs ML-DSA-44/65 | Met (plus RSA-2048). | Phase A, B, C |
-| Each combination over 4-5 link profiles | Met in the model for all 9 profiles (`paper/figures/figS1_comparison_matrix.png`); Phase B measured 6 profiles; Phase C measured all 9 with the real stacks (9,620 connections). | `data/processed/linkmodel.csv` |
+| Each combination over 4-5 link profiles | Met in the model for all 9 profiles (`paper/figures/figS1_comparison_matrix.png`); Phase B measured 6 profiles; Phase C measured all 9 with the real stacks (9,660 connections). | `data/processed/linkmodel.csv` |
 | Handshake time | Met (model; Phase B measured; Phase C real stacks). | |
 | Bytes on the wire | Met (per flight, Phase A; socket bytes, Phase B; netem bytes, Phase C). | |
 | CPU and memory on the Pi | Partly: x86-64 only so far; CPU scaled x10 / x50 in the model. Phase C now records CPU and peak RSS of both ends; running it on a Pi gives Pi numbers. | `code/08_cpu_sensitivity.sh`, `scada/run_cell_userns.sh` |
