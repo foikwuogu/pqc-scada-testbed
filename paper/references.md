@@ -44,3 +44,5 @@
 [38] M. Sosnowski, F. Wiedner, E. Hauser, L. Steger, D. Schoinianakis, S. Gallenmüller, G. Carle, "The performance of post-quantum TLS 1.3," in Companion of the 19th Int. Conf. on emerging Networking EXperiments and Technologies (CoNEXT 2023), ACM, 2023.
 [39] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," J. American Statistical Association, vol. 22, no. 158, pp. 209-212, 1927.
 [40] B. Efron, R. J. Tibshirani, An Introduction to the Bootstrap. New York: Chapman & Hall, 1993.
+[41] M. Chepkoech, N. Mombeshora, B. Malila, J. B. Mwangama, "Evaluation of open-source mobile network software stacks: A guide to low-cost deployment of 5G testbeds," in Proc. 18th Wireless On-Demand Network Systems and Services Conf. (WONS), IEEE, 2023, pp. 56-63. https://dl.ifip.org/db/conf/wons2023/wons2023/1570863894.pdf
+[42] 3GPP TS 36.101, "Evolved Universal Terrestrial Radio Access (E-UTRA); User Equipment (UE) radio transmission and reception," 3rd Generation Partnership Project, operating band 31 (Table 5.5-1) and channel bandwidths (Table 5.6.1-1).
