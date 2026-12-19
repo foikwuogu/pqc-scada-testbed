@@ -69,6 +69,8 @@ scada/build_opendnp3.sh              # Phase C: patched OpenDNP3 + DNP3 master/o
 node code/06_manuscript.js           # manuscripts from stats.json (add --final after verification)
 ```
 
+Phase C on Windows, macOS or Linux (Docker, step by step): see `docs/RUN_ANYWHERE.md`.
+
 Phase B: see `phaseB/README.md`. Without root, use `phaseB/run_cell_userns.sh` / `phaseB/run_batch.sh` (unprivileged namespaces).
 
 ## Repository

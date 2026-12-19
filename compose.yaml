@@ -1,0 +1,19 @@
+# One command line for Linux, macOS (Docker Desktop, Colima) and Windows (Docker Desktop on WSL2).
+#   docker compose build                      # first time: about 10-20 minutes
+#   docker compose run --rm testbed check     # can this machine shape links with netem?
+#   docker compose run --rm testbed smoke     # real DNP3 / Modbus over PQC TLS, loopback
+#   docker compose run --rm testbed netem-smoke
+#   docker compose run --rm testbed cell dnp3 private-lte 1 mldsa44 X25519MLKEM768 30
+#   docker compose run --rm testbed matrix    # all 378 cells of scada/cells.txt (hours; resumable)
+#   docker compose run --rm testbed summarize
+# Results land in ./data on your machine. See docs/RUN_ANYWHERE.md.
+services:
+  testbed:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: pqc-scada-testbed:phasec
+    privileged: true          # network namespaces, veth and netem inside the container
+    network_mode: none        # every run uses its own private network; no outside access needed
+    volumes:
+      - ./data:/testbed/data

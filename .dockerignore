@@ -1,0 +1,17 @@
+.git
+.github
+node_modules
+bin
+certs
+.stack
+.stack-src
+scada/done_*
+phaseB/done*
+phaseB/parts_*
+data
+emulated
+paper
+dashboard
+**/__pycache__
+*.key
+.env

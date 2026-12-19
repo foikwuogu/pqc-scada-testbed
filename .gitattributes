@@ -1,0 +1,13 @@
+# Keep Unix line ends for scripts and run plans, so they work in Linux, WSL2 and Docker even when
+# the repository is cloned on Windows with core.autocrlf=true. (Data files keep their bytes.)
+*.sh            text eol=lf
+*.py            text eol=lf
+*.c             text eol=lf
+*.cpp           text eol=lf
+*.h             text eol=lf
+Makefile        text eol=lf
+Dockerfile      text eol=lf
+compose.yaml    text eol=lf
+scada/*.txt     text eol=lf
+phaseB/*.txt    text eol=lf
+code/*.csv      text eol=lf

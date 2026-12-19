@@ -13,8 +13,14 @@
 # MTU = MSS + 52. netem cannot emulate half duplex; compare.py compares with the full-duplex model.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# As root (sudo, or the --privileged Docker container in docker/) a plain network namespace is enough.
 if [ "${PQ_INNER:-0}" != 1 ]; then
-  exec env PQ_INNER=1 unshare -rn bash "$0" "$@"
+  if [ "$(id -u)" = 0 ] && unshare -n true 2>/dev/null; then NS=(unshare -n)
+  elif unshare -rn true 2>/dev/null; then NS=(unshare -rn)
+  else
+    echo "cannot create a network namespace: unprivileged user namespaces are not available (see the comment in $0), or run as root / in the Docker container (docs/RUN_ANYWHERE.md)" >&2; exit 1
+  fi
+  exec env PQ_INNER=1 "${NS[@]}" bash "$0" "$@"
 fi
 P="$1"; L="$2"; SIG="$3"; GRP="$4"; RES="$5"; TK="$6"; N="$7"; OUT="$8"
 field() { awk -F, -v n="$P" -v c="$1" 'NR>1 && $1==n {print $c}' code/link_profiles.csv; }
