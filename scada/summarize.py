@@ -27,20 +27,26 @@ def wilson(k, n, z=1.96):
     return (max(0.0, c - h), min(1.0, c + h))
 
 
-conns, cells = defaultdict(list), {}
+conns, cells, out_cells = defaultdict(list), {}, {}
 for f in a.files:
     for line in open(f):
         r = json.loads(line)
         prof, loss = r["label"].split("|")
         key = (r["proto"], prof, float(loss.replace("loss", "")), r["sig"], r["group"])
-        (cells.__setitem__(key, r) if r.get("cell") else conns[key].append(r))
+        if r.get("outstation_cell"):    # scada/run_cell_remote.sh: the RTU host's own CPU / memory line
+            out_cells[key] = r
+        else:
+            (cells.__setitem__(key, r) if r.get("cell") else conns[key].append(r))
 
 med = lambda xs: round(st.median(xs), 2) if xs else ""
 rows = []
 for key in sorted(conns):
     rs = conns[key]; ok = [r for r in rs if r.get("ok")]
     first = [r["handshake_ms"] + r["integrity_ms"] if r["proto"] == "dnp3" else r["first_poll_ms"] for r in ok]
-    c = cells.get(key, {}); lo, hi = wilson(len(rs) - len(ok), len(rs))
+    c = dict(cells.get(key, {})); lo, hi = wilson(len(rs) - len(ok), len(rs))
+    if key in out_cells:
+        c["cpu_s_outstation"] = out_cells[key].get("cpu_s_outstation")
+        c["maxrss_kb_outstation"] = out_cells[key].get("maxrss_kb_outstation")
     nb = (c.get("netem_bytes_fwd") or 0) + (c.get("netem_bytes_rev") or 0)
     rows.append(dict(proto=key[0], profile=key[1], loss_pct=key[2], sig=key[3], group=key[4], n=len(rs),
                      failed=len(rs) - len(ok), fail_lo=round(lo, 3), fail_hi=round(hi, 3),

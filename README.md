@@ -1,7 +1,7 @@
 # PQC SCADA Link Test Bed
 
 **Status: v1.0.0 (December 2026). Verified by the authors; revised after peer review (docs/RESPONSE_TO_REVIEWERS_R2.md).**
-Zenodo DOI (reserved, published at release): [10.5281/zenodo.25175790](https://doi.org/10.5281/zenodo.25175790)
+Zenodo DOI (v1.0.0): [10.5281/zenodo.25175790](https://doi.org/10.5281/zenodo.25175790). Changes: `CHANGELOG.md`.
 
 Open test bed measuring what post-quantum TLS 1.3 (ML-KEM key exchange, ML-DSA certificates)
 costs a secured SCADA poll (DNP3, Modbus/TCP) under IEC 62351-3-style mutual TLS, over the slow,
@@ -28,6 +28,10 @@ licensed 450 MHz LTE, licensed microwave, GEO VSAT and LEO satellite.
   (one self-contained file, works offline), or, once the repository is public, at
   https://foikwuogu.github.io/pqc-scada-testbed/ (published by `.github/workflows/pages.yml`).
   See `emulated/README.md`.
+- **Hardware phase (planned, v1.1.0):** Raspberry Pi 5 CPU and memory, laptop + Pi over Ethernet,
+  and DNP3 / Modbus over a cabled private LTE link (srsRAN 4G + Open5GS, 900 MHz band 8 and
+  450 MHz band 31). Build guide and commands: `docs/HARDWARE_GUIDE.md`; two-host runner
+  `scada/run_cell_remote.sh` (`docker compose run --rm hw ...`). Release plan: `docs/ZENODO_V1.1.0.md`.
 
 How each part of the project goal is covered, and the security checks: `docs/GOAL_AUDIT.md`.
 
@@ -47,7 +51,7 @@ without loss. ML-DSA-44 + X25519MLKEM768 on 9.6 kbps radio measured 28.5 s full 
 fully post-quantum ML-KEM-768 28.2 s; ML-DSA-65 37.3 s and missed 30 s in 10 of 10; resumption with
 a stateful ticket 4.0 s. At 5% loss 3 of 10 ML-DSA-44 attempts missed 30 s (Wilson CI 11-60%)
 against 86% in the model. The two are contrasting estimates, not bounds on field performance.
-Raspberry Pi run pending.
+Raspberry Pi run pending (steps: `docs/HARDWARE_GUIDE.md`).
 
 Half-duplex emulation and sensitivity (1,510 connections over a user-space half-duplex, bursty-loss
 emulator, `data/raw/emu_cloud.jsonl`; `code/11_sensitivity.py`): without loss the emulator matched the
@@ -88,6 +92,8 @@ node code/06_manuscript.js           # manuscripts from stats.json (add --final 
 
 Phase C on Windows, macOS or Linux (Docker, step by step): see `docs/RUN_ANYWHERE.md`.
 
+Raspberry Pi, two hosts and real radio links (srsRAN private LTE): see `docs/HARDWARE_GUIDE.md`.
+
 Phase B: see `phaseB/README.md`. Without root, use `phaseB/run_cell_userns.sh` / `phaseB/run_batch.sh` (unprivileged namespaces).
 
 ## Repository
@@ -98,8 +104,9 @@ data/raw/  phaseA_handshakes.jsonl, cert_sizes.jsonl, ENVIRONMENT.txt (Phase B r
 data/processed/  handshake_summary.csv, scenarios.txt, linkmodel.csv, qa_report.txt
 paper/     stats.json, figures/, tables/, manuscript_TII.docx, manuscript_IJCIP.docx, references.md
 phaseB/    run_netem.sh, shape_host.sh, compare.py, README.md
-docs/      BUILD_SPEC, DESIGN, CODEBOOK, LIMITATIONS, LINK_PROFILES, VERIFY_CHECKLIST, NEXT_STEPS, PUBLISH_GUIDE
-scada/     Phase C: OpenDNP3 + pymodbus over PQC TLS, netem cell runner, plan, summary
+docs/      BUILD_SPEC, DESIGN, CODEBOOK, LIMITATIONS, LINK_PROFILES, VERIFY_CHECKLIST, NEXT_STEPS, PUBLISH_GUIDE,
+           RUN_ANYWHERE, HARDWARE_GUIDE (Pi + srsRAN), ZENODO_V1.1.0
+scada/     Phase C: OpenDNP3 + pymodbus over PQC TLS, netem cell runner, two-host runner, plan, summary
 emulated/  Emulated-link run: its own harness (hs_bench, linkemu, Docker), results/ and figures/
 dashboard/ index.html (results dashboard, open in a browser), build.py rebuilds it from emulated/results
 scripts/   publish_gate.py, publish_github.py, zenodo_deposit.py, provenance.py

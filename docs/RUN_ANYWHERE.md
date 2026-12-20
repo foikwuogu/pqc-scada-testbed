@@ -9,9 +9,9 @@ all three systems; only the setup differs.
 
 Results are written to `data/` in your copy of the repository, so they survive the container.
 
-The repository is private for now, so `git clone` asks you to sign in: install the GitHub CLI and
-run `gh auth login` first (then `gh repo clone foikwuogu/pqc-scada-testbed`), or download it from
-GitHub with Code > Download ZIP and unpack it.
+The repository is public, so `git clone` needs no sign-in (or download it from GitHub with
+Code > Download ZIP and unpack it). For a Raspberry Pi, two hosts or a real radio link, see
+`docs/HARDWARE_GUIDE.md`.
 
 | Command (`docker compose run --rm testbed ...`) | What it does | Time |
 |---|---|---|

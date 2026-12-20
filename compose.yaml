@@ -17,3 +17,19 @@ services:
     network_mode: none        # every run uses its own private network; no outside access needed
     volumes:
       - ./data:/testbed/data
+
+  # Two-host runs over a real link (Raspberry Pi RTU, laptop master, srsRAN or radio link):
+  # host networking, and the shared PKI in ./certs-shared (same folder on both hosts).
+  #   docker compose run --rm hw outstation dnp3 pi-ethernet 0 mldsa44 X25519MLKEM768 data/raw/phaseC_pi-rtu.jsonl
+  #   docker compose run --rm hw master dnp3 pi-ethernet 0 mldsa44 X25519MLKEM768 30 data/raw/phaseC_lab-master.jsonl <rtu-address>
+  # See docs/HARDWARE_GUIDE.md.
+  hw:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: pqc-scada-testbed:phasec
+    network_mode: host
+    entrypoint: ["scada/run_cell_remote.sh"]
+    volumes:
+      - ./data:/testbed/data
+      - ./certs-shared:/testbed/certs

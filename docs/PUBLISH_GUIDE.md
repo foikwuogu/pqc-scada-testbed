@@ -1,7 +1,13 @@
 # Publish guide: PQC SCADA Link Test Bed
 
-Status (December 19, 2026): the repository exists and is **private**; the Zenodo DOI
-10.5281/zenodo.25175790 is reserved but not published; nothing has been submitted. The chosen venue is
+Status (December 20, 2026): v1.0.0 is released. The repository is **public**, the Zenodo record
+10.5281/zenodo.25175790 (v1.0.0) is **published**, and the paper was **submitted to IJCIP** on
+December 19, 2026 (manuscript IJCIP-D-26-01406). Sections 1 to 4 below record how that was done. The
+next release, v1.1.0, carries the hardware results: build guide `docs/HARDWARE_GUIDE.md`, release
+steps `docs/ZENODO_V1.1.0.md`, changes `CHANGELOG.md`.
+
+Original status (December 19, 2026): the repository existed and was private; the Zenodo DOI was
+reserved but not published; nothing had been submitted. The chosen venue is
 **IJCIP** (Elsevier). Every step below is the authors' own, and none should start until
 `docs/VERIFY_CHECKLIST.md` is complete and the gate passes:
 `python3 scripts/publish_gate.py . --allow-draft-in docs/VERIFY_CHECKLIST.md docs/PUBLISH_GUIDE.md docs/BUILD_SPEC.md scripts/ code/`
@@ -83,6 +89,9 @@ journals at once.
 
 ## 5. Hardware phase (after submission): Raspberry Pi and a real 450 MHz link
 
+The full build guide, with parts list, Pi setup, srsRAN / Open5GS and the band 8 and band 31 cabled LTE
+link, is **`docs/HARDWARE_GUIDE.md`**. In short:
+
 1. **Pi CPU and memory** (Pi 4 or 5, 64-bit Raspberry Pi OS or Ubuntu Server 24.04 arm64): install
    Docker, clone the repo and run `docker compose build`, `docker compose run --rm testbed check`, then
    `docker compose run --rm -e PQ_HOST=pi testbed matrix` (or a subset of cells). The image builds for
@@ -90,11 +99,16 @@ journals at once.
    Phase A natively on the Pi: `ITERS=50 ./code/01_run_phaseA.sh`, keeping `data/raw/ENVIRONMENT.txt`.
 2. **Laptop + Pi over Ethernet**: `phaseB/README.md` section 4 (Pi = outstation, laptop = master,
    `phaseB/shape_host.sh` on both ends).
+   For the real SCADA stacks across the two hosts use `scada/run_cell_remote.sh` (Docker:
+   `docker compose run --rm hw outstation ...` on the Pi, `... hw master ...` on the laptop), with the
+   same `certs-shared/` PKI on both; `docs/HARDWARE_GUIDE.md` section 5.
 3. **Real 450 MHz link**: replace netem with the radio pair or a band-31 private LTE cell (srsRAN),
-   running the same Phase C cells with `PQ_SHAPE=0` across the real link; record the radio settings in
-   an `ENVIRONMENT_*.txt`.
-4. Results go in a new version (v1.1.0): new raw files under `data/raw/`, rerun `make data`, and a
-   new Zenodo version with `scripts/zenodo_deposit.py --new-version-of <record id>`.
+   running the same Phase C cells across the real link with `scada/run_cell_remote.sh` (RTU on the Pi
+   behind the modem, master next to the core); record the radio settings in an `ENVIRONMENT_*.txt`.
+   (`PQ_SHAPE=0` is not for this: it puts both ends on 127.0.0.1 of one machine.)
+4. Results go in a new version (v1.1.0) of Zenodo record 25175790: new raw files under `data/raw/`,
+   summaries, `CHANGELOG.md`, `paper/zenodo_metadata_v1.1.0.json`, then
+   `scripts/zenodo_deposit.py --new-version-of 25175790`. Step by step: `docs/ZENODO_V1.1.0.md`.
 
 ## 6. Evidence log (O-1 / NIW files)
 
