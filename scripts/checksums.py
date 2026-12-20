@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GLOBS = ["data/raw/*.jsonl", "data/raw/*.txt", "data/processed/*.csv", "data/processed/*.txt",
          "data/processed/*.json", "paper/tables/*.csv", "paper/stats.json", "code/link_profiles.csv",
-         "phaseB/cells*.txt", "scada/cells*.txt"]
+         "phaseB/cells*.txt", "scada/cells*.txt",
+         # hardware phase (v1.1.0, docs/HARDWARE_GUIDE.md): kept apart from the v1.0.0 records
+         "data/raw/hardware/*.jsonl", "data/raw/hardware/*.txt", "data/processed/hardware/*.csv"]
 
 
 def files():

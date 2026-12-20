@@ -65,6 +65,8 @@ def main():
             sys.exit(f"missing file: {f}")
     with open(a.metadata) as fh:
         metadata = json.load(fh)
+    if "[VERIFY" in json.dumps(metadata):
+        sys.exit(f"{a.metadata} still has a [VERIFY ...] tag: fill it in before depositing")
     # creators from AUTHORS.json when the metadata does not name them, so the record
     # carries exactly the author block used everywhere else in the project
     if not metadata.get("creators") and a.authors and os.path.isfile(a.authors):

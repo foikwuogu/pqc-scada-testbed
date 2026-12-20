@@ -15,3 +15,4 @@ phaseB/parts_*/
 data/raw/parts_*/
 data/raw/*_parts/
 data/raw/emu_run.log
+certs-shared/

@@ -60,6 +60,8 @@ used Ubuntu 22.04, which allows them by default), or run the scripts as root, wh
 network namespace instead (this is what the Docker container does). Per cell it records, besides one row per connection, the bytes netem carried
 in each direction and the CPU seconds and peak RSS of the master and the outstation (GNU time).
 On a Raspberry Pi outstation run the same scripts on the Pi to get Pi CPU and memory.
+With the RTU and the master on two machines (Pi over Ethernet, srsRAN, a radio link) use
+`scada/run_cell_remote.sh outstation|master ...` instead; see its header and `docs/HARDWARE_GUIDE.md`.
 
 `PQ_SHAPE=0` skips the namespaces and netem and runs both ends on 127.0.0.1. That is how CI and
 the committed loopback run (`data/raw/phaseC_loopback.jsonl`, 18 configurations x 30
