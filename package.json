@@ -4,6 +4,6 @@
   "description": "Builds the manuscripts from paper/stats.json (code/06_manuscript.js)",
   "license": "MIT",
   "dependencies": {
-    "docx": "9.17.0"
+    "docx": "9.18.0"
   }
 }
